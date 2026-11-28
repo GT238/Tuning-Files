@@ -32,7 +32,7 @@ META_FIELDS = [
     "type", "manufacturer", "ecu", "module", "os_id", "cal_id",
     "vehicle", "engine", "years", "transmission",
     "description", "source", "source_url", "author", "aliases", "xdf", "tools", "tags",
-    "file_check", "file_check_date", "verified", "notes", "duplicate_of",
+    "file_check", "file_check_date", "reports", "verified", "notes", "duplicate_of",
 ]
 
 VALID_TYPES = {"stock", "tune", "xdf", "tool", "doc", "other"}
@@ -40,6 +40,10 @@ VALID_TYPES = {"stock", "tune", "xdf", "tool", "doc", "other"}
 # What PCM Hammer's own file check said about a bin: valid (a sound image, checksums right), invalid, or
 # not-supported (a kind of file it does not check). This says nothing about whether the file was ever used in a car.
 VALID_FILE_CHECKS = {"valid", "invalid", "not-supported"}
+
+# Reports from people who used a file: a list of {who, date, vehicle, result, note} on a metadata entry.
+# Self-reported, so the site shows them as reports and never as a guarantee.
+VALID_REPORT_RESULTS = {"worked", "problem"}
 
 # checksum plugin auto-suggest: applies to the P01/P59 bin family only
 PLUGIN_PATH = "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -131,6 +135,11 @@ def build_entries(found, metadata, files_url):
             print(f"  WARNING: unknown type '{e['type']}' on {rel}")
         if e.get("file_check") and e["file_check"] not in VALID_FILE_CHECKS:
             print(f"  WARNING: unknown file_check '{e['file_check']}' on {rel}")
+        for r in e.get("reports") or []:
+            if not isinstance(r, dict) or r.get("result") not in VALID_REPORT_RESULTS or not r.get("who"):
+                print(f"  WARNING: bad report on {rel} (needs who + result worked|problem): {r}")
+            elif r.get("date") is not None:
+                r["date"] = str(r["date"])  # YAML reads 2026-11-28 as a date object, JSON needs text
         # verify claimed IDs against bin content (calibration images only --
         # XDFs are XML definitions; their OS attribution comes from the filename)
         for idk in ("os_id", "cal_id"):
@@ -177,6 +186,8 @@ def main():
     ap.add_argument("--files-url", default="/files/")
     ap.add_argument("--base-url", default="",
                     help="site base path when served from a subdirectory (e.g. GitHub Pages /Tuning-Files)")
+    ap.add_argument("--report-url", default="",
+                    help="base URL of the 'I used this file' issue form (default: derived from --submit-url when that is a GitHub issues page)")
     ap.add_argument("--submit-url", default="/submit",
                     help="where the Submit button points (e.g. GitHub issues when no Flask app is deployed)")
     a = ap.parse_args()
@@ -204,6 +215,7 @@ def main():
         "count": len(entries),
         "files_url": files_url_full,
         "submit_url": a.submit_url,
+        "report_url": a.report_url or (a.submit_url.rstrip("/") + "/new" if a.submit_url.rstrip("/").endswith("/issues") else ""),
         "files": entries,
     }
     (out_dir / "index.json").write_text(

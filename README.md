@@ -79,6 +79,7 @@ is worse than an obvious "we don't know yet".
 | `tags` | optional | free-form keywords |
 | `file_check` | stock/tune bins | what PCM Hammer's own file check said: `valid` (a recognised image with correct checksums), `invalid`, or `not-supported` (a kind of file it does not check) |
 | `file_check_date` | with `file_check` | the day it was checked, `YYYY-MM-DD` |
+| `reports` | optional | what people say about using the file: a list of `{who, date, vehicle, how, result, note}`, where `result` is `worked` or `problem` (see **Reports**) |
 | `verified` | optional | `true` if checksum confirmed against known-good copy |
 | `notes` | optional | anything else |
 
@@ -98,6 +99,28 @@ site says "not tested on a car" beside it. A **fails file check** badge means do
 not flash the file. Files in the checked-in set were run through the validator on
 the date in `file_check_date`; new files get the same check automatically when they
 come in through a pull request.
+
+## Reports: "I used this file"
+
+Each stock and tune row has an **I used this file** link that opens a pre-filled GitHub issue form (`.github/ISSUE_TEMPLATE/used-this-file.yml`):
+result (worked or problem), vehicle, how it was used, notes and a name to show. The maintainer then adds it to the file's entry:
+
+```yaml
+  - path: "GM/P59/12587603/stock/example.bin"
+    ...
+    reports:
+      - who: "forum-handle"
+        date: 2026-11-28
+        vehicle: "2003 Silverado 5.3"
+        how: "Flashed with PCM Hammer, drove 200 miles"
+        result: worked        # or: problem
+        note: ""
+```
+
+The site shows **used OK by N** and **N problem reports** with the names, vehicles and notes on hover. Reports are self-reported, so
+they are never a guarantee, and problem reports are shown as prominently as good ones. A report does not change `file_check` or `verified`.
+Check the report's SHA-256 against the file's before adding it, so a report only counts for the exact bytes that were used.
+The generator warns about a report without `who` or with a `result` other than `worked`/`problem`.
 
 ## Trust & verification
 

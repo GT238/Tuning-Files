@@ -84,7 +84,24 @@ function checkNote(f) {
     "not-supported": ["chk-na", "not checkable", `PCM Hammer does not check this kind of file${when}, so its soundness is unknown.`],
   }[f.file_check];
   if (!status) return "";
-  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> <span class="untested">not tested on a car</span></div>`;
+  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> ${(f.reports || []).length ? "" : '<span class="untested">not tested on a car</span>'}</div>`;
+}
+
+// Reports from people who used the file. Self-reported: shown as reports, never as a guarantee.
+function reportNote(f) {
+  if (f.type !== "stock" && f.type !== "tune") return "";
+  const reps = f.reports || [];
+  const ok = reps.filter(r => r.result === "worked");
+  const bad = reps.filter(r => r.result === "problem");
+  const line = r => `${r.who}${r.vehicle ? ", " + r.vehicle : ""}${r.how ? ", " + r.how : ""}${r.date ? " (" + r.date + ")" : ""}${r.note ? ": " + r.note : ""}`;
+  let html = "";
+  if (ok.length) html += ` <span class="badge chk-valid" title="${esc(ok.map(line).join("\n"))}">✓ used OK by ${ok.length}</span>`;
+  if (bad.length) html += ` <span class="badge chk-invalid" title="${esc(bad.map(line).join("\n"))}">⚠ ${bad.length} problem report${bad.length > 1 ? "s" : ""}</span>`;
+  if (state.reportUrl) {
+    const q = new URLSearchParams({ template: "used-this-file.yml", title: `Report: ${f.name}`, file: f.path, sha256: f.sha256 });
+    html += ` <a class="xdf-link" href="${esc(state.reportUrl + "?" + q)}" title="Tell others whether this file worked for you">I used this file</a>`;
+  }
+  return html ? `<div class="sub">${html}</div>` : "";
 }
 
 function idCell(f) {
@@ -127,6 +144,7 @@ function rowHtml(f) {
       <button class="copy" data-hash="${esc(f.sha256)}" title="Copy full SHA-256">copy</button></td>
     <td class="notes">${esc(f.description || "")}
       ${checkNote(f)}
+      ${reportNote(f)}
       ${chips(f)}
       ${f.author ? `<div class="sub">by ${esc(f.author)}</div>` : ""}
       ${f.source ? `<div class="sub">source: ${esc(f.source)}</div>` : ""}
@@ -190,6 +208,7 @@ fetch("index.json")
   .then(data => {
     state.files = data.files || [];
     state.filesUrl = data.files_url || "/files/";
+    state.reportUrl = data.report_url || "";
     if (data.submit_url) {
       const h = document.getElementById("submit-header");
       const f = document.getElementById("submit-footer");
