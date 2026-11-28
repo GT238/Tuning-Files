@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T19:19:22+00:00",
+ "generated": "2026-11-28T19:34:01+00:00",
  "count": 54,
  "files_url": "/Tuning-Files/files/",
  "submit_url": "https://github.com/GT238/Tuning-Files/issues",
@@ -91,7 +91,7 @@
     2002,
     "v6"
    ],
-   "notes": "V6-specific variant for the same OS as the standard 12212156 definition - different memory map/tables, both kept."
+   "notes": "Protected: opens in TunerPro only (other tools cannot read it). V6-specific variant for the same OS as the standard 12212156 definition - different memory map/tables, both kept."
   },
   {
    "path": "GM/512K-PCM/12212156/xdf/Operating System 12212156 - 512Kb PCM - 2002 model year.xdf",
@@ -113,7 +113,7 @@
     "512k",
     2002
    ],
-   "notes": "Standard definition for OS 12212156; a separate V6-variant definition (OS12212156 - v6) is also in the archive. The Lean Cruise patch also covers this OS."
+   "notes": "Protected: opens in TunerPro only (other tools cannot read it). Standard definition for OS 12212156; a separate V6-variant definition (OS12212156 - v6) is also in the archive. The Lean Cruise patch also covers this OS."
   },
   {
    "path": "GM/512K-PCM/12216125/xdf/Operating System 12216125 - 512Kb PCM - 2002 model year - 5.3L Flex Fuel and 8.1L engines.xdf",
@@ -277,6 +277,7 @@
    "description": "Stock PCM calibration labeled as 2004 Corvette M6",
    "source": "downloaded from gearhead-efi.com (owner's collection)",
    "source_url": "https://www.gearhead-efi.com",
+   "xdf": "GM/P59/12587603/xdf/12587603 -Latest Release.xdf",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -286,13 +287,9 @@
     "m6",
     "verify-attribution"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12587603 is embedded in the bin. That OS is shared across cars and trucks (OSs are year/platform-wide, not vehicle-specific - see the README primer); the other calibration in this archive on the same OS is a car application, which is normal. Attribution per filename; confirm the CAL ID in TunerPro/EFILive before flashing.",
-   "xdf_candidates": [
-    "GM/P59/12587603/xdf/12587603 - 2004 1mb.xdf",
-    "GM/P59/12587603/xdf/12587603 - Release.xdf",
-    "GM/P59/12587603/xdf/12587603 -Latest Release.xdf",
-    "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf"
-   ],
    "os_id_in_bin": true
   },
   {
@@ -326,6 +323,8 @@
     "ls1",
     "m6"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12587604 embedded. Former byte-identical copy '2005GTO_200572977.bin' (mislabeled '2005') was deleted - the name is kept as an alias.",
    "os_id_in_bin": true
   },
@@ -355,6 +354,8 @@
     "gto",
     "ls1"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "No IDs in filename; bin embeds OS 12587604 (same OS as '04 GTO M6) but different calibration bytes - distinct cal, same OS.",
    "os_id_in_bin": true
   },
@@ -386,6 +387,8 @@
     "ls6",
     "m6"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12592433 embedded (bin also references the 12592434/12592435/12592980 series). Application per filename.",
    "os_id_in_bin": true
   },
@@ -417,6 +420,8 @@
     "ls6",
     "m6"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12592618 embedded - the same OS used by the 2005 truck calibrations in this archive (GM shared OS numbers across platforms). Verify application via CAL ID before flashing.",
    "xdf": "GM/P59/12592618/xdf/Operating System 12592618 1Mb PCM- 2005 VR1.xdf",
    "xdf_suggested": true,
@@ -447,6 +452,8 @@
     "la1",
     3.4
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "No OS ID in filename. PCM Hammer reads OS 12594382 from the image. 12594380, which this entry and its folder used before, is the other part number embedded in the file; in the other V6 files here that embedded number is the calibration ID (Grand Am: OS 12594385 with 12594383 inside; Monte Carlo: OS 12600191 with 12600185 inside). So it is recorded as the calibration ID, and the file is filed under its OS.",
    "os_id_in_bin": false,
    "cal_id_in_bin": true
@@ -476,6 +483,8 @@
     "la1",
     3.4
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Filename ID 12594385 NOT embedded; bin embeds 12594383 (likely the CAL ID). Verify which is OS vs CAL.",
    "os_id_in_bin": false,
    "cal_id_in_bin": true
@@ -509,6 +518,8 @@
     3.8,
     "supercharged"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Former byte-identical '(1)' copy was deleted; the name is kept as an alias. Filename ID 12600191 NOT embedded; bin embeds 12600185 (likely CAL ID). Verify which is OS vs CAL.",
    "os_id_in_bin": false,
    "cal_id_in_bin": true
@@ -538,6 +549,8 @@
     "diesel",
     6.6
    ],
+   "file_check": "not-supported",
+   "file_check_date": "2026-11-28",
    "notes": "Diesel ECM (Bosch common-rail) - outside EFILive/TunerPro LS tooling (HP Tuners territory). Bin embeds the 15193863-15193885 ID series including 15193885.",
    "os_id_in_bin": true
   },
@@ -565,6 +578,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Half-ton 6.0L was not a regular 2004 production combo (6.0L was HD/1500HD duty) - verify application. Same OS 12585950 as two other 2004 files in this archive; distinct calibration (different SHA-256).",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -597,6 +612,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Same OS 12585950 as the other two 2004 6.0L files; distinct calibration.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -628,6 +645,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "See the other two 12585950 entries - same OS, distinct calibration. Half-ton 6.0L labeling questionable for 2004; verify application.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -654,12 +673,14 @@
    "description": "Stock PCM calibration, 2004 Silverado 4x4 6.0L with 4L80E",
    "source": "downloaded from gearhead-efi.com (owner's collection)",
    "source_url": "https://www.gearhead-efi.com",
-   "xdf": "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf",
+   "xdf": "GM/P59/12587603/xdf/12587603 -Latest Release.xdf",
    "tags": [
     6.0,
     "4l80e",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "No OS ID in filename. Identified as OS 12587603: PCM Hammer reads 12587603 as the OS from the image, and the operating-system code (everything outside the 0x4000-0x1FFFF calibration area) is byte-for-byte identical to the other 12587603 files in this archive. The other part numbers inside the file (12585940, 12586212, 12587698 and more) are not its OS; which of them is its calibration ID has not been worked out. Previously filed under 'unknown' as ambiguous. The '4L80' in the name refers to the vehicle's transmission, not a TCM file.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -686,13 +707,15 @@
    "transmission": "4L60E",
    "description": "Stock PCM calibration, 2004 Sierra 1500 4x4 LM7 4L60E",
    "source": "community repost (per filename 'truck_copy')",
-   "xdf": "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf",
+   "xdf": "GM/P59/12587603/xdf/12587603 -Latest Release.xdf",
    "tags": [
     "lm7",
     5.3,
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12587603 embedded (matches filename). That OS is shared across cars and trucks (year/platform-wide, not vehicle-specific); the other calibration in this archive on the same OS is a different application, which is normal.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -721,7 +744,7 @@
     "1mb",
     2004
    ],
-   "notes": "One of four definitions for OS 12587603 in this batch (823KB) - the other three are 'Release', 'Latest Release' and the 'Operating System ...' series file."
+   "notes": "Open (not protected), 968 tables (measured 2026-11-28). A separate definition with its own table names: only about 40 tables share a name with 'Release' or 'Latest Release', so it is not an older copy of them. The primary definition for this OS is 'Latest Release'; this one is kept as an alternative."
   },
   {
    "path": "GM/P59/12587603/xdf/12587603 - Release.xdf",
@@ -744,7 +767,7 @@
     "1mb",
     2004
    ],
-   "notes": "Mid-size revision (1.8MB) of the 12587603 definition; see the other three 12587603 files for alternatives."
+   "notes": "Open (not protected), 1305 tables (measured 2026-11-28). An earlier revision of 'Latest Release': 1262 of its tables are also in 'Latest Release' (1256 at the same address), and 41 are not. Kept for reference; use 'Latest Release'."
   },
   {
    "path": "GM/P59/12587603/xdf/12587603 -Latest Release.xdf",
@@ -767,7 +790,7 @@
     "1mb",
     2004
    ],
-   "notes": "Largest revision (2MB) of the 12587603 definition - likely the most complete; compare coverage in TunerPro before relying on it."
+   "notes": "PRIMARY definition for OS 12587603: linked from every bin of this OS. Open (not protected) so any tool can read it, 1439 tables (measured 2026-11-28). The newest and fullest of the Release series: it contains the tables of 'Release' (174 more, and 6 shared tables sit at a different address). Not checked against a car."
   },
   {
    "path": "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf",
@@ -790,7 +813,7 @@
     "1mb",
     2004
    ],
-   "notes": "Canonical 'Operating System' series naming. This is the definition linked from the 2004 Sierra LM7 bin in this archive."
+   "notes": "Protected: it opens in TunerPro only (other tools cannot read it, so its tables could not be counted or compared). 'Operating System' series naming. Previously the definition linked from the 2004 Sierra LM7 bin; the link now goes to 'Latest Release', which any tool can open. Kept as an alternative for TunerPro users."
   },
   {
    "path": "GM/P59/12587811/xdf/12587811 OS 2025-07-17.xdf",
@@ -843,6 +866,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Engine not stated in filename; OS 12592618 was shared across 4.8/5.3/6.0 2005 trucks - identify the exact calibration/application before flashing.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -877,6 +902,8 @@
     "mpv",
     "verify-attribution"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "MPV + 4x4 + LM7 combination is unusual (Astro/Safari were not factory 4x4) - may be a Suburban/Tahoe mislabeled. Verify.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -910,6 +937,8 @@
     "mpv",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -942,6 +971,8 @@
     "mpv",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -974,6 +1005,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -1006,6 +1039,8 @@
     "p59",
     "verify-attribution"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Half-ton 6.0L was not a regular 2005 production combo (6.0L = 2500/3500 or 1500HD) - verify application; may be a 2500 mislabeled.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1039,6 +1074,8 @@
     "4x2",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -1072,6 +1109,8 @@
     "p59",
     "e85"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "L59 = flex-fuel 5.3L. 'MPV' in filename unexplained - verify application.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1105,6 +1144,8 @@
     "1-ton",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Filename claims OS 12589463 but that ID is NOT embedded in the bin; the bin embeds the 12592618 OS family. 12589463 may be the CAL ID. Verify.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1142,6 +1183,8 @@
     "4x4",
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12592618 embedded. Former byte-identical '(1)' copy was deleted; the name is kept as an alias.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1175,6 +1218,8 @@
     6.0,
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
    ],
@@ -1207,6 +1252,8 @@
     6.0,
     "p59"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "'DBC' suffix meaning unclear (possibly uploader tag). OS 12592618 embedded.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1240,6 +1287,8 @@
     "p59",
     "generic-name"
    ],
+   "file_check": "valid",
+   "file_check_date": "2026-11-28",
    "notes": "Generic filename; OS 12592618 embedded. Identify the exact application via CAL ID before flashing.",
    "tools": [
     "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -1428,6 +1477,8 @@
     "trailblazer",
     "vin"
    ],
+   "file_check": "not-supported",
+   "file_check_date": "2026-11-28",
    "notes": "TCM binary - starts with donor VIN 1GNES16M956166626. TCM calibrations are often VIN-bound and may not be reusable on another vehicle. Be aware of the embedded VIN when sharing."
   },
   {
@@ -1460,6 +1511,8 @@
     "suspect",
     "no-param-block"
    ],
+   "file_check": "invalid",
+   "file_check_date": "2026-11-28",
    "notes": "DO NOT FLASH. PCM Hammer reads OS 12594527 from the image (so the filename and folder were right) and 12594521 is the calibration ID, but its validator reports 'missing param block ... would soft brick your PCM': a 1998+ P04 needs a parameter block at 0x4000 or 0x6000, and here the whole 0x4000-0x7FFF area is blank (0xFF), while the other four V6 files in this archive have data in it. The whole-file checksum is correct. Possibly a read of a PCM whose parameter block was erased or never programmed; not confirmed. Moved here from Car-V6 on that evidence. Former byte-identical copy '2005 Impala LA1 12594527.bin' was deleted; the name is kept as an alias.",
    "os_id_in_bin": false,
    "cal_id_in_bin": true
@@ -1488,6 +1541,8 @@
     4.2,
     "odd-size"
    ],
+   "file_check": "not-supported",
+   "file_check_date": "2026-11-28",
    "notes": "OS 12595726 embedded, but file size is nonstandard (525,854 bytes vs expected 512KB/1MB) - possibly a wrapped or partial image. Verify integrity before use.",
    "os_id_in_bin": true
   },
@@ -1514,6 +1569,8 @@
     "odd-size",
     "vin"
    ],
+   "file_check": "not-supported",
+   "file_check_date": "2026-11-28",
    "notes": "Nonstandard size (1,278,976 bytes) and the file starts with VIN 1GNES16M956166626 - may be a TCM or combined flash image rather than a PCM calibration. Same VIN prefix as the Trailblazer TCM bin in this archive. Verify before use."
   },
   {

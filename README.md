@@ -77,14 +77,27 @@ is worse than an obvious "we don't know yet".
 | `xdf` | optional | path of a compatible XDF (linked from the site). When exactly one archived XDF exists for the bin's OS ID, the generator auto-links it; multiple candidates are reported for a manual pick |
 | `tools` | optional | list of paths of related tools (checksum plugins etc.), linked from the site. For Car-LS/P59 bins without one, the generator auto-suggests the P01/P59 checksum plugin |
 | `tags` | optional | free-form keywords |
+| `file_check` | stock/tune bins | what PCM Hammer's own file check said: `valid` (a recognised image with correct checksums), `invalid`, or `not-supported` (a kind of file it does not check) |
+| `file_check_date` | with `file_check` | the day it was checked, `YYYY-MM-DD` |
 | `verified` | optional | `true` if checksum confirmed against known-good copy |
 | `notes` | optional | anything else |
 
 `duplicate_of` is set automatically by the generator for byte-identical files
 (never edit it by hand). The generator also records `os_id_in_bin` /
 `cal_id_in_bin` -- whether the claimed IDs actually appear as text inside the
-bin -- and flags mismatches. A green **verified** badge on the site means
-`verified: true`; everything else should be treated as "trust but verify".
+bin -- and flags mismatches. (For some files, such as the V6 P04 ones, that text
+scan finds the calibration number and not the OS; the site drops its doubt once
+PCM Hammer's file check has accepted the file, because that check reads the OS ID
+itself.) A green **verified** badge on the site means `verified: true`; everything
+else should be treated as "trust but verify".
+
+**Checked is not tested.** A green **file check: valid** badge means PCM Hammer's
+own validator accepted the image: the format is recognised and every checksum is
+right. It says nothing about whether the file has ever been used in a car, and the
+site says "not tested on a car" beside it. A **fails file check** badge means do
+not flash the file. Files in the checked-in set were run through the validator on
+the date in `file_check_date`; new files get the same check automatically when they
+come in through a pull request.
 
 ## Trust & verification
 

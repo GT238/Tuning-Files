@@ -76,6 +76,10 @@ a { color: var(--accent); }
 .xdf-link.muted { color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 0 6px; cursor: help; }
 .t-tool, .t-doc, .t-other { background: var(--tool); }
 .t-missing { background: var(--missing); margin-left: 4px; }
+.chk-valid   { background: var(--stock); }
+.chk-invalid { background: var(--missing); }
+.chk-na      { background: var(--tool); }
+.untested    { font-style: italic; }
 
 .path, .sub { color: var(--muted); font-size: .75rem; }
 .mono { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; }

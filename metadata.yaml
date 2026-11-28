@@ -39,6 +39,8 @@ files:
   # ============================== 2004 ===================================
   - path: "GM/P59/12585950/stock/'04 Chevy 4x4 Half T 6.0L os12585950.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -54,6 +56,9 @@ files:
 
   - path: "GM/Car-LS/12587603/stock/'04 Corvette M6 os12587603.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
+    xdf: "GM/P59/12587603/xdf/12587603 -Latest Release.xdf"
     manufacturer: GM
     ecu: Car-LS
     module: PCM
@@ -71,6 +76,8 @@ files:
 
   - path: "GM/Car-LS/12592433/stock/'04 CTS-V LS6 M6 os12592433.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-LS
     module: PCM
@@ -88,6 +95,8 @@ files:
 
   - path: "GM/Car-LS/12587604/stock/'04 GTO M6 os12587604.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-LS
     module: PCM
@@ -106,6 +115,8 @@ files:
 
   - path: "GM/P59/12585950/stock/04 Chevy 2500 4x4 LQ4 6.0L os12585950.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -121,6 +132,8 @@ files:
 
   - path: "GM/P59/12585950/stock/04 Chevy half Ton 4x4 6.0L 12585950.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -136,6 +149,8 @@ files:
 
   - path: "GM/P59/12587603/stock/2004 Silverado 4X4 60 4L80.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -147,11 +162,13 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [6.0, 4l80e, p59]
-    xdf: "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf"
+    xdf: "GM/P59/12587603/xdf/12587603 -Latest Release.xdf"
     notes: "No OS ID in filename. Identified as OS 12587603: PCM Hammer reads 12587603 as the OS from the image, and the operating-system code (everything outside the 0x4000-0x1FFFF calibration area) is byte-for-byte identical to the other 12587603 files in this archive. The other part numbers inside the file (12585940, 12586212, 12587698 and more) are not its OS; which of them is its calibration ID has not been worked out. Previously filed under 'unknown' as ambiguous. The '4L80' in the name refers to the vehicle's transmission, not a TCM file."
 
   - path: "GM/Car-LS/12587604/stock/Read 2004 GTO.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-LS
     module: PCM
@@ -168,11 +185,13 @@ files:
 
   - path: "GM/P59/12587603/stock/Stock_2004_GMC_Sierra_1500_4x4_Lm7_4l60e_truck_copy(12587603).bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
     os_id: "12587603"
-    xdf: "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf"
+    xdf: "GM/P59/12587603/xdf/12587603 -Latest Release.xdf"
     vehicle: "GMC Sierra 1500 4x4"
     engine: "LM7 5.3L"
     years: "2004"
@@ -185,6 +204,8 @@ files:
   # ============================== 2005 ===================================
   - path: "GM/Car-LS/12592618/stock/'05 Cadillac CTS-V LS6 M6 os12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-LS
     module: PCM
@@ -202,6 +223,8 @@ files:
 
   - path: "GM/P59/12592618/stock/'05 Chevy 1500 4x4 os 12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -217,6 +240,8 @@ files:
 
   - path: "GM/P59/12592618/stock/'05 Chevy MPV  Half ton4x4 LM7 os 12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -233,6 +258,8 @@ files:
 
   - path: "GM/P59/12592618/stock/'05 Chevy MPV 4x2 1500 4.8L 12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -248,6 +275,8 @@ files:
 
   - path: "GM/P59/12592618/stock/'05 GMC MPV 4x2 2500 6.0 LQ4 os12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -263,6 +292,8 @@ files:
 
   - path: "GM/P59/12592618/stock/'05Chevy 1500 4x44.8 LR4  12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -278,6 +309,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Chevy 1500 4x2 LM7 12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -293,6 +326,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Chevy 1500 4X4 6.0L  12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -309,6 +344,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Chevy 1500 4x4 MPV L59 12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -325,6 +362,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Chevy 1Ton 6.0LQ4 12589463.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -341,6 +380,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Escalade 6.0L 4x4 os12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -358,6 +399,8 @@ files:
 
   - path: "GM/P59/12592618/stock/05 Hummer H2 6.0 LQ4 os12592618.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -373,6 +416,8 @@ files:
 
   - path: "GM/Unverified/unknown/stock/05 TRAILBLAZER 5.3.bin"
     type: stock
+    file_check: not-supported
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Unverified
     vehicle: "Chevrolet TrailBlazer 5.3 - per filename"
@@ -386,6 +431,8 @@ files:
 
   - path: "GM/Unverified/12594527/stock/05_Impala_3400_LA1  os 12594527.bin"
     type: stock
+    file_check: invalid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Unverified
     module: PCM
@@ -403,6 +450,8 @@ files:
 
   - path: "GM/TCM/n-a/stock/05TRAILBLAZER 5.3 TCM.bin"
     type: stock
+    file_check: not-supported
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: GMT360 TCM
     module: TCM
@@ -416,6 +465,8 @@ files:
 
   - path: "GM/P59/12592618/stock/2005 2500expressDBC(12592618).bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -432,6 +483,8 @@ files:
 
   - path: "GM/P59/12592618/stock/2005 5.3 Auto 4wd stock .bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: P59
     module: PCM
@@ -448,6 +501,8 @@ files:
 
   - path: "GM/Car-V6/12594385/stock/2005 Grand Am GT LA1 12594385.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-V6
     module: PCM
@@ -464,6 +519,8 @@ files:
 
   - path: "GM/Duramax-LLY/15193885/stock/2005 LLY_15193885.bin"
     type: stock
+    file_check: not-supported
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Duramax-LLY
     module: ECM
@@ -479,6 +536,8 @@ files:
 
   - path: "GM/Car-V6/12600191/stock/2005 Monte Carlo L67 12600191.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-V6
     module: PCM
@@ -496,6 +555,8 @@ files:
 
   - path: "GM/Unverified/12595726/stock/2005 TrailblazerI6Auto.bin"
     type: stock
+    file_check: not-supported
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Unverified
     os_id: "12595726"
@@ -510,6 +571,8 @@ files:
 
   - path: "GM/Car-V6/12594382/stock/2005 Venture 3400 stock.bin"
     type: stock
+    file_check: valid
+    file_check_date: "2026-11-28"
     manufacturer: GM
     ecu: Car-V6
     module: PCM
@@ -608,7 +671,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, p59, 1mb, 2004]
-    notes: "One of four definitions for OS 12587603 in this batch (823KB) - the other three are 'Release', 'Latest Release' and the 'Operating System ...' series file."
+    notes: "Open (not protected), 968 tables (measured 2026-11-28). A separate definition with its own table names: only about 40 tables share a name with 'Release' or 'Latest Release', so it is not an older copy of them. The primary definition for this OS is 'Latest Release'; this one is kept as an alternative."
 
   - path: "GM/P59/12587603/xdf/12587603 - Release.xdf"
     type: xdf
@@ -619,7 +682,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, p59, 1mb, 2004]
-    notes: "Mid-size revision (1.8MB) of the 12587603 definition; see the other three 12587603 files for alternatives."
+    notes: "Open (not protected), 1305 tables (measured 2026-11-28). An earlier revision of 'Latest Release': 1262 of its tables are also in 'Latest Release' (1256 at the same address), and 41 are not. Kept for reference; use 'Latest Release'."
 
   - path: "GM/P59/12587603/xdf/12587603 -Latest Release.xdf"
     type: xdf
@@ -630,7 +693,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, p59, 1mb, 2004]
-    notes: "Largest revision (2MB) of the 12587603 definition - likely the most complete; compare coverage in TunerPro before relying on it."
+    notes: "PRIMARY definition for OS 12587603: linked from every bin of this OS. Open (not protected) so any tool can read it, 1439 tables (measured 2026-11-28). The newest and fullest of the Release series: it contains the tables of 'Release' (174 more, and 6 shared tables sit at a different address). Not checked against a car."
 
   - path: "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf"
     type: xdf
@@ -641,7 +704,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, p59, 1mb, 2004]
-    notes: "Canonical 'Operating System' series naming. This is the definition linked from the 2004 Sierra LM7 bin in this archive."
+    notes: "Protected: it opens in TunerPro only (other tools cannot read it, so its tables could not be counted or compared). 'Operating System' series naming. Previously the definition linked from the 2004 Sierra LM7 bin; the link now goes to 'Latest Release', which any tool can open. Kept as an alternative for TunerPro users."
 
   - path: "GM/P59/12592618/xdf/Operating System 12592618 1Mb PCM- 2005 VR1.xdf"
     type: xdf
@@ -696,7 +759,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, 512k, 2002]
-    notes: "Standard definition for OS 12212156; a separate V6-variant definition (OS12212156 - v6) is also in the archive. The Lean Cruise patch also covers this OS."
+    notes: "Protected: opens in TunerPro only (other tools cannot read it). Standard definition for OS 12212156; a separate V6-variant definition (OS12212156 - v6) is also in the archive. The Lean Cruise patch also covers this OS."
 
   - path: "GM/512K-PCM/12212156/xdf/OS12212156 - 2002 512kB PCM - v6.xdf"
     type: xdf
@@ -707,7 +770,7 @@ files:
     source: "downloaded from gearhead-efi.com (from the user's 'Bin Definitions' folder)"
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, 512k, 2002, v6]
-    notes: "V6-specific variant for the same OS as the standard 12212156 definition - different memory map/tables, both kept."
+    notes: "Protected: opens in TunerPro only (other tools cannot read it). V6-specific variant for the same OS as the standard 12212156 definition - different memory map/tables, both kept."
 
   - path: "GM/512K-PCM/12216125/xdf/Operating System 12216125 - 512Kb PCM - 2002 model year - 5.3L Flex Fuel and 8.1L engines.xdf"
     type: xdf
