@@ -204,9 +204,9 @@ The generator does **not** run the embedded-ID check on XDFs — they are defini
 ## Adding files (GitHub)
 
 On GitHub, files come in by pull request: see [CONTRIBUTING.md](CONTRIBUTING.md). The check workflow validates each BIN and the maintainer
-merges. After merging, rebuild the site with
-`python build_catalog.py --base-url /Tuning-Files --submit-url https://github.com/GT238/Tuning-Files/blob/master/CONTRIBUTING.md --report-url https://github.com/GT238/Tuning-Files/issues/new`
-(on Git Bash prefix `MSYS_NO_PATHCONV=1`) and commit `catalog/` in a pull request. The upload form below is for the self-hosted server only.
+merges. After a merge, the **Publish site** workflow (`.github/workflows/publish-site.yml`) rebuilds the site and publishes it to GitHub Pages,
+so nobody has to rebuild or commit `catalog/` by hand. (One-time setting: Settings > Pages > Source = **GitHub Actions**.) To preview locally, run
+`python build_catalog.py` as in Quick start. The upload form below is for the self-hosted server only.
 
 ## Submissions & uploads
 

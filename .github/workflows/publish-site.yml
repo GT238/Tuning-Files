@@ -1,0 +1,57 @@
+name: Publish site
+
+# Builds the catalogue site from files/ + metadata.yaml and publishes it to GitHub Pages every time master changes.
+# This means catalog/ never has to be committed or rebuilt by hand.
+# One-time setting: repository Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build the catalogue
+        run: |
+          pip install pyyaml
+          python build_catalog.py \
+            --base-url /Tuning-Files \
+            --submit-url https://github.com/GT238/Tuning-Files/blob/master/CONTRIBUTING.md \
+            --report-url https://github.com/GT238/Tuning-Files/issues/new
+
+      # The site is the repository root: catalog/ (the page) and files/ (the downloads), at the same paths as before.
+      - name: Collect the site
+        run: |
+          mkdir _site
+          cp -r catalog files _site/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

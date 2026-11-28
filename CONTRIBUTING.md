@@ -20,7 +20,7 @@ shared here for personal and educational use.
 ## With git
 
 Fork, clone, add the file and the `metadata.yaml` entry on a branch, push and open a pull request. Nothing else is needed. You do not need
-to run `build_catalog.py` or touch `catalog/`: the maintainer rebuilds the site after merging.
+to run `build_catalog.py` or touch `catalog/`: the site rebuilds itself after the maintainer merges.
 
 ## Where it goes
 
