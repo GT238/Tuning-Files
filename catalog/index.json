@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17T20:55:05+00:00",
+ "generated": "2026-11-28T19:10:11+00:00",
  "count": 54,
  "files_url": "/Tuning-Files/files/",
  "submit_url": "https://github.com/GT238/Tuning-Files/issues",
@@ -423,18 +423,19 @@
    "os_id_in_bin": true
   },
   {
-   "path": "GM/Car-V6/12594380/stock/2005 Venture 3400 stock.bin",
+   "path": "GM/Car-V6/12594382/stock/2005 Venture 3400 stock.bin",
    "name": "2005 Venture 3400 stock.bin",
    "size": 524288,
    "sha256": "dc860eca1d2c6a6f6540a576e19621025891e5aa51fde6ebf6c19fa806b4e095",
    "modified": "2020-11-26T00:34:25+00:00",
-   "download_url": "/Tuning-Files/files/GM/Car-V6/12594380/stock/2005%20Venture%203400%20stock.bin",
+   "download_url": "/Tuning-Files/files/GM/Car-V6/12594382/stock/2005%20Venture%203400%20stock.bin",
    "needs_metadata": false,
    "type": "stock",
    "manufacturer": "GM",
    "ecu": "Car-V6",
    "module": "PCM",
-   "os_id": "12594380",
+   "os_id": "12594382",
+   "cal_id": "12594380",
    "vehicle": "Chevrolet Venture",
    "engine": "3400 3.4L V6 (LA1)",
    "years": "2005",
@@ -446,8 +447,9 @@
     "la1",
     3.4
    ],
-   "notes": "No OS ID in filename; 12594380 read from bin content.",
-   "os_id_in_bin": true
+   "notes": "No OS ID in filename. PCM Hammer reads OS 12594382 from the image. 12594380, which this entry and its folder used before, is the other part number embedded in the file; in the other V6 files here that embedded number is the calibration ID (Grand Am: OS 12594385 with 12594383 inside; Monte Carlo: OS 12600191 with 12600185 inside). So it is recorded as the calibration ID, and the file is filed under its OS.",
+   "os_id_in_bin": false,
+   "cal_id_in_bin": true
   },
   {
    "path": "GM/Car-V6/12594385/stock/2005 Grand Am GT LA1 12594385.bin",
@@ -475,38 +477,6 @@
     3.4
    ],
    "notes": "Filename ID 12594385 NOT embedded; bin embeds 12594383 (likely the CAL ID). Verify which is OS vs CAL.",
-   "os_id_in_bin": false,
-   "cal_id_in_bin": true
-  },
-  {
-   "path": "GM/Car-V6/12594527/stock/05_Impala_3400_LA1  os 12594527.bin",
-   "name": "05_Impala_3400_LA1  os 12594527.bin",
-   "size": 524288,
-   "sha256": "d5fb62393c04f048f3e0b37f2cfe6004dcbee110f46982b6b65e23bf52416fbb",
-   "modified": "2020-11-26T00:33:49+00:00",
-   "download_url": "/Tuning-Files/files/GM/Car-V6/12594527/stock/05_Impala_3400_LA1%20%20os%2012594527.bin",
-   "needs_metadata": false,
-   "type": "stock",
-   "manufacturer": "GM",
-   "ecu": "Car-V6",
-   "module": "PCM",
-   "os_id": "12594527",
-   "cal_id": "12594521",
-   "vehicle": "Chevrolet Impala",
-   "engine": "LA1 3.4L V6",
-   "years": "2005",
-   "description": "Stock PCM calibration, 2005 Impala 3.4L",
-   "source": "downloaded from gearhead-efi.com (owner's collection)",
-   "source_url": "https://www.gearhead-efi.com",
-   "aliases": [
-    "2005 Impala LA1 12594527.bin"
-   ],
-   "tags": [
-    "impala",
-    "la1",
-    3.4
-   ],
-   "notes": "Filename ID 12594527 is NOT embedded; bin embeds 12594521 (likely the CAL ID - one of the two is the OS, the other the CAL). Verify in TunerPro. Former byte-identical copy '2005 Impala LA1 12594527.bin' was deleted; the name is kept as an alias.",
    "os_id_in_bin": false,
    "cal_id_in_bin": true
   },
@@ -651,6 +621,34 @@
     "e38"
    ],
    "notes": "See the other two 12585950 entries - same OS, distinct calibration. Half-ton 6.0L labeling questionable for 2004; verify application.",
+   "os_id_in_bin": true
+  },
+  {
+   "path": "GM/E38/12587603/stock/2004 Silverado 4X4 60 4L80.bin",
+   "name": "2004 Silverado 4X4 60 4L80.bin",
+   "size": 1048576,
+   "sha256": "c64cadeec3998ba087d69021a3fe8469e4362528ba26ea2775f144a0082a49c0",
+   "modified": "2021-01-07T03:26:47+00:00",
+   "download_url": "/Tuning-Files/files/GM/E38/12587603/stock/2004%20Silverado%204X4%2060%204L80.bin",
+   "needs_metadata": false,
+   "type": "stock",
+   "manufacturer": "GM",
+   "ecu": "E38",
+   "module": "PCM",
+   "os_id": "12587603",
+   "vehicle": "Chevrolet Silverado 4x4 (4L80E-equipped)",
+   "engine": "6.0L V8",
+   "years": "2004",
+   "description": "Stock PCM calibration, 2004 Silverado 4x4 6.0L with 4L80E",
+   "source": "downloaded from gearhead-efi.com (owner's collection)",
+   "source_url": "https://www.gearhead-efi.com",
+   "xdf": "GM/E38/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf",
+   "tags": [
+    6.0,
+    "4l80e",
+    "e38"
+   ],
+   "notes": "No OS ID in filename. Identified as OS 12587603: PCM Hammer reads 12587603 as the OS from the image, and the operating-system code (everything outside the 0x4000-0x1FFFF calibration area) is byte-for-byte identical to the other 12587603 files in this archive. The other part numbers inside the file (12585940, 12586212, 12587698 and more) are not its OS; which of them is its calibration ID has not been worked out. Previously filed under 'unknown' as ambiguous. The '4L80' in the name refers to the vehicle's transmission, not a TCM file.",
    "os_id_in_bin": true
   },
   {
@@ -1173,32 +1171,6 @@
    "notes": "Unusually compact (44KB) for a full E38 definition - 'VR1' is likely a revision tag. Verify table coverage in TunerPro. Linked from all 2005 E38/12592618 bins in this archive."
   },
   {
-   "path": "GM/E38/unknown/stock/2004 Silverado 4X4 60 4L80.bin",
-   "name": "2004 Silverado 4X4 60 4L80.bin",
-   "size": 1048576,
-   "sha256": "c64cadeec3998ba087d69021a3fe8469e4362528ba26ea2775f144a0082a49c0",
-   "modified": "2021-01-07T03:26:47+00:00",
-   "download_url": "/Tuning-Files/files/GM/E38/unknown/stock/2004%20Silverado%204X4%2060%204L80.bin",
-   "needs_metadata": false,
-   "type": "stock",
-   "manufacturer": "GM",
-   "ecu": "E38",
-   "module": "PCM",
-   "vehicle": "Chevrolet Silverado 4x4 (4L80E-equipped)",
-   "engine": "6.0L V8",
-   "years": "2004",
-   "description": "Stock PCM calibration, 2004 Silverado 4x4 6.0L with 4L80E",
-   "source": "downloaded from gearhead-efi.com (owner's collection)",
-   "source_url": "https://www.gearhead-efi.com",
-   "tags": [
-    6.0,
-    "4l80e",
-    "ambiguous-id",
-    "e38"
-   ],
-   "notes": "No OS ID in filename. Bin embeds 12585940 and 12586212 (and references 12587603/12587698) - OS identity ambiguous. 1MB E38-format PCM; the '4L80' in the name refers to the vehicle's transmission, not a TCM file. Verify OS/CAL in EFILive before use."
-  },
-  {
    "path": "GM/P59/12587811/xdf/12587811 OS 2025-07-17.xdf",
    "name": "12587811 OS 2025-07-17.xdf",
    "size": 1850809,
@@ -1385,6 +1357,40 @@
     "vin"
    ],
    "notes": "TCM binary - starts with donor VIN 1GNES16M956166626. TCM calibrations are often VIN-bound and may not be reusable on another vehicle. Be aware of the embedded VIN when sharing."
+  },
+  {
+   "path": "GM/Unverified/12594527/stock/05_Impala_3400_LA1  os 12594527.bin",
+   "name": "05_Impala_3400_LA1  os 12594527.bin",
+   "size": 524288,
+   "sha256": "d5fb62393c04f048f3e0b37f2cfe6004dcbee110f46982b6b65e23bf52416fbb",
+   "modified": "2020-11-26T00:33:49+00:00",
+   "download_url": "/Tuning-Files/files/GM/Unverified/12594527/stock/05_Impala_3400_LA1%20%20os%2012594527.bin",
+   "needs_metadata": false,
+   "type": "stock",
+   "manufacturer": "GM",
+   "ecu": "Unverified",
+   "module": "PCM",
+   "os_id": "12594527",
+   "cal_id": "12594521",
+   "vehicle": "Chevrolet Impala",
+   "engine": "LA1 3.4L V6",
+   "years": "2005",
+   "description": "Suspect file: PCM Hammer's file check rejects it (the parameter block is blank). 2005 Impala 3.4L.",
+   "source": "downloaded from gearhead-efi.com (owner's collection)",
+   "source_url": "https://www.gearhead-efi.com",
+   "aliases": [
+    "2005 Impala LA1 12594527.bin"
+   ],
+   "tags": [
+    "impala",
+    "la1",
+    3.4,
+    "suspect",
+    "no-param-block"
+   ],
+   "notes": "DO NOT FLASH. PCM Hammer reads OS 12594527 from the image (so the filename and folder were right) and 12594521 is the calibration ID, but its validator reports 'missing param block ... would soft brick your PCM': a 1998+ P04 needs a parameter block at 0x4000 or 0x6000, and here the whole 0x4000-0x7FFF area is blank (0xFF), while the other four V6 files in this archive have data in it. The whole-file checksum is correct. Possibly a read of a PCM whose parameter block was erased or never programmed; not confirmed. Moved here from Car-V6 on that evidence. Former byte-identical copy '2005 Impala LA1 12594527.bin' was deleted; the name is kept as an alias.",
+   "os_id_in_bin": false,
+   "cal_id_in_bin": true
   },
   {
    "path": "GM/Unverified/12595726/stock/2005 TrailblazerI6Auto.bin",
