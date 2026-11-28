@@ -1,0 +1,56 @@
+name: I used this file
+description: Tell others whether an archived file worked for you
+title: "Report: "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A report is **your own account**, not a guarantee. The maintainer adds it to the archive's metadata, and your name and vehicle are shown with it. Only report a file you actually flashed or used yourself.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: Filled in by the link on the site. Leave as is.
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the file you used
+      description: Filled in by the link on the site. Lets us know you used this exact file.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Worked
+        - Problem
+    validations:
+      required: true
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle and engine
+      placeholder: "2003 Silverado 5.3, 4L60E"
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: How you used it
+      placeholder: "Flashed with PCM Hammer 1.x over OBDX Pro, then drove 200 miles"
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Notes
+      description: What worked, or what went wrong (error messages, codes, symptoms).
+  - type: input
+    id: who
+    attributes:
+      label: Name to show
+      description: A name or forum handle. It will be public.
+    validations:
+      required: true
