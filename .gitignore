@@ -1,5 +1,6 @@
-# generated site -- always rebuild from files/ + metadata.yaml
-# (committed to git so GitHub Pages can serve it)
+# generated site -- always rebuilt from files/ + metadata.yaml
+# (the Publish site workflow builds it on GitHub; run build_catalog.py to preview locally)
+catalog/
 # python cruft
 __pycache__/
 *.pyc
