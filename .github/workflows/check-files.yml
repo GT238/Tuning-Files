@@ -1,0 +1,50 @@
+name: Check BIN files
+
+# Runs on every pull request. To stop a failing file being merged, make this check required:
+# repository Settings > Branches > branch protection rule > "Require status checks to pass before merging" > select "check".
+# (There is deliberately no `paths:` filter: a required check that does not run on some pull requests leaves them waiting forever.
+# The script says "no BIN files changed" and passes.)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The checker is built from the PcmSuite project, pinned to one commit so the rules cannot change under a pull request that is
+  # already open. To pick up newer rules, change this to a newer commit of GT238/PcmHammerSuite (the checker is in src/PcmSuite.TuneCheck).
+  TUNECHECK_REPO: GT238/PcmHammerSuite
+  TUNECHECK_REF: 13983e31e4ce5b52f0127d4785dbd5001e9e2d9f
+
+jobs:
+  check:
+    runs-on: windows-latest
+
+    steps:
+      # This repository, with enough history to see what the pull request changed. Its files are only read as data.
+      - name: Checkout the archive
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # The checker uses PCM Hammer's own file validator, which PcmSuite includes as a submodule.
+      - name: Checkout the checker (PcmSuite, with PCM Hammer)
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.TUNECHECK_REPO }}
+          ref: ${{ env.TUNECHECK_REF }}
+          submodules: recursive
+          path: tunecheck-src
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.x'
+
+      - name: Build the checker
+        run: dotnet publish tunecheck-src/src/PcmSuite.TuneCheck --configuration Release --output tunecheck-bin
+
+      - name: Check the BIN files this pull request adds or changes
+        shell: bash
+        run: bash .github/scripts/check-bins.sh "${{ github.event.pull_request.base.sha }}" tunecheck-bin/tunecheck.dll
