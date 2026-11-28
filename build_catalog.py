@@ -32,10 +32,14 @@ META_FIELDS = [
     "type", "manufacturer", "ecu", "module", "os_id", "cal_id",
     "vehicle", "engine", "years", "transmission",
     "description", "source", "source_url", "author", "aliases", "xdf", "tools", "tags",
-    "verified", "notes", "duplicate_of",
+    "file_check", "file_check_date", "verified", "notes", "duplicate_of",
 ]
 
 VALID_TYPES = {"stock", "tune", "xdf", "tool", "doc", "other"}
+
+# What PCM Hammer's own file check said about a bin: valid (a sound image, checksums right), invalid, or
+# not-supported (a kind of file it does not check). This says nothing about whether the file was ever used in a car.
+VALID_FILE_CHECKS = {"valid", "invalid", "not-supported"}
 
 # checksum plugin auto-suggest: applies to the P01/P59 bin family only
 PLUGIN_PATH = "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
@@ -125,6 +129,8 @@ def build_entries(found, metadata, files_url):
                 multi_xdf.append((rel, cands))
         if e.get("type") and e["type"] not in VALID_TYPES:
             print(f"  WARNING: unknown type '{e['type']}' on {rel}")
+        if e.get("file_check") and e["file_check"] not in VALID_FILE_CHECKS:
+            print(f"  WARNING: unknown file_check '{e['file_check']}' on {rel}")
         # verify claimed IDs against bin content (calibration images only --
         # XDFs are XML definitions; their OS attribution comes from the filename)
         for idk in ("os_id", "cal_id"):

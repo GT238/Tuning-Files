@@ -74,9 +74,24 @@ function chips(f) {
   return html;
 }
 
+// What PCM Hammer's own file check said about a bin. This is not a test on a car: nothing here says a file was ever used.
+function checkNote(f) {
+  if (f.type !== "stock" && f.type !== "tune") return "";
+  const when = f.file_check_date ? ` on ${f.file_check_date}` : "";
+  const status = {
+    valid: ["chk-valid", "✓ file check: valid", `PCM Hammer's file check${when}: a recognised image with correct checksums. Does not mean the file has been tested on a car.`],
+    invalid: ["chk-invalid", "✗ fails file check", `PCM Hammer's file check${when} rejects this file. Do not flash it.`],
+    "not-supported": ["chk-na", "not checkable", `PCM Hammer does not check this kind of file${when}, so its soundness is unknown.`],
+  }[f.file_check];
+  if (!status) return "";
+  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> <span class="untested">not tested on a car</span></div>`;
+}
+
 function idCell(f) {
   let html = `<span class="mono">${esc([f.os_id, f.cal_id].filter(Boolean).join(" / ") || "—")}</span>`;
-  if (f.os_id && f.os_id_in_bin === false) {
+  // The text scan below only finds a part number written inside the file. For some files (the V6 P04 ones) that is the calibration
+  // number, not the OS. When PCM Hammer's file check accepted the image it has read the OS ID itself, so the scan's doubt is dropped.
+  if (f.os_id && f.os_id_in_bin === false && f.file_check !== "valid") {
     html += ` <span class="badge t-missing" title="OS ID from metadata not found as text inside the bin — filename may be wrong, verify before use">ID?</span>`;
   }
   return html;
@@ -111,6 +126,7 @@ function rowHtml(f) {
     <td class="mono hash"><span title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</span>
       <button class="copy" data-hash="${esc(f.sha256)}" title="Copy full SHA-256">copy</button></td>
     <td class="notes">${esc(f.description || "")}
+      ${checkNote(f)}
       ${chips(f)}
       ${f.author ? `<div class="sub">by ${esc(f.author)}</div>` : ""}
       ${f.source ? `<div class="sub">source: ${esc(f.source)}</div>` : ""}
