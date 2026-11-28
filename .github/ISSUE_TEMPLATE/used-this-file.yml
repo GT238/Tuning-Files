@@ -1,7 +1,7 @@
 name: I used this file
 description: Tell others whether an archived file worked for you
 title: "Report: "
-labels: ["report"]
+labels: ["Report"]
 body:
   - type: markdown
     attributes:
