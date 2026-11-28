@@ -201,6 +201,13 @@ Definitions live alongside the bins they apply to (`files/<...>/xdf/`) and appea
 
 The generator does **not** run the embedded-ID check on XDFs — they are definitions, not calibration images, so their OS attribution comes from the filename.
 
+## Adding files (GitHub)
+
+On GitHub, files come in by pull request: see [CONTRIBUTING.md](CONTRIBUTING.md). The check workflow validates each BIN and the maintainer
+merges. After merging, rebuild the site with
+`python build_catalog.py --base-url /Tuning-Files --submit-url https://github.com/GT238/Tuning-Files/blob/master/CONTRIBUTING.md --report-url https://github.com/GT238/Tuning-Files/issues/new`
+(on Git Bash prefix `MSYS_NO_PATHCONV=1`) and commit `catalog/` in a pull request. The upload form below is for the self-hosted server only.
+
 ## Submissions & uploads
 
 **Phase 1 (now): maintainer-curated.** You collect files, write metadata, rebuild. This is what keeps the archive trustworthy.
