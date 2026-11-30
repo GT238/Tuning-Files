@@ -122,8 +122,26 @@ function usedByCell(f) {
   return `<div class="sub">used by: ${shown}${more}</div>`;
 }
 
-function rowHtml(f) {
+function vehicleCell(f) {
   const vehicle = [f.vehicle, f.engine, f.years].filter(Boolean);
+  if (vehicle.length) return esc(vehicle.join(" · "));
+  if (f.type === "xdf" && f.os_id) return `<span class="sub">any vehicle running OS ${esc(f.os_id)}</span>`;
+  return "—";
+}
+
+// Less-used detail (where the file came from, maintainer notes, which bins use it) sits behind a "more" toggle.
+function moreDetails(f) {
+  const parts = [
+    f.source ? `<div class="sub">source: ${esc(f.source)}</div>` : "",
+    f.notes ? `<div class="sub">${esc(f.notes)}</div>` : "",
+    usedByCell(f),
+  ].filter(Boolean);
+  return parts.length ? `<details class="more"><summary>more</summary>${parts.join("")}</details>` : "";
+}
+
+function dateOnly(iso) { return (iso || "").slice(0, 10); }
+
+function rowHtml(f) {
   const canon = f.duplicate_of ? state.byPath[f.duplicate_of] : null;
   const dup = f.duplicate_of
     ? `<div class="sub"><a class="dup-link" href="${esc(canon ? canon.download_url : "#")}" title="Byte-identical to this file">⧉ duplicate of ${esc(f.duplicate_of.split("/").pop())}</a></div>`
@@ -136,21 +154,20 @@ function rowHtml(f) {
       ${f.needs_metadata ? '<span class="badge t-missing">needs info</span>' : ""}
       ${f.verified ? '<span class="badge t-stock">verified</span>' : ""}
     </td>
-    <td>${esc(vehicle.join(" · ") || "—")}</td>
-    <td>${esc([f.manufacturer, f.ecu, f.module].filter(Boolean).join(" / ") || "—")}</td>
-    <td>${idCell(f)}</td>
-    <td class="num">${humanSize(f.size)}</td>
-    <td class="mono hash"><span title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</span>
+    <td class="vehicle" data-label="Vehicle">${vehicleCell(f)}</td>
+    <td data-label="ECU">${esc([f.manufacturer, f.ecu, f.module].filter(Boolean).join(" / ") || "—")}</td>
+    <td data-label="OS / Cal ID">${idCell(f)}</td>
+    <td class="num" data-label="Size">${humanSize(f.size)}
+      ${f.modified ? `<div class="sub" title="Last changed in the archive">${esc(dateOnly(f.modified))}</div>` : ""}</td>
+    <td class="mono hash" data-label="SHA-256"><span title="${esc(f.sha256)}">${esc(f.sha256.slice(0, 12))}…</span>
       <button class="copy" data-hash="${esc(f.sha256)}" title="Copy full SHA-256">copy</button></td>
-    <td class="notes">${esc(f.description || "")}
+    <td class="notes" data-label="Notes">${esc(f.description || "")}
       ${checkNote(f)}
       ${reportNote(f)}
       ${chips(f)}
       ${f.author ? `<div class="sub">by ${esc(f.author)}</div>` : ""}
-      ${f.source ? `<div class="sub">source: ${esc(f.source)}</div>` : ""}
       ${dup}
-      ${usedByCell(f)}
-      ${f.notes ? `<div class="sub">${esc(f.notes)}</div>` : ""}
+      ${moreDetails(f)}
     </td>
   </tr>`;
 }
@@ -193,6 +210,14 @@ function wire() {
   el("f-type").addEventListener("change", e => { state.type = e.target.value; render(); });
   el("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
   el("f-needs").addEventListener("change", e => { state.needsOnly = e.target.checked; render(); });
+  document.addEventListener("keydown", e => {
+    const t = e.target;
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey &&
+        !(t instanceof HTMLInputElement || t instanceof HTMLSelectElement || t instanceof HTMLTextAreaElement || t.isContentEditable)) {
+      e.preventDefault();
+      el("search").focus();
+    }
+  });
   document.addEventListener("click", e => {
     const btn = e.target.closest("button.copy");
     if (btn) {
@@ -202,6 +227,19 @@ function wire() {
     }
   });
 }
+
+// The column headings pin just below the search bar while it is pinned (wide screens only).
+function trackControlsHeight() {
+  const controls = el("controls");
+  const set = () => {
+    const pinned = getComputedStyle(controls).position === "sticky";
+    document.documentElement.style.setProperty("--controls-h", pinned ? controls.offsetHeight + "px" : "0px");
+  };
+  if (window.ResizeObserver) new ResizeObserver(set).observe(controls);
+  window.addEventListener("resize", set);
+  set();
+}
+trackControlsHeight();
 
 fetch("index.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
