@@ -795,3 +795,13 @@ files:
     source_url: "https://www.gearhead-efi.com"
     tags: [xdf, patch, lean-cruise]
     notes: "Small patch definition (~2KB) - lean cruise tables only, not a full definition. Covers OS 12212156, 12587603 and 12587604; use alongside the full definition for the OS you are tuning."
+
+  - path: GM/Unverified/unknown/stock/2005 saab 9-7x 4.2 12595726_exported.bin
+    type: stock
+    manufacturer: GM
+    ecu: Unverified
+    vehicle: 2005 SAAB
+    description: random file for test
+    source: pcmhacking.net
+    author: GT238
+    notes: 'Submitted by @GT238 in issue #15. Filed as Unverified: ECU family or OS id not given.'
