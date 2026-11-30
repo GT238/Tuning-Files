@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks every BIN a pull request adds or changes under files/, with tunecheck.
+# Checks every BIN a pull request adds, changes or moves under files/, with tunecheck.
 #
 #   check-bins.sh <base commit> <path to tunecheck.dll>
 #
@@ -74,7 +74,7 @@ while IFS= read -r -d '' f; do
   echo "[$verdict] $f"
   rows+="| \`$f\` | **$verdict** |"$'\n'
   details+=$'\n'"<details><summary>$verdict: <code>$f</code></summary>"$'\n\n```\n'"$out"$'\n```\n\n</details>\n'
-done < <(git diff -z --name-only --diff-filter=AM "$BASE"...HEAD -- files)
+done < <(git diff -z --name-only --diff-filter=AMR "$BASE"...HEAD -- files)
 
 {
   echo "## BIN file checks"

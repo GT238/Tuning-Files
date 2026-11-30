@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir _site
           cp -r catalog files _site/
+          rm -rf _site/files/_inbox   # submissions waiting to be filed are never downloadable
           cp templates/site-root.html _site/index.html   # the bare site address sends people on to catalog/
 
       - uses: actions/upload-pages-artifact@v4
