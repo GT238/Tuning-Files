@@ -48,13 +48,27 @@ VALID_FILE_CHECKS = {"valid", "invalid", "not-supported"}
 # Self-reported, so the site shows them as reports and never as a guarantee.
 VALID_REPORT_RESULTS = {"worked", "problem"}
 
-# checksum plugin auto-suggest: applies to the P01/P59 bin family only
-PLUGIN_PATH = "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
-AUTO_TOOL_ECUS = {"Car-LS", "P59"}
-
-
 def norm(p):
     return p.replace("\\", "/").strip().strip("/")
+
+
+def load_tools(path):
+    """The tools list (tools.yaml): each tool described once, linked from the files that need it.
+
+    A file's `tools` field may name a tool by its id from this list, a path under files/, or a web address.
+    A tool with `families` is linked automatically to files of those ECU families (and `types`).
+    """
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        tools = (yaml.safe_load(f) or {}).get("tools", []) or []
+    good = []
+    for t in tools:
+        if not isinstance(t, dict) or not t.get("id") or not t.get("name") or not t.get("url"):
+            print(f"  WARNING: tools.yaml entry needs id, name and url: {t}")
+            continue
+        good.append(t)
+    return good
 
 
 def load_metadata(path):
@@ -111,7 +125,8 @@ def git_dates(files_dir):
     return dates
 
 
-def build_entries(found, metadata, files_url, commit_dates=None):
+def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
+    tool_ids = {t["id"] for t in tools}
     entries, missing, dangling, id_mismatch = [], [], [], []
     cvn_ref = cvn.load_reference()
     cvn_modified_stock = []
@@ -142,13 +157,14 @@ def build_entries(found, metadata, files_url, commit_dates=None):
         for k in META_FIELDS:
             if k in meta and meta[k] not in (None, ""):
                 e[k] = meta[k]
-        # auto-suggest the P01/P59 checksum plugin for calibration bins of the
-        # family it covers (per the DLL's own strings: "GM P01/P59", 512kB/1MB).
-        # Only Car-LS / P59 -- NOT E38/Duramax/TCM/512K-PCM, different families.
-        if (not e.get("tools") and e.get("type") in ("stock", "tune")
-                and e.get("ecu") in AUTO_TOOL_ECUS and PLUGIN_PATH in found):
-            e["tools"] = [PLUGIN_PATH]
-            e["tools_suggested"] = True
+        # link the tools a file of this ECU family needs (tools.yaml `families`), e.g. the P01/P59
+        # checksum plugin for P01/P59 BINs and their XDFs
+        for tool in tools:
+            if (e.get("ecu") in (tool.get("families") or [])
+                    and e.get("type") in (tool.get("types") or ["stock", "tune", "xdf"])
+                    and tool["id"] not in (e.get("tools") or [])):
+                e["tools"] = list(e.get("tools") or []) + [tool["id"]]
+                e["tools_suggested"] = True
         # auto-suggest a linked XDF when exactly one archived definition exists
         # for the bin's OS ID (an XDF defines the OS, not the vehicle).
         if (not e.get("xdf") and e.get("type") in ("stock", "tune") and e.get("os_id")):
@@ -189,7 +205,7 @@ def build_entries(found, metadata, files_url, commit_dates=None):
         if e.get("xdf") and norm(e["xdf"]) not in found:
             dangling.append((rel, e["xdf"]))
         for t in (e.get("tools") or []):
-            if norm(t) not in found:
+            if t not in tool_ids and not t.startswith(("https://", "http://")) and norm(t) not in found:
                 dangling.append((rel, t))
         entries.append(e)
         if not meta:
@@ -218,6 +234,7 @@ def main():
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent))
     ap.add_argument("--files-dir", default="files")
     ap.add_argument("--meta", default="metadata.yaml")
+    ap.add_argument("--tools", default="tools.yaml")
     ap.add_argument("--templates", default="templates")
     ap.add_argument("--out", default="catalog")
     ap.add_argument("--files-url", default="/files/")
@@ -238,10 +255,11 @@ def main():
     files_dir.mkdir(parents=True, exist_ok=True)
 
     metadata = load_metadata(meta_path)
+    tools = load_tools(root / a.tools)
     found = scan_files(files_dir)
     base = a.base_url.rstrip("/")
     files_url_full = base + a.files_url
-    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir))
+    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir), tools)
     dup_groups = find_duplicates(entries)
     orphans = sorted(set(metadata) - set(found))
 
@@ -253,6 +271,7 @@ def main():
         "files_url": files_url_full,
         "submit_url": a.submit_url,
         "report_url": a.report_url or (a.submit_url.rstrip("/") + "/new" if a.submit_url.rstrip("/").endswith("/issues") else ""),
+        "tools": tools,
         "files": entries,
     }
     (out_dir / "index.json").write_text(

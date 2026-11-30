@@ -1,6 +1,6 @@
 "use strict";
 
-const state = { files: [], byPath: {}, usedBy: {}, q: "", maker: "all", type: "all", sort: "path", needsOnly: false, filesUrl: "/files/" };
+const state = { files: [], byPath: {}, usedBy: {}, tools: {}, q: "", maker: "all", type: "all", sort: "path", needsOnly: false, filesUrl: "/files/" };
 
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
@@ -68,10 +68,32 @@ function chips(f) {
     html += ` <span class="xdf-link muted" title="Multiple XDF definitions exist for this OS ID - review in the repo and pick: ${esc(f.xdf_candidates.join(" | "))}">⧉ ${f.xdf_candidates.length} XDFs?</span>`;
   }
   for (const t of (f.tools || [])) {
-    const auto = f.tools_suggested ? " (auto-suggested for this file family)" : "";
-    html += ` <a class="xdf-link" href="${esc(refUrl(t))}" title="Related tool: ${esc(t.split("/").pop())}${auto}">⛭ tool</a>`;
+    const tool = state.tools[t];
+    if (tool) {
+      // A tool from tools.yaml: its address is kept there, once, and links to the author's own page.
+      const by = tool.by ? `, by ${tool.by}` : "";
+      html += ` <a class="xdf-link" href="${esc(tool.url)}" target="_blank" rel="noopener"
+        title="${esc(`${tool.name}${by}: ${tool.what || ""}\nOpens the author's page. All tools: see Tools at the bottom of this page.`)}">⛭ ${esc(tool.chip || tool.name)} ↗</a>`;
+    } else if (/^https?:\/\//.test(t)) {
+      html += ` <a class="xdf-link" href="${esc(t)}" target="_blank" rel="noopener" title="Related tool, on its author's site">⛭ tool ↗</a>`;
+    } else {
+      html += ` <a class="xdf-link" href="${esc(refUrl(t))}" title="Related tool: ${esc(t.split("/").pop())}">⛭ tool</a>`;
+    }
   }
   return html;
+}
+
+// The Tools section: every tool in tools.yaml, described once.
+function renderTools(tools) {
+  const list = el("tools-list");
+  if (!list) return;
+  if (!tools.length) {
+    el("tools").hidden = true;
+    return;
+  }
+  list.innerHTML = tools.map(t => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>${
+    t.by ? ` <span class="sub">by ${esc(t.by)}${t.license ? ", " + esc(t.license) : ""}</span>` : (t.license ? ` <span class="sub">${esc(t.license)}</span>` : "")
+  }<br>${esc(t.what || "")}</li>`).join("");
 }
 
 // What PCM Hammer's own file check said about a bin. This is not a test on a car: nothing here says a file was ever used.
@@ -263,6 +285,8 @@ fetch("index.json")
     state.files = data.files || [];
     state.filesUrl = data.files_url || "/files/";
     state.reportUrl = data.report_url || "";
+    state.tools = Object.fromEntries((data.tools || []).map(t => [t.id, t]));
+    renderTools(data.tools || []);
     if (data.submit_url) {
       const h = document.getElementById("submit-header");
       if (h) h.href = data.submit_url;

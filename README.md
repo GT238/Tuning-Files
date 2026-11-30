@@ -22,6 +22,10 @@ python -m http.server 8000       # local preview: http://localhost:8000/catalog/
 .
 ├── build_catalog.py        # generator: scans files/, merges metadata, builds the site
 ├── metadata.yaml           # human-curated info for every file (the important part)
+├── tools.yaml              # each tool described once (checksum plugins, PCM Hammer, TunerPro);
+│                           #   the site's Tools section and the ⛭ links on files come from here
+├── cvn.py                  # factory CVN check (see Trust & verification)
+├── data/                   # reference data: GM CVN list (data/README.md)
 ├── files/                  # THE ARCHIVE -- all bins, xdfs, tunes
 │   └── <Manufacturer>/<ECU family>/<OS or Cal ID>/{stock,tunes,xdf,...}/
 │       examples:
