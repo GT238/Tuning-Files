@@ -1,9 +1,15 @@
-<!-- Thanks for adding a file. See CONTRIBUTING.md. Delete lines that do not apply. -->
+<!-- Thanks for adding a file! Fill in what you know and leave the rest blank. See CONTRIBUTING.md. -->
 
-**What this adds** (file names, vehicle, where the file came from):
+**File name(s):**
 
-- [ ] I have the right to share this file, and `source` in the entry says where it came from
-- [ ] It is filed under the OS id that is inside the BIN, in `stock/`, `tunes/` or `xdf/`
-- [ ] I added one entry per file to `metadata.yaml`
-- [ ] For a tune: the description says which stock BIN it is based on
-- [ ] I did not edit `catalog/`, and I did not add `file_check`, `verified` or `reports`
+**Vehicle** (year, make, model):
+
+**Engine and transmission:**
+
+**Where the file came from** (for example "my own read with PCM Hammer", or a website):
+
+**Is it stock or tuned?** If tuned, which stock file is it based on?
+
+**Anything else** (OS id or CAL id if you know them, what's been changed in a tune):
+
+- [ ] I have the right to share this file
