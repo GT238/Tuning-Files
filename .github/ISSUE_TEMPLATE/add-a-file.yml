@@ -11,6 +11,8 @@ body:
 
         **GitHub only accepts .zip attachments**, so zip your file first. On Windows: right-click the file > **Compress to ZIP file** (or **Send to > Compressed (zipped) folder**).
         One zip can hold several files if they share the details below. 25 MB at most.
+
+        What you write in this form is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) so the community can always reuse it; the file itself stays its owner's ([details](https://github.com/GT238/Tuning-Files/blob/master/LICENSES.md)).
   - type: textarea
     id: zip
     attributes:
