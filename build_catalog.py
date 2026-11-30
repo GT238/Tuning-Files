@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -84,7 +85,31 @@ def scan_files(files_dir):
     return found
 
 
-def build_entries(found, metadata, files_url):
+def git_dates(files_dir):
+    """Date of the last commit that touched each file, keyed by path relative to files_dir.
+
+    A fresh checkout (as in the Publish site workflow) gives every file the same modification time,
+    so the commit date is what says when a file was added or changed. Needs the full history
+    (actions/checkout with fetch-depth: 0). Files git does not know about fall back to their mtime.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "-c", "core.quotepath=off", "-C", str(files_dir), "log",
+             "--relative", "--name-only", "--format=%x00%cI", "--", "."],
+            capture_output=True, text=True, encoding="utf-8", check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, current = {}, None
+    for line in out.splitlines():
+        if line.startswith("\x00"):
+            current = line[1:].strip()
+        elif line.strip() and current:
+            dates.setdefault(norm(line), current)  # newest commit comes first
+    return dates
+
+
+def build_entries(found, metadata, files_url, commit_dates=None):
     entries, missing, dangling, id_mismatch = [], [], [], []
     multi_xdf = []
     # index archived XDFs by the OS segment of their path (ecu/<osid>/xdf/...)
@@ -103,7 +128,7 @@ def build_entries(found, metadata, files_url):
             "name": Path(rel).name,
             "size": st.st_size,
             "sha256": hashlib.sha256(data).hexdigest(),
-            "modified": datetime.fromtimestamp(
+            "modified": (commit_dates or {}).get(rel) or datetime.fromtimestamp(
                 st.st_mtime, tz=timezone.utc
             ).isoformat(timespec="seconds"),
             "download_url": files_url.rstrip("/") + "/"
@@ -204,7 +229,7 @@ def main():
     found = scan_files(files_dir)
     base = a.base_url.rstrip("/")
     files_url_full = base + a.files_url
-    entries, missing, dangling, id_mismatch, multi_xdf = build_entries(found, metadata, files_url_full)
+    entries, missing, dangling, id_mismatch, multi_xdf = build_entries(found, metadata, files_url_full, git_dates(files_dir))
     dup_groups = find_duplicates(entries)
     orphans = sorted(set(metadata) - set(found))
 

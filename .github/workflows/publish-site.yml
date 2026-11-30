@@ -22,7 +22,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Full history: build_catalog.py dates each file by its last commit (a fresh checkout gives every file the same time).
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -41,6 +44,7 @@ jobs:
         run: |
           mkdir _site
           cp -r catalog files _site/
+          cp templates/site-root.html _site/index.html   # the bare site address sends people on to catalog/
 
       - uses: actions/upload-pages-artifact@v4
         with:
