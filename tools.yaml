@@ -1,0 +1,41 @@
+# Tools the archive points people to. Each tool is described ONCE here; the site lists them in its Tools
+# section, and files that need a tool refer to it by its id. To change a tool's address, change it here only.
+#
+# Fields:
+#   id          (required) short name files use to refer to the tool, e.g. in metadata.yaml: tools: [gm-checksum-plugins]
+#   name        (required) what the site calls it
+#   url         (required) the author's own page for it (link to the author, not to a copy)
+#   by          who made it
+#   license     its license, if known
+#   what        one or two sentences: what it is for
+#   chip        label shown next to each file that needs it (only with `families`)
+#   families    ECU families (the `ecu` field) whose files get this tool linked automatically
+#   types       which file types in those families get it (stock, tune, xdf); default: all three
+
+tools:
+  - id: gm-checksum-plugins
+    name: GM checksum plugins for TunerPro
+    url: https://github.com/joukoy/gm-checksum-plugins
+    by: joukoy
+    license: Apache-2.0
+    what: >-
+      TunerPro plugins that correct a BIN's checksums after you edit it, so the PCM accepts it. The P01/P59 plugin covers
+      512 KB and 1 MB P01/P59 images; the same page has plugins for E38/E67, V6 and P12.
+    chip: checksum plugin
+    families: [P01, 512K-PCM, P59, Car-LS]   # 512K-PCM is the P01 (512 KB); Car-LS is P59 hardware
+    types: [stock, tune, xdf]
+
+  - id: pcm-hammer
+    name: PCM Hammer
+    url: https://github.com/PcmHammer/PcmHammer
+    by: the PCM Hammer project
+    license: GPL-3.0 (except the PCM-side kernel)
+    what: >-
+      Reads, writes and logs GM PCMs over OBD. The archive's file check uses its validator, so a file that passes here is
+      one PCM Hammer accepts. Keep a backup read of your own PCM before you write anything.
+
+  - id: tunerpro
+    name: TunerPro
+    url: https://www.tunerpro.net/
+    what: >-
+      The editor that opens the archive's XDF definitions, to view and change a BIN's tables.

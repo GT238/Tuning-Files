@@ -119,6 +119,9 @@ footer {
   color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line);
 }
 footer h2 { font-size: .85rem; color: var(--text); margin: 16px 0 6px; }
+.tools { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.tools li { color: var(--text); }
+.tools a { font-weight: 600; }
 .legend { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
 .legend .badge { margin-right: 2px; }
 .legal { margin-top: 8px; }

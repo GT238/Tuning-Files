@@ -20,6 +20,8 @@
 #   source        where the file came from (own scan, forum user, ... )
 #   source_url    optional link
 #   xdf           path (relative to files/) of a compatible XDF definition
+#   tools         tools this file needs: an id from tools.yaml, or a path under files/. Usually left out:
+#                 tools.yaml links them automatically by ECU family (e.g. the P01/P59 checksum plugin).
 #   tags          free-form keywords
 #   verified      true if the checksum was confirmed against a known-good copy
 #   notes         anything else
@@ -54,7 +56,6 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [corvette, ls, m6, verify-attribution]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "OS 12587603 is embedded in the bin. That OS is shared across cars and trucks (OSs are year/platform-wide, not vehicle-specific - see the README primer); the other calibration in this archive on the same OS is a car application, which is normal. Attribution per filename; confirm the CAL ID in TunerPro/EFILive before flashing."
 
   - path: "GM/Car-LS/12592433/stock/'04 CTS-V LS6 M6 os12592433.bin"
@@ -73,7 +74,6 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [cts-v, ls6, m6]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "OS 12592433 embedded (bin also references the 12592434/12592435/12592980 series). Application per filename."
 
   - path: "GM/Car-LS/12587604/stock/'04 GTO M6 os12587604.bin"
@@ -93,7 +93,6 @@ files:
     source_url: "https://www.gearhead-efi.com"
     tags: [gto, ls1, m6]
     aliases: ["2005GTO_200572977.bin"]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "OS 12587604 embedded. Former byte-identical copy '2005GTO_200572977.bin' (mislabeled '2005') was deleted - the name is kept as an alias."
 
   - path: "GM/P59/12585950/stock/04 Chevy 2500 4x4 LQ4 6.0L os12585950.bin"
@@ -163,7 +162,6 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [gto, ls1]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "No IDs in filename; bin embeds OS 12587604 (same OS as '04 GTO M6) but different calibration bytes - distinct cal, same OS."
 
   - path: "GM/P59/12587603/stock/Stock_2004_GMC_Sierra_1500_4x4_Lm7_4l60e_truck_copy(12587603).bin"
@@ -201,7 +199,6 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [cts-v, ls6, m6]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "OS 12592618 embedded - the same OS used by the 2005 truck calibrations in this archive (GM shared OS numbers across platforms). Verify application via CAL ID before flashing."
 
   - path: "GM/P59/12592618/stock/'05 Chevy 1500 4x4 os 12592618.bin"
@@ -546,7 +543,6 @@ files:
     source: "pcmhacking.net forum topic 7949 - '2006 P59 XDF Files Inside' by Phoenix (files dated 2025-07-17)"
     source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
     tags: [xdf, p59, 2006, ls]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "Posted by Phoenix in pcmhacking.net topic 7949 ('2006 P59 XDF Files Inside'). Based on the 12587603 XDF that many contributors worked on - Phoenix credits the community for the base. Post edit history: v2.0+ corrections include transmission gear ratio table + B3627/B3628 (04/17/25), VATS settings verified with EFILive (04/06/23), transient fuel parameters added (09/19/22); post warns to delete anything older than v2.0. 2006 P59 OS per the post title - one OS serves many 2006 cars and trucks (OSs are year/platform-wide, not vehicle-specific). No bins for this OS in the archive yet; pairs with the GM P01/P59 checksum plugin."
   - path: "GM/P59/12605114/xdf/12605114 OS 2025-07-17.xdf"
     type: xdf
@@ -559,7 +555,6 @@ files:
     source: "pcmhacking.net forum topic 7949 - '2006 P59 XDF Files Inside' by Phoenix (files dated 2025-07-17)"
     source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
     tags: [xdf, p59, 2006, ls]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "Posted by Phoenix in pcmhacking.net topic 7949 ('2006 P59 XDF Files Inside'). Based on the 12587603 XDF that many contributors worked on - Phoenix credits the community for the base. Post edit history: v2.0+ corrections include transmission gear ratio table + B3627/B3628 (04/17/25), VATS settings verified with EFILive (04/06/23), transient fuel parameters added (09/19/22); post warns to delete anything older than v2.0. 2006 P59 OS per the post title - one OS serves many 2006 cars and trucks (OSs are year/platform-wide, not vehicle-specific). No bins for this OS in the archive yet; pairs with the GM P01/P59 checksum plugin."
   - path: "GM/P59/12606807/xdf/12606807 OS 2025-07-17.xdf"
     type: xdf
@@ -572,7 +567,6 @@ files:
     source: "pcmhacking.net forum topic 7949 - '2006 P59 XDF Files Inside' by Phoenix (files dated 2025-07-17)"
     source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
     tags: [xdf, p59, 2006, ls]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "Posted by Phoenix in pcmhacking.net topic 7949 ('2006 P59 XDF Files Inside'). Based on the 12587603 XDF that many contributors worked on - Phoenix credits the community for the base. Post edit history: v2.0+ corrections include transmission gear ratio table + B3627/B3628 (04/17/25), VATS settings verified with EFILive (04/06/23), transient fuel parameters added (09/19/22); post warns to delete anything older than v2.0. 2006 P59 OS per the post title - one OS serves many 2006 cars and trucks (OSs are year/platform-wide, not vehicle-specific). No bins for this OS in the archive yet; pairs with the GM P01/P59 checksum plugin."
   - path: "GM/P59/12613246/xdf/12613246 OS 2025-07-17.xdf"
     type: xdf
@@ -585,7 +579,6 @@ files:
     source: "pcmhacking.net forum topic 7949 - '2006 P59 XDF Files Inside' by Phoenix (files dated 2025-07-17)"
     source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
     tags: [xdf, p59, 2006, ls]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "CAUTION: Phoenix's post lists this OS as 12629623 while the file itself says 12613246 everywhere (filename, deftitle, 'use only for' line). Both OS numbers appear to be real, so this is an unresolved ambiguity - not a proven typo. Confirm which OS the file actually defines before tuning with it. Posted by Phoenix in pcmhacking.net topic 7949 ('2006 P59 XDF Files Inside'). Based on the 12587603 XDF that many contributors worked on - Phoenix credits the community for the base. Post edit history: v2.0+ corrections include transmission gear ratio table + B3627/B3628 (04/17/25), VATS settings verified with EFILive (04/06/23), transient fuel parameters added (09/19/22); post warns to delete anything older than v2.0. 2006 P59 OS per the post title - one OS serves many 2006 cars and trucks (OSs are year/platform-wide, not vehicle-specific). No bins for this OS in the archive yet; pairs with the GM P01/P59 checksum plugin."
   - path: "GM/P59/12639623/xdf/12639623 OS 2025-07-17.xdf"
     type: xdf
@@ -598,18 +591,7 @@ files:
     source: "pcmhacking.net forum topic 7949 - '2006 P59 XDF Files Inside' by Phoenix (files dated 2025-07-17)"
     source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
     tags: [xdf, p59, 2006, ls]
-    tools: ["GM/P59/tools/GM-P01-P59-checksum-plugin.dll"]
     notes: "Posted by Phoenix in pcmhacking.net topic 7949 ('2006 P59 XDF Files Inside'). Based on the 12587603 XDF that many contributors worked on - Phoenix credits the community for the base. Post edit history: v2.0+ corrections include transmission gear ratio table + B3627/B3628 (04/17/25), VATS settings verified with EFILive (04/06/23), transient fuel parameters added (09/19/22); post warns to delete anything older than v2.0. 2006 P59 OS per the post title - one OS serves many 2006 cars and trucks (OSs are year/platform-wide, not vehicle-specific). No bins for this OS in the archive yet; pairs with the GM P01/P59 checksum plugin."
-  - path: "GM/P59/tools/GM-P01-P59-checksum-plugin.dll"
-    type: tool
-    manufacturer: GM
-    ecu: P01/P59
-    description: "GM P01/P59 checksum plugin - computes correct flash checksums for modified P01/P59 calibrations"
-    author: "Jouko Y (joukoy@gmail.com)"
-    source: "bundled with Phoenix's 2006 P59 XDF downloads (pcmhacking topic 7949)"
-    source_url: "https://pcmhacking.net/forums/viewtopic.php?t=7949"
-    tags: [checksum, p01, p59, tool, dll]
-    notes: "Windows PE DLL (11KB, v0.1.1, by Jouko Y - author/version read from the DLL strings). One byte-identical copy was bundled into each of the five 2025-07-17 OS download folders - deduplicated to this single canonical copy. Algorithm-based, no OS whitelist: covers ALL P01/P59 512kB and 1MB bin sizes, not just Phoenix's five OSs - so it applies to the 2004-2005 Car-LS bins (Corvette, GTOs, CTS-Vs) and the 2004-2005 1MB truck bins (P59) already in the archive. Exports the MMCSCalculateChecksum interface (TunerPro RT checksum-plugin standard). Not for Duramax, TCMs or CAN PCMs. Third-party tool: scan before use; the site serves it strictly as a download."
   - path: "GM/P59/12587603/xdf/12587603 - 2004 1mb.xdf"
     type: xdf
     manufacturer: GM
