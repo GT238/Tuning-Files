@@ -36,7 +36,7 @@ jobs:
           pip install pyyaml
           python build_catalog.py \
             --base-url /Tuning-Files \
-            --submit-url https://github.com/GT238/Tuning-Files/blob/master/CONTRIBUTING.md \
+            --submit-url "https://github.com/GT238/Tuning-Files/issues/new?template=add-a-file.yml" \
             --report-url https://github.com/GT238/Tuning-Files/issues/new
 
       # The site is the repository root: catalog/ (the page) and files/ (the downloads), at the same paths as before.
