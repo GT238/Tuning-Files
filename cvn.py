@@ -17,6 +17,10 @@ segments GM shipped together could catch that.
 
 Supported layouts: P01 (512 KB) and P59 (1 MB). Other PCM families are reported as not supported.
 
+This code was written for the archive. The P01/P59 segment layout and the CVN method (CRC-16/ARC per segment) follow what
+Universal Patcher (github.com/joukoy/UniversalPatcher) describes in its P01-P59.xml; the reference CVNs and their license are
+described in data/README.md.
+
 Usage:
     python cvn.py FILE.bin [...]           print each segment and the verdict
     python cvn.py --check BASE [REFERENCE]  (CI) check the BINs a pull request adds or changes since commit BASE;

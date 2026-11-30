@@ -16,12 +16,23 @@ Columns:
 
 Sources:
 
-- `snapshot-2026-11`: imported once, in November 2026, from the `Reference-CVN.xml` list shipped with
-  [Universal Patcher](https://github.com/joukoy/UniversalPatcher) by joukoy (commit `de421df`, 29 October 2026). That project is
-  licensed under the GNU GPL v3, and so are these rows. The archive does not download anything from that project; this file is
-  the archive's own copy.
+- `snapshot-2026-11`: imported once from the `XML/Reference-CVN.xml` list shipped with
+  [Universal Patcher](https://github.com/joukoy/UniversalPatcher) by joukoy and contributors (commit `de421df`, 29 October 2026).
+  The archive does not download anything from that project; this file is the archive's own copy.
 - Values the archive confirms or adds itself go in as new rows with their own `source`, for example `read-<name>-<date>` for a CVN
   read from a PCM by a named contributor. Keep one row per part number and source; if two sources disagree, keep both rows and
   raise it with the maintainers.
 
 To add or correct a value, edit this file in a pull request and say where the value came from.
+
+### License
+
+Universal Patcher is licensed under the GNU General Public License, version 3, so the `snapshot-2026-11` rows are too. The full
+license text is in [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt). This file as a whole is distributed under the same license.
+
+**Changes from the original** (made 30 November 2026, as the GPL asks modified copies to say): converted from XML to CSV; leading
+zeros removed from each CVN (keeping at least four hex digits); rows sorted by part number; the `source` column added. No part
+number or CVN value was changed.
+
+This license covers this data file only. `cvn.py`, which reads it, was written for this archive and does not contain Universal
+Patcher code.
