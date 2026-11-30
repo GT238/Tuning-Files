@@ -249,9 +249,7 @@ fetch("index.json")
     state.reportUrl = data.report_url || "";
     if (data.submit_url) {
       const h = document.getElementById("submit-header");
-      const f = document.getElementById("submit-footer");
       if (h) h.href = data.submit_url;
-      if (f) f.href = data.submit_url;
     }
     state.byPath = Object.fromEntries(state.files.map(f => [f.path, f]));
     state.usedBy = {};

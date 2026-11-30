@@ -1,0 +1,90 @@
+name: Add a file
+description: Upload a BIN or XDF to the archive. You only need a free GitHub account.
+title: "Add file: "
+labels: ["Submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. When you click **Create**, the file is checked automatically and a maintainer reviews it before it appears on the site.
+        Fill in what you know and leave the rest blank. You can edit this later: the submission updates itself.
+
+        **GitHub only accepts .zip attachments**, so zip your file first. On Windows: right-click the file > **Compress to ZIP file** (or **Send to > Compressed (zipped) folder**).
+        One zip can hold several files if they share the details below. 25 MB at most.
+  - type: textarea
+    id: zip
+    attributes:
+      label: Your file (zipped)
+      description: Drag your .zip into this box and wait until the link appears.
+      placeholder: Drag the .zip here
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of file is it?
+      options:
+        - Stock BIN (factory calibration, unmodified)
+        - Tuned BIN
+        - XDF definition
+    validations:
+      required: true
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      placeholder: "2004 Chevrolet Silverado 1500"
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and transmission
+      placeholder: "5.3L LM7, 4L60E"
+  - type: input
+    id: source
+    attributes:
+      label: Where did the file come from?
+      placeholder: "My own read with PCM Hammer"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Anything else
+      description: For a tune, which stock file it is based on and what was changed. For any file, whatever helps the next person.
+  - type: markdown
+    attributes:
+      value: |
+        ### Optional: where it goes
+        If you know these, the file is filed in its proper place straight away. If not, leave them blank: it is filed as *Unverified*, and a maintainer can move it later.
+  - type: dropdown
+    id: family
+    attributes:
+      label: ECU family
+      description: The folder similar files are in on the site (the ECU column, e.g. GM / P59).
+      options:
+        - Not sure
+        - P59
+        - P01
+        - 512K-PCM
+        - Car-LS
+        - Car-V6
+        - Duramax-LLY
+        - TCM
+  - type: input
+    id: os_id
+    attributes:
+      label: OS id
+      description: The operating-system number inside the BIN (PCM Hammer and TunerPro show it), not the one in the file name. 7 or 8 digits.
+      placeholder: "12587603"
+  - type: input
+    id: cal_id
+    attributes:
+      label: CAL id
+      placeholder: "12589999"
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Sharing
+      options:
+        - label: I have the right to share this file, for personal and educational use
+          required: true

@@ -203,9 +203,10 @@ The generator does **not** run the embedded-ID check on XDFs — they are defini
 
 ## Adding files (GitHub)
 
-On GitHub, files come in by pull request: see [CONTRIBUTING.md](CONTRIBUTING.md). Contributors upload to `files/_inbox/` and describe the
-file in the pull request; the check workflow validates each BIN; the maintainer merges, then moves the file into its folder and writes its
-`metadata.yaml` entry in a second pull request (the steps are at the end of CONTRIBUTING.md). After a merge, the **Publish site** workflow (`.github/workflows/publish-site.yml`) rebuilds the site and publishes it to GitHub Pages,
+On GitHub, files come in through the **Add a file** issue form (`.github/ISSUE_TEMPLATE/add-a-file.yml`): see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributors need only a free GitHub account. The **Take a submission** workflow (`.github/workflows/take-submission.yml`) unpacks the
+attached zip, files each BIN/XDF, writes its `metadata.yaml` entry, and opens a pull request; the **Check BIN files** workflow validates each
+BIN; a maintainer merges. After a merge, the **Publish site** workflow (`.github/workflows/publish-site.yml`) rebuilds the site and publishes it to GitHub Pages,
 so nobody has to rebuild or commit `catalog/` by hand. (One-time setting: Settings > Pages > Source = **GitHub Actions**.) To preview locally, run
 `python build_catalog.py` as in Quick start. The upload form below is for the self-hosted server only.
 
