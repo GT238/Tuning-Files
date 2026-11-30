@@ -275,3 +275,10 @@ carries a disclaimer; takedown/ownership requests are routed through GitHub
 issues (the Issues tab of this repo) and are honored promptly. Don't upload
 files you don't have the right to share, and keep provenance (`source`) in
 the metadata so trust is earned, not assumed.
+
+## License
+
+The code is licensed under the [GNU GPL v3 or later](LICENSE); the file descriptions (`metadata.yaml`) and documentation under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the CVN reference list keeps its own GPL v3 license
+(`data/README.md`). The archived files in `files/` are not licensed by this project. [LICENSES.md](LICENSES.md) explains what
+covers what, and what contributors agree to.

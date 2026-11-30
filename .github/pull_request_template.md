@@ -13,3 +13,4 @@
 **Anything else** (OS id or CAL id if you know them, what's been changed in a tune):
 
 - [ ] I have the right to share this file
+- [ ] What I wrote is shared under CC BY-SA 4.0, and any code under the GPL v3 or later (see LICENSES.md)

@@ -6,6 +6,10 @@ from the site needs no account at all.
 **Only add files you have the right to share**, and say honestly where the file came from. Calibration files belong to their manufacturers
 and are shared here for personal and educational use.
 
+What you write about a file (the vehicle, where it came from, your notes) is shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and code you contribute under the GPL v3 or later, so the community
+can always keep the archive going. The file itself stays its owner's. Details: [LICENSES.md](LICENSES.md).
+
 ## Add a file (about two minutes)
 
 1. **Zip it.** GitHub only accepts .zip attachments. On Windows, right-click the file > **Compress to ZIP file** (or **Send to > Compressed
