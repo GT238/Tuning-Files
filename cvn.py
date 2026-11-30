@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""
+cvn.py -- check GM calibration segments against their factory CVNs.
+
+A GM PCM image is made of segments: the operating system, and calibration segments (engine, engine diagnostics, transmission,
+transmission diagnostics, fuel, system, speedometer). Each segment carries its own GM part number in its header, and GM assigns
+each part number a CVN (Calibration Verification Number). For P01/P59 PCMs the CVN is the CRC-16 of the segment.
+
+So for each segment of a BIN this works out the CVN and looks the part number up in data/gm-cvn-reference.csv:
+    match      the segment is byte for byte what GM released under that part number
+    modified   the segment has been changed (a tune, a corrupted file, or a "stock" file that is not stock)
+    unknown    the part number is not in the reference list, so nothing can be said
+
+What this does NOT tell you: a file whose segments all match may still have had whole segments swapped in from another
+calibration (a different transmission or fuel segment). Each swapped segment is genuine, so it matches; only a list of which
+segments GM shipped together could catch that.
+
+Supported layouts: P01 (512 KB) and P59 (1 MB). Other PCM families are reported as not supported.
+
+Usage:
+    python cvn.py FILE.bin [...]           print each segment and the verdict
+    python cvn.py --check BASE [REFERENCE]  (CI) check the BINs a pull request adds or changes since commit BASE;
+                                            fails if a BIN filed under stock/ has a modified segment
+"""
+
+import csv
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REFERENCE = ROOT / "data" / "gm-cvn-reference.csv"
+
+SEGMENT_NAMES = ["Engine cal", "Engine diag", "Trans cal", "Trans diag", "Fuel", "System", "Speedo"]
+
+
+def _crc16_table():
+    # CRC-16/ARC: polynomial 0x8005 reflected (0xA001), initial value 0, as GM uses for the P01/P59 CVN.
+    table = []
+    for i in range(256):
+        v = i
+        for _ in range(8):
+            v = (v >> 1) ^ 0xA001 if v & 1 else v >> 1
+        table.append(v)
+    return table
+
+
+_TABLE = _crc16_table()
+
+
+def crc16(data):
+    c = 0
+    for b in data:
+        c = (c >> 8) ^ _TABLE[(c ^ b) & 0xFF]
+    return c
+
+
+def _u32(b, a):
+    return int.from_bytes(b[a:a + 4], "big")
+
+
+def _cvn(data):
+    c = crc16(data)
+    return f"{((c & 0xFF) << 8) | (c >> 8):04X}"  # GM writes the CRC high byte first
+
+
+def p01_p59_segments(data):
+    """The segments of a P01/P59 image as (name, part number, CVN), or None if the image is not laid out like one.
+
+    The image starts with a table: 0x504 OS part number, 0x510 end of the OS, then a start/end address pair (8 bytes) per
+    calibration segment from 0x514. Each calibration segment has its part number 4 bytes in. The OS CVN covers 0-0x3FFF plus
+    0x20000 up to the end of the OS.
+    """
+    if len(data) not in (0x80000, 0x100000):
+        return None
+    os_end = _u32(data, 0x510)
+    if not 0x20000 < os_end < len(data):
+        return None
+    segs = [("OS", _u32(data, 0x504), _cvn(data[0:0x4000] + data[0x20000:os_end + 1]))]
+    for i, name in enumerate(SEGMENT_NAMES):
+        p = 0x514 + 8 * i
+        start, end = _u32(data, p), _u32(data, p + 4)
+        if not 0 < start < end < len(data):
+            return None
+        segs.append((name, _u32(data, start + 4), _cvn(data[start:end + 1])))
+    if not all(1_000_000 <= pn <= 99_999_999 for _, pn, _ in segs):
+        return None  # not plausible GM part numbers: some other layout that happens to fit
+    return segs
+
+
+def load_reference(path=REFERENCE):
+    ref = {}
+    if path.exists():
+        with open(path, encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                ref.setdefault(row["part_number"].strip(), set()).add(row["cvn"].strip().upper().lstrip("0").rjust(4, "0"))
+    return ref
+
+
+def check(data, ref):
+    """Verdict for one image: None if the layout is not supported, else a dict with
+    status:   "match"     every segment found in the reference matches (and at least one was found)
+              "modified"  at least one segment differs from its reference CVN
+              "unknown"   no segment's part number is in the reference
+    segments: [{name, pn, cvn, result: match|modified|unknown, expected}]
+    """
+    segs = p01_p59_segments(data)
+    if segs is None:
+        return None
+    out = []
+    for name, pn, cvn in segs:
+        expected = ref.get(str(pn))
+        result = "unknown" if not expected else ("match" if cvn in expected else "modified")
+        out.append({"name": name, "pn": str(pn), "cvn": cvn, "result": result,
+                    **({"expected": sorted(expected)} if expected and result == "modified" else {})})
+    results = {s["result"] for s in out}
+    status = "modified" if "modified" in results else ("match" if "match" in results else "unknown")
+    return {"status": status, "segments": out}
+
+
+def describe(v):
+    if v is None:
+        return "CVN: this PCM type is not supported yet"
+    lines = [f"CVN: {v['status']}"]
+    for s in v["segments"]:
+        extra = f" (GM: {', '.join(s['expected'])})" if s.get("expected") else ""
+        lines.append(f"  {s['name']:<12} part {s['pn']:<9} CVN {s['cvn']}  {s['result']}{extra}")
+    return "\n".join(lines)
+
+
+def ci_check(base, reference=None):
+    """Check the BINs changed since BASE. A BIN under stock/ with a modified segment fails; tunes are only reported.
+
+    The workflow passes the reference list as it was at BASE, so a pull request cannot vouch for its own file by adding
+    a CVN to the list.
+    """
+    out = subprocess.run(["git", "diff", "-z", "--name-only", "--diff-filter=AMR", f"{base}...HEAD", "--", "files"],
+                         capture_output=True, check=True).stdout.decode("utf-8")
+    ref = load_reference(Path(reference) if reference else REFERENCE)
+    rows, failed = [], 0
+    for path in filter(None, out.split("\0")):
+        if not path.lower().endswith(".bin") or not Path(path).exists():
+            continue
+        v = check(Path(path).read_bytes(), ref)
+        is_stock = "/stock/" in path
+        if v is None:
+            verdict = "not supported (not a P01/P59 image)"
+        elif v["status"] == "modified" and is_stock:
+            verdict = "**FAIL**: filed as stock, but " + ", ".join(s["name"] for s in v["segments"] if s["result"] == "modified") \
+                      + " differ from GM's CVN. Submit it as a tune, or not at all."
+            failed += 1
+        elif v["status"] == "modified":
+            verdict = "modified segments (expected for a tune): " + ", ".join(s["name"] for s in v["segments"] if s["result"] == "modified")
+        elif v["status"] == "match":
+            unknown = [s["name"] for s in v["segments"] if s["result"] == "unknown"]
+            verdict = "matches GM's CVNs" + (f" (no record for: {', '.join(unknown)})" if unknown else "")
+        else:
+            verdict = "no GM record for these part numbers"
+        print(f"[{verdict.split(':')[0].strip('*')}] {path}")
+        rows.append(f"| `{path}` | {verdict} |")
+    summary = ["## CVN check (factory calibration records)", ""]
+    if rows:
+        summary += ["A matching CVN means the segment is exactly what GM released. A file filed under `stock/` must not have modified segments.",
+                    "", "| file | result |", "|---|---|", *rows]
+    else:
+        summary.append("No BIN files were added or changed.")
+    target = os.environ.get("GITHUB_STEP_SUMMARY")
+    if target:
+        with open(target, "a", encoding="utf-8") as f:
+            f.write("\n".join(summary) + "\n\n")
+    return 1 if failed else 0
+
+
+def main(argv):
+    if len(argv) >= 2 and argv[0] == "--check":
+        return ci_check(argv[1], argv[2] if len(argv) > 2 else None)
+    if not argv:
+        print(__doc__)
+        return 2
+    ref = load_reference()
+    for p in argv:
+        print(p)
+        print(describe(check(Path(p).read_bytes(), ref)))
+        print()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

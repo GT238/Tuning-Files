@@ -57,4 +57,22 @@ jobs:
           base="$PR_BASE"
           # Started by hand or by the submission workflow: compare with where the branch left the default branch.
           [ -n "$base" ] || base="$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)"
+          echo "BASE=$base" >> "$GITHUB_ENV"
           bash .github/scripts/check-bins.sh "$base" tunecheck-bin/tunecheck.dll
+
+      # Factory CVN check: a BIN filed under stock/ must match GM's CVN for every segment the reference list knows.
+      # Runs even if the step above failed, so both results are in the summary. The checker and the reference list are taken
+      # from the archive as it was BEFORE this pull request, so a pull request cannot vouch for its own file.
+      - name: Check stock BINs against GM's CVN records
+        if: always() && env.BASE != ''
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/cvn-base/data"
+          if git show "$BASE:cvn.py" > "$RUNNER_TEMP/cvn-base/cvn.py" 2>/dev/null &&
+             git show "$BASE:data/gm-cvn-reference.csv" > "$RUNNER_TEMP/cvn-base/data/gm-cvn-reference.csv" 2>/dev/null; then
+            checker="$RUNNER_TEMP/cvn-base/cvn.py"; reference="$RUNNER_TEMP/cvn-base/data/gm-cvn-reference.csv"
+          else
+            # First pull request that brings the CVN check in: there is no earlier copy to use.
+            checker="cvn.py"; reference="data/gm-cvn-reference.csv"
+          fi
+          python "$checker" --check "$BASE" "$reference"

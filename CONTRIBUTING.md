@@ -32,6 +32,11 @@ The check then runs PCM Hammer's own file validator on every BIN and:
 - fails a tune whose operating-system code differs from stock (a doctored file can have correct checksums),
 - asks the maintainer to look when there is nothing to compare it with.
 
+It also checks each P01/P59 BIN against GM's **CVN** records. Every calibration segment (engine, transmission, fuel, ...) carries its
+GM part number, and GM gave each part number a CVN, a fingerprint of the segment's exact contents. If a BIN filed as **stock** has a
+segment whose fingerprint differs from GM's, it has been changed, and the check fails: submit it as a tune instead. The fingerprints
+are in [`data/gm-cvn-reference.csv`](data/gm-cvn-reference.csv).
+
 A pass means a sound image. It does not mean the file has been tried on a car, and the site says so. Files under *Unverified* are not
 checked.
 

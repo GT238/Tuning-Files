@@ -37,23 +37,6 @@
 
 files:
   # ============================== 2004 ===================================
-  - path: "GM/P59/12585950/stock/'04 Chevy 4x4 Half T 6.0L os12585950.bin"
-    type: stock
-    file_check: valid
-    file_check_date: "2026-11-28"
-    manufacturer: GM
-    ecu: P59
-    module: PCM
-    os_id: "12585950"
-    vehicle: "Chevrolet Silverado 1500 4x4 (half ton) - per filename"
-    engine: "6.0L V8"
-    years: "2004"
-    description: "Stock PCM calibration, 2004 half-ton 4x4 6.0L"
-    source: "downloaded from gearhead-efi.com (owner's collection)"
-    source_url: "https://www.gearhead-efi.com"
-    tags: [6.0, 4x4, p59]
-    notes: "Half-ton 6.0L was not a regular 2004 production combo (6.0L was HD/1500HD duty) - verify application. Same OS 12585950 as two other 2004 files in this archive; distinct calibration (different SHA-256)."
-
   - path: "GM/Car-LS/12587603/stock/'04 Corvette M6 os12587603.bin"
     type: stock
     file_check: valid
@@ -128,7 +111,7 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [lq4, 6.0, 4x4, p59]
-    notes: "Same OS 12585950 as the other two 2004 6.0L files; distinct calibration."
+    notes: "Same OS 12585950 as the other 2004 6.0L file; distinct calibration."
 
   - path: "GM/P59/12585950/stock/04 Chevy half Ton 4x4 6.0L 12585950.bin"
     type: stock
@@ -145,7 +128,7 @@ files:
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [6.0, 4x4, p59]
-    notes: "See the other two 12585950 entries - same OS, distinct calibration. Half-ton 6.0L labeling questionable for 2004; verify application."
+    notes: "See the other 12585950 entry - same OS, distinct calibration. Half-ton 6.0L labeling questionable for 2004; verify application. Every calibration segment matches GM's CVN record."
 
   - path: "GM/P59/12587603/stock/2004 Silverado 4X4 60 4L80.bin"
     type: stock
@@ -307,23 +290,6 @@ files:
     source_url: "https://www.gearhead-efi.com"
     tags: [lr4, 4.8, 4x4, p59]
 
-  - path: "GM/P59/12592618/stock/05 Chevy 1500 4x2 LM7 12592618.bin"
-    type: stock
-    file_check: valid
-    file_check_date: "2026-11-28"
-    manufacturer: GM
-    ecu: P59
-    module: PCM
-    os_id: "12592618"
-    xdf: "GM/P59/12592618/xdf/Operating System 12592618 1Mb PCM- 2005 VR1.xdf"
-    vehicle: "Chevrolet Silverado 1500 4x2"
-    engine: "LM7 5.3L"
-    years: "2005"
-    description: "Stock PCM calibration, 2005 Silverado 1500 4x2 5.3L"
-    source: "downloaded from gearhead-efi.com (owner's collection)"
-    source_url: "https://www.gearhead-efi.com"
-    tags: [lm7, 5.3, 4x2, p59]
-
   - path: "GM/P59/12592618/stock/05 Chevy 1500 4X4 6.0L  12592618.bin"
     type: stock
     file_check: valid
@@ -480,24 +446,6 @@ files:
     source_url: "https://www.gearhead-efi.com"
     tags: [express, 2500, 6.0, p59]
     notes: "'DBC' suffix meaning unclear (possibly uploader tag). OS 12592618 embedded."
-
-  - path: "GM/P59/12592618/stock/2005 5.3 Auto 4wd stock .bin"
-    type: stock
-    file_check: valid
-    file_check_date: "2026-11-28"
-    manufacturer: GM
-    ecu: P59
-    module: PCM
-    os_id: "12592618"
-    xdf: "GM/P59/12592618/xdf/Operating System 12592618 1Mb PCM- 2005 VR1.xdf"
-    vehicle: "GM truck (application unknown)"
-    engine: "5.3L V8 (LM7/LM4)"
-    years: "2005"
-    description: "Stock PCM calibration, 2005 GM truck 5.3L auto 4wd"
-    source: "downloaded from gearhead-efi.com (owner's collection)"
-    source_url: "https://www.gearhead-efi.com"
-    tags: [5.3, 4wd, p59, generic-name]
-    notes: "Generic filename; OS 12592618 embedded. Identify the exact application via CAL ID before flashing."
 
   - path: "GM/Car-V6/12594385/stock/2005 Grand Am GT LA1 12594385.bin"
     type: stock

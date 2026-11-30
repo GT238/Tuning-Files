@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+import cvn  # cvn.py, next to this file: factory CVN check for GM calibration segments
+
 try:
     import yaml
 except ImportError:
@@ -111,6 +113,8 @@ def git_dates(files_dir):
 
 def build_entries(found, metadata, files_url, commit_dates=None):
     entries, missing, dangling, id_mismatch = [], [], [], []
+    cvn_ref = cvn.load_reference()
+    cvn_modified_stock = []
     multi_xdf = []
     # index archived XDFs by the OS segment of their path (ecu/<osid>/xdf/...)
     xdf_by_os = {}
@@ -174,6 +178,14 @@ def build_entries(found, metadata, files_url, commit_dates=None):
                 e[idk + "_in_bin"] = embedded
                 if not embedded:
                     id_mismatch.append((rel, idk, claimed))
+        # factory CVN check: does each calibration segment match GM's record for its part number?
+        if e.get("type") in ("stock", "tune"):
+            v = cvn.check(data, cvn_ref)
+            if v is not None:
+                e["cvn"] = v["status"]
+                e["cvn_segments"] = v["segments"]
+                if v["status"] == "modified" and e.get("type") == "stock":
+                    cvn_modified_stock.append(rel)
         if e.get("xdf") and norm(e["xdf"]) not in found:
             dangling.append((rel, e["xdf"]))
         for t in (e.get("tools") or []):
@@ -182,7 +194,7 @@ def build_entries(found, metadata, files_url, commit_dates=None):
         entries.append(e)
         if not meta:
             missing.append(rel)
-    return entries, missing, dangling, id_mismatch, multi_xdf
+    return entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock
 
 
 def find_duplicates(entries):
@@ -229,7 +241,7 @@ def main():
     found = scan_files(files_dir)
     base = a.base_url.rstrip("/")
     files_url_full = base + a.files_url
-    entries, missing, dangling, id_mismatch, multi_xdf = build_entries(found, metadata, files_url_full, git_dates(files_dir))
+    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir))
     dup_groups = find_duplicates(entries)
     orphans = sorted(set(metadata) - set(found))
 
@@ -289,7 +301,14 @@ def main():
         print(f"\nBins with MULTIPLE candidate XDFs for their OS (no auto-link - pick manually):")
         for rel, cands in multi_xdf:
             print(f"  - {rel}: {', '.join(cands)}")
-    if entries and not missing and not orphans and not dangling and not id_mismatch and not multi_xdf:
+    if cvn_modified_stock:
+        print(f"\nFiles typed 'stock' whose segments DIFFER from GM's CVN record ({len(cvn_modified_stock)}) - not stock:")
+        for rel in cvn_modified_stock:
+            print(f"  - {rel}")
+    cvn_counts = Counter(e.get("cvn", "not supported") for e in entries if e.get("type") in ("stock", "tune"))
+    if cvn_counts:
+        print("  CVN:     " + ", ".join(f"{k}={v}" for k, v in sorted(cvn_counts.items())))
+    if entries and not missing and not orphans and not dangling and not id_mismatch and not multi_xdf and not cvn_modified_stock:
         print("All metadata checks passed.")
 
 
