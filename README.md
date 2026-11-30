@@ -129,6 +129,13 @@ The generator warns about a report without `who` or with a `result` other than `
 - Claimed OS/CAL IDs are checked against the bin's actual contents. Filenames
   in the wild are frequently mislabeled (wrong OS number, wrong vehicle) --
   the **ID?** badge marks files where the claimed ID is not embedded.
+- **Factory CVN check** (`cvn.py`, P01/P59 only so far). Each calibration segment carries its GM part number, and GM assigns
+  every part number a CVN (for P01/P59, the CRC-16 of the segment). The build works out each segment's CVN and compares it
+  with `data/gm-cvn-reference.csv`, the archive's own list (seeded once from Universal Patcher's reference list; see
+  `data/README.md`). The site shows **✓ matches GM CVN**, **≠ GM CVN** or **no GM CVN record**, and the BIN check fails a
+  file filed under `stock/` that does not match. A match proves each segment is genuine GM; it does not prove the segments
+  were shipped together (a segment swap from another genuine calibration still matches). Run it by hand with
+  `python cvn.py some.bin`.
 - TCM bins (and some ECM bins) can contain the **VIN of the donor vehicle**
   embedded in the file. That's normal, but be aware when sharing.
 

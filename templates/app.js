@@ -84,7 +84,23 @@ function checkNote(f) {
     "not-supported": ["chk-na", "not checkable", `PCM Hammer does not check this kind of file${when}, so its soundness is unknown.`],
   }[f.file_check];
   if (!status) return "";
-  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> ${(f.reports || []).length ? "" : '<span class="untested">not tested on a car</span>'}</div>`;
+  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> ${cvnNote(f)} ${(f.reports || []).length ? "" : '<span class="untested">not tested on a car</span>'}</div>`;
+}
+
+// Factory CVN check (cvn.py): does each calibration segment match GM's record for its part number?
+function cvnNote(f) {
+  if (!f.cvn) return "";
+  const segs = (f.cvn_segments || []).map(s =>
+    `${s.name}: part ${s.pn}, CVN ${s.cvn} - ${s.result}${s.expected ? " (GM: " + s.expected.join(", ") + ")" : ""}`).join("\n");
+  const status = {
+    match: ["chk-valid", "✓ matches GM CVN", "Every segment with a GM record is byte for byte what GM released.\n(Segments could still have been swapped in from another genuine calibration.)"],
+    modified: f.type === "tune"
+      ? ["chk-na", "modified from GM", "Some segments differ from GM's CVN, as expected for a tune."]
+      : ["chk-invalid", "≠ GM CVN", "Some segments differ from GM's CVN record: this is not a stock file."],
+    unknown: ["chk-na", "no GM CVN record", "The segments' part numbers are not in the archive's CVN reference list."],
+  }[f.cvn];
+  if (!status) return "";
+  return `<span class="badge ${status[0]}" title="${esc(status[2] + "\n\n" + segs)}">${status[1]}</span>`;
 }
 
 // Reports from people who used the file. Self-reported: shown as reports, never as a guarantee.
