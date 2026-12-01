@@ -25,6 +25,10 @@ Sources:
 
 To add or correct a value, edit this file in a pull request and say where the value came from.
 
+**Byte order.** For some older P01 part numbers (1999-2000 calibrations, for example 9358673) the snapshot holds the CVN with its two
+bytes the other way round: a stock file then misses on every calibration segment by exactly a byte swap. The values are kept as
+imported; `cvn.py` counts a byte-swapped match as a match and marks it as such.
+
 ### License
 
 Universal Patcher is licensed under the GNU General Public License, version 3, so the `snapshot-2026-11` rows are too. The full
