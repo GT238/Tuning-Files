@@ -15,6 +15,9 @@ What this does NOT tell you: a file whose segments all match may still have had 
 calibration (a different transmission or fuel segment). Each swapped segment is genuine, so it matches; only a list of which
 segments GM shipped together could catch that.
 
+One quirk of the reference: for some older P01 part numbers (1999-2000 calibrations) it holds the CVN with its two bytes the
+other way round. A segment whose CVN matches only that way is counted as a match and marked as such.
+
 Supported layouts: P01 (512 KB) and P59 (1 MB). Other PCM families are reported as not supported.
 
 This code was written for the archive. The P01/P59 segment layout and the CVN method (CRC-16/ARC per segment) follow what
@@ -115,9 +118,14 @@ def check(data, ref):
     out = []
     for name, pn, cvn in segs:
         expected = ref.get(str(pn))
-        result = "unknown" if not expected else ("match" if cvn in expected else "modified")
+        # For some older P01 part numbers (1999-2000 calibrations, such as 9358673) the reference holds the CVN with its two
+        # bytes the other way round, so a stock file misses on every segment by exactly a byte swap. Count that as a match and
+        # say so ("swapped"); the chance of a changed segment matching that way by accident is 1 in 65,536.
+        swapped = bool(expected) and cvn not in expected and (cvn[2:] + cvn[:2]).lstrip("0").rjust(4, "0") in expected
+        result = "unknown" if not expected else ("match" if cvn in expected or swapped else "modified")
         out.append({"name": name, "pn": str(pn), "cvn": cvn, "result": result,
-                    **({"expected": sorted(expected)} if expected and result == "modified" else {})})
+                    **({"swapped": True} if swapped else {}),
+                    **({"expected": sorted(expected)} if expected and (result == "modified" or swapped) else {})})
     results = {s["result"] for s in out}
     status = "modified" if "modified" in results else ("match" if "match" in results else "unknown")
     return {"status": status, "segments": out}
@@ -128,7 +136,10 @@ def describe(v):
         return "CVN: this PCM type is not supported yet"
     lines = [f"CVN: {v['status']}"]
     for s in v["segments"]:
-        extra = f" (GM: {', '.join(s['expected'])})" if s.get("expected") else ""
+        if s.get("swapped"):
+            extra = f" (GM's list has the bytes the other way round: {', '.join(s['expected'])})"
+        else:
+            extra = f" (GM: {', '.join(s['expected'])})" if s.get("expected") else ""
         lines.append(f"  {s['name']:<12} part {s['pn']:<9} CVN {s['cvn']}  {s['result']}{extra}")
     return "\n".join(lines)
 
@@ -158,7 +169,9 @@ def ci_check(base, reference=None):
             verdict = "modified segments (expected for a tune): " + ", ".join(s["name"] for s in v["segments"] if s["result"] == "modified")
         elif v["status"] == "match":
             unknown = [s["name"] for s in v["segments"] if s["result"] == "unknown"]
-            verdict = "matches GM's CVNs" + (f" (no record for: {', '.join(unknown)})" if unknown else "")
+            swapped = [s["name"] for s in v["segments"] if s.get("swapped")]
+            verdict = "matches GM's CVNs" + (f" (no record for: {', '.join(unknown)})" if unknown else "") \
+                      + (f" (GM's list has the bytes the other way round for: {', '.join(swapped)})" if swapped else "")
         else:
             verdict = "no GM record for these part numbers"
         print(f"[{verdict.split(':')[0].strip('*')}] {path}")
