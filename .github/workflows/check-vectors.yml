@@ -1,0 +1,35 @@
+name: Check golden vectors
+
+# Recomputes every golden vector in spec/vectors from the BINs in files/ with cvn.py and segments.py, and refuses the pull request if
+# any answer changed. A change to a vector, or to the code that makes the answers, is therefore always a visible, reviewed diff.
+# No `paths:` filter, for the same reason as "Check BIN files": a required check that does not run on some pull requests leaves them waiting.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the vectors
+        run: python spec/vectors.py check
+      - name: The build still works and derives the segments
+        run: |
+          pip install pyyaml
+          python build_catalog.py --out _ci_catalog
+          python - <<'PY'
+          import json
+          d = json.load(open("_ci_catalog/index.json", encoding="utf-8"))
+          segs = d["segments"]
+          assert segs, "the build derived no segments"
+          assert all(s["checksum_ok"] for s in segs if not s["modified"]), "a stock segment has a bad checksum"
+          print(f"{len(segs)} segments derived")
+          PY
