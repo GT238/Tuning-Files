@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "3af343750053e93b3b5157b70b8f1ad6598ed6197c8c2db479d6048d3b9a3ecd",
+ "size": 1048576,
+ "os_id": 12592618,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C025EA",
+   "cvn": "B0CC",
+   "stored_checksum": 35208,
+   "computed_checksum": 35208,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a79dc8205a8ce6f60430c7657842e2a063fb2d8b6450670c987e4529a1dc9787"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90095
+    ]
+   ],
+   "part_number": "00C02270",
+   "cvn": "B7A0",
+   "stored_checksum": 41214,
+   "computed_checksum": 41214,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "91402241b2f8d22454778b663089d92c2589a022759b2df0264a448de4411f5b"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90096,
+     102703
+    ]
+   ],
+   "part_number": "00C02606",
+   "cvn": "775F",
+   "stored_checksum": 38533,
+   "computed_checksum": 38533,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "e08de694bbc3c87fee3c6742f0be850be46adf53e8c3d6397f9f49a837de2f73"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     102704,
+     119727
+    ]
+   ],
+   "part_number": "00C02317",
+   "cvn": "DC7C",
+   "stored_checksum": 65347,
+   "computed_checksum": 65347,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "f63d5bc47bb6a0dd37fb70feca3e0cdc1aa6a7c7dbbe4168a3910dff160517cc"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     119728,
+     122031
+    ]
+   ],
+   "part_number": "00BFFB2B",
+   "cvn": "C553",
+   "stored_checksum": 57757,
+   "computed_checksum": 57757,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "bed6b8922d7ee9034568cdc1f8b1efc9f6a07f130a0400de76ecc5de5e180d1a"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     122032,
+     128687
+    ]
+   ],
+   "part_number": "00C0292C",
+   "cvn": "3DA9",
+   "stored_checksum": 48825,
+   "computed_checksum": 48825,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "2814c4d5a35f2e55f7b79b2ee618816ae1e877a50ecae4c00ad3a796165edcb9"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128688,
+     130975
+    ]
+   ],
+   "part_number": "00C0292D",
+   "cvn": "A71F",
+   "stored_checksum": 50631,
+   "computed_checksum": 50631,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "754cd09638863c5717903881cba3c43c55ff8bc7fb9c5a8551ab7f9ff3749a28"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130976,
+     131055
+    ]
+   ],
+   "part_number": "00BFFB2E",
+   "cvn": "4F85",
+   "stored_checksum": 1721,
+   "computed_checksum": 1721,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "c297e834d9f01371b179a766b9393c9c49fa538e9b981aca42842ad3649591ca"
+  }
+ ],
+ "file_hint": "GM/P59/12592618/stock/05 Hummer H2 6.0 LQ4 os12592618.bin"
+}

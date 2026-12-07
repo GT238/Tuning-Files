@@ -15,62 +15,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import cvn  # noqa: E402
+import segments  # noqa: E402
 
-KINDS = ["EngineCal", "EngineDiag", "TransCal", "TransDiag", "Fuel", "System", "Speedometer"]
-NEEDS_ENGINE = {"EngineCal", "EngineDiag"}
-NEEDS_TRANS = {"TransCal", "TransDiag"}
-VIN = re.compile(rb"[A-HJ-NPR-Z0-9]{17}")
-
-
-def u32(b, a):
-    return int.from_bytes(b[a:a + 4], "big")
+KINDS = segments.KINDS
+NEEDS_ENGINE = segments.NEEDS_ENGINE
+NEEDS_TRANS = segments.NEEDS_TRANSMISSION
 
 
 def ranges_of(data):
-    """{kind: [(start, end)]} with start = the checksum word and end inclusive, from the image's own segment table."""
-    os_end = u32(data, 0x510)
-    out = {"OS": [(0, 0x3FFF), (0x20000, os_end)]}
-    for i, kind in enumerate(KINDS):
-        p = 0x514 + 8 * i
-        out[kind] = [(u32(data, p), u32(data, p + 4))]
-    return out
-
-
-def checksums(data):
-    """[(name, stored, computed)] for the 8 table entries, the same rule as PCM Hammer's FileValidator (and PcmTuner): the stored
-    word is 0 - (16-bit sum of the segment's words, skipping its own checksum word and the unprogrammed area 0x4000-0x1FFFF)."""
-    out = []
-    for seg, name in enumerate(["OS"] + KINDS):
-        raw_start, end = u32(data, 0x50C + 8 * seg), u32(data, 0x50C + 8 * seg + 4)
-        cs_addr = 0x500 if raw_start == 0 else raw_start
-        addr = 0 if raw_start == 0 else raw_start + 2
-        total = 0
-        while addr <= end:
-            if addr == cs_addr:
-                addr += 2
-                continue
-            if addr == 0x4000:
-                addr = 0x20000
-                continue
-            if addr + 1 >= len(data):
-                break
-            total = (total + (data[addr] << 8 | data[addr + 1])) & 0xFFFF
-            addr += 2
-        out.append((name, int.from_bytes(data[cs_addr:cs_addr + 2], "big"), (0 - total) & 0xFFFF))
-    return out
+    return segments.ranges(data)
 
 
 def body(data, rs):
-    return b"".join(data[s:e + 1] for s, e in rs)
+    return segments.body(data, rs)
 
 
 def identity_class(data):
-    block = data[0x4000:0x8000]
-    if len(set(block)) == 1 and block[0] == 0xFF:
-        return "blank"
-    if any(VIN.fullmatch(data[a:a + 17]) and not len(set(data[a:a + 17])) == 1 for a in (0x4021, 0x6021)):
-        return "present"
-    return "filler"
+    return {"vin_valid": "present", "vin_invalid": "present"}.get(segments.identity_class(data), segments.identity_class(data))
+
+
+def checksums(data):
+    return segments.checksums(data)
 
 
 def main(detail):

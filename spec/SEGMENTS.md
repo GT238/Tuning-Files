@@ -51,7 +51,7 @@ and keeps it out of the default pool. The BIN itself cannot say whether it is a 
   "id": "sha256 of the segment's bytes (canonical ranges)",
   "kind": "EngineCal",
   "part_number": "00C0138E",
-  "version": "AD",
+  "part_number_decimal": "12587918",
   "cvn": "7009",
   "gm_record": "match | modified | unknown",
   "gm_record_swapped": false,
@@ -69,7 +69,7 @@ and keeps it out of the default pool. The BIN itself cannot say whether it is a 
 }
 ```
 
-- `part_number` is an 8-digit hex string. `cvn` is 4 hex digits, as stored.
+- `part_number` is an 8-digit hex string; `part_number_decimal` is the number as GM and the XDFs write it. `cvn` is 4 hex digits, as stored.
 - `gm_record` uses the three verdicts `cvn.py` already produces. `gm_record_swapped` is true when GM's list has the two bytes the
   other way round (a match, and said so).
 - `family` and `image_size` come from the parent. P01 and P59 are different families even at the same size.
@@ -109,8 +109,8 @@ exists) must produce exactly the vector's answer for that file. This is how the 
 
 - **No bytes in the vector.** It names the file by `sha256` and holds only expected values. A test finds the BIN locally by its
   sha256 and **skips** (visibly) if it does not have it. Vectors can therefore be public without publishing a file.
-- Format: schema 2, a superset of PcmForge's schema 1 (`schema`, `sha256`, `size`, `os_id`, `segments[]` of `name, start, end,
-  part_number, version, stored_checksum, cvn, verdict`), plus the fields below.
+- Format: schema 2, in `spec/vectors/` and made by `spec/vectors.py`. It carries what PcmForge's schema 1 did (`sha256`, `size`,
+  `os_id`, per segment `name`, `part_number`, `stored_checksum`, `cvn`, `verdict`) with `ranges` in place of `start`/`end`.
 
 ```json
 {
@@ -118,7 +118,7 @@ exists) must produce exactly the vector's answer for that file. This is how the 
   "sha256": "...", "size": 1048576, "family": "P59",
   "os_id": 12587603,
   "segment_convention": "start/end inclusive; start is the checksum word",
-  "identity_block": "blank | filler | present",
+  "identity_block": "blank | filler | vin_valid | vin_invalid",
   "segments": [
     {"name": "EngineCal", "ranges": [[32768, 90831]], "part_number": "00C0138E", "version": "AD",
      "stored_checksum": 49422, "computed_checksum": 49422, "checksum_ok": true,

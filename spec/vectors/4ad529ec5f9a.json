@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "4ad529ec5f9a2bfa3e8f8a95ea9cbe7319e46a40f6850a70ecdf8335d705fcb6",
+ "size": 1048576,
+ "os_id": 12592433,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C02531",
+   "cvn": "BD88",
+   "stored_checksum": 4321,
+   "computed_checksum": 4321,
+   "checksum_ok": true,
+   "verdict": "unknown",
+   "verdict_swapped": false,
+   "id": "4c3b4e3ab25c953bf5bab3ac837a24e64d8e621423123852b93aaf84c22b3eeb"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90847
+    ]
+   ],
+   "part_number": "00C02532",
+   "cvn": "0800",
+   "stored_checksum": 55174,
+   "computed_checksum": 55174,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "6dc2ed02f0b6c4cd8d219c10fd3f7bd025069da98fe52ddd03cab05567c434ef"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90848,
+     104015
+    ]
+   ],
+   "part_number": "00C0199F",
+   "cvn": "05F6",
+   "stored_checksum": 21658,
+   "computed_checksum": 21658,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "27aabdf2e64587e8de30a9e89be4f46250e466e14b4cec70d53f465de3cec724"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     104016,
+     121055
+    ]
+   ],
+   "part_number": "00C02533",
+   "cvn": "E521",
+   "stored_checksum": 22357,
+   "computed_checksum": 22357,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "0fe2131d136b4ad6265f5956789d1f1ee70b83f28d18af0a272bb2ffc192843a"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     121056,
+     123359
+    ]
+   ],
+   "part_number": "00C0136C",
+   "cvn": "59F2",
+   "stored_checksum": 61210,
+   "computed_checksum": 61210,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "dd63b43d89d125d9d98588a9d6bba3525919b2ba8acacb7ddf6e655de04c10fc"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     123360,
+     128751
+    ]
+   ],
+   "part_number": "00C01CD9",
+   "cvn": "4498",
+   "stored_checksum": 41625,
+   "computed_checksum": 41625,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "13f14f4b3ea30f45da5ff06e8bffc4b5efe50ed4d8a1e1976ad2f4928c182cd5"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128752,
+     130783
+    ]
+   ],
+   "part_number": "00C02754",
+   "cvn": "C83F",
+   "stored_checksum": 27577,
+   "computed_checksum": 27577,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "4901cdc3ecc2a2e9500e4cf27d8f3d36d86a739dd5dbc79496c6da7236e226c5"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130784,
+     131023
+    ]
+   ],
+   "part_number": "00C01EA8",
+   "cvn": "D350",
+   "stored_checksum": 36580,
+   "computed_checksum": 36580,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "fd38c95e443972d3688e9b8591af13e1425e5bf4d92fb824f32662902660808f"
+  }
+ ],
+ "file_hint": "GM/Car-LS/12592433/stock/'04 CTS-V LS6 M6 os12592433.bin"
+}

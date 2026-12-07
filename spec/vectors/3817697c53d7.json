@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "3817697c53d79b42f9eb492921d6f5bc8cd1a0a0e116b51d30c8ab06edd022da",
+ "size": 1048576,
+ "os_id": 12587603,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C01253",
+   "cvn": "F683",
+   "stored_checksum": 53992,
+   "computed_checksum": 53992,
+   "checksum_ok": true,
+   "verdict": "unknown",
+   "verdict_swapped": false,
+   "id": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90831
+    ]
+   ],
+   "part_number": "00C0138E",
+   "cvn": "7009",
+   "stored_checksum": 49422,
+   "computed_checksum": 49422,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "f842ea19ce19bb5af9771b668bba1f55720c93ec28dcc0dab3e7b6a8ccc0a3a3"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90832,
+     103935
+    ]
+   ],
+   "part_number": "00C00F7B",
+   "cvn": "A294",
+   "stored_checksum": 15335,
+   "computed_checksum": 15335,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a2b0fdb18ee335ff70b022c6ce8ddb588ce26c11ba69ab5c16f82e19b9289346"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     103936,
+     121007
+    ]
+   ],
+   "part_number": "00BFF127",
+   "cvn": "6211",
+   "stored_checksum": 13927,
+   "computed_checksum": 13927,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "423642e70444bb8897330ad7ef658e564f6f0ac2d0ad92c1a1b0c4f847a1a400"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     121008,
+     123311
+    ]
+   ],
+   "part_number": "00BFF12B",
+   "cvn": "C285",
+   "stored_checksum": 6236,
+   "computed_checksum": 6236,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "8b0566d7751bbda33d0dcdc76c9bb2693da88bee2273b419d9da32f7ac1fc4eb"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     123312,
+     128703
+    ]
+   ],
+   "part_number": "00C005D9",
+   "cvn": "6ECC",
+   "stored_checksum": 35129,
+   "computed_checksum": 35129,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "8d492c53f5ddc548e2fecbb53d3d8d9e073758ee1096b895ca80faa270b71c1a"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128704,
+     130735
+    ]
+   ],
+   "part_number": "00C00843",
+   "cvn": "58EF",
+   "stored_checksum": 8048,
+   "computed_checksum": 8048,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "5ac3544c59167e64bac90895c651d4dde598e1a09b7f15280236acdc5600fbc7"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130736,
+     131039
+    ]
+   ],
+   "part_number": "00BFF137",
+   "cvn": "26D6",
+   "stored_checksum": 1492,
+   "computed_checksum": 1492,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "4a21d3554a405a15228d8f381d871d549be030303de3d087d2d57b04642ba2eb"
+  }
+ ],
+ "file_hint": "GM/Car-LS/12587603/stock/'04 Corvette M6 os12587603.bin"
+}

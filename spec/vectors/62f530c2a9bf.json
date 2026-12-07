@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "62f530c2a9bff65ab69ead059e01a527d568a9b489aea2570d1ace84097b66b9",
+ "size": 1048576,
+ "os_id": 12592618,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C025EA",
+   "cvn": "B0CC",
+   "stored_checksum": 35208,
+   "computed_checksum": 35208,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a79dc8205a8ce6f60430c7657842e2a063fb2d8b6450670c987e4529a1dc9787"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90095
+    ]
+   ],
+   "part_number": "00C02333",
+   "cvn": "7AE5",
+   "stored_checksum": 17748,
+   "computed_checksum": 17748,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "8479e81f9f7415552a8c6e138f6affb1ebe4787968cee237c4e779f1d7093f4c"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90096,
+     102703
+    ]
+   ],
+   "part_number": "00C025B9",
+   "cvn": "40EB",
+   "stored_checksum": 19583,
+   "computed_checksum": 19583,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "d2c3f5e8856c5c253d02e1c972896b1302b56d3ac5d4d3fcf7a0e07002d66a99"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     102704,
+     119727
+    ]
+   ],
+   "part_number": "00BFFFB9",
+   "cvn": "E924",
+   "stored_checksum": 5637,
+   "computed_checksum": 5637,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "3f5d278e5462f2c294e90c7fab67dd724506857c22388461c2bf5a7408fb09b7"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     119728,
+     122031
+    ]
+   ],
+   "part_number": "00BFFFC7",
+   "cvn": "3E27",
+   "stored_checksum": 56831,
+   "computed_checksum": 56831,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "d4a533412aff34aea69774543450ec069c7840a2a120fc8356498dbc9e06bc6e"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     122032,
+     128687
+    ]
+   ],
+   "part_number": "00C028FD",
+   "cvn": "626A",
+   "stored_checksum": 41913,
+   "computed_checksum": 41913,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "7baa5c1480b95f583243cb3e47a7534bb35e549e35f63ee20de3149a3464966e"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128688,
+     130975
+    ]
+   ],
+   "part_number": "00C02BB5",
+   "cvn": "E4BA",
+   "stored_checksum": 33398,
+   "computed_checksum": 33398,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "03d5665384f5b072e303c0d82977f4513692a0a51ab4b116e55bfd13cc575333"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130976,
+     131055
+    ]
+   ],
+   "part_number": "00C00E6D",
+   "cvn": "C394",
+   "stored_checksum": 61340,
+   "computed_checksum": 61340,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "d2a150698ae4d800e55c8eddca377c72a92854a89b59c9374ec14430dc6ba113"
+  }
+ ],
+ "file_hint": "GM/P59/12592618/stock/05 Escalade 6.0L 4x4 os12592618.bin"
+}

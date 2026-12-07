@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "ef7a486d8a69aaa50decbceafe8645741d4d98a693c87203a1e3ce7dcfc355d1",
+ "size": 1048576,
+ "os_id": 12592618,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C025EA",
+   "cvn": "B0CC",
+   "stored_checksum": 35208,
+   "computed_checksum": 35208,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a79dc8205a8ce6f60430c7657842e2a063fb2d8b6450670c987e4529a1dc9787"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90095
+    ]
+   ],
+   "part_number": "00C02327",
+   "cvn": "6E5A",
+   "stored_checksum": 36357,
+   "computed_checksum": 36357,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a7735c876bda94c47d494793e33e10157dce25eeb512937cf18a821aea0f850e"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90096,
+     102703
+    ]
+   ],
+   "part_number": "00C025A6",
+   "cvn": "B8C5",
+   "stored_checksum": 10881,
+   "computed_checksum": 10881,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "497351797e51c399d3793b60de342f98bb84aaec29bddb67711cd0f6c0f03dda"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     102704,
+     119727
+    ]
+   ],
+   "part_number": "00BFFFB1",
+   "cvn": "14E2",
+   "stored_checksum": 21266,
+   "computed_checksum": 21266,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "f04f7535684c14226da2c9d0f693a97cf60c134d495b5e1e52f5dd7fd8b06100"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     119728,
+     122031
+    ]
+   ],
+   "part_number": "00BFFFC3",
+   "cvn": "A8FD",
+   "stored_checksum": 56838,
+   "computed_checksum": 56838,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "36179c2561bc7acad9780560b0598714e45ccf1dd3e711f782cc0a12ba0ac87b"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     122032,
+     128687
+    ]
+   ],
+   "part_number": "00C028FC",
+   "cvn": "B917",
+   "stored_checksum": 1733,
+   "computed_checksum": 1733,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "97a46c6df6e23e64a4bd1307788fae29c952bd294fd3b187c98bfe2b3b27071d"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128688,
+     130975
+    ]
+   ],
+   "part_number": "00C02BB3",
+   "cvn": "715E",
+   "stored_checksum": 31345,
+   "computed_checksum": 31345,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "21a693a9fffe668584154ce82cdd22cd1d80b96a4eeaa8f774f0ce3efc13e36a"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130976,
+     131055
+    ]
+   ],
+   "part_number": "00C00011",
+   "cvn": "E03B",
+   "stored_checksum": 6214,
+   "computed_checksum": 6214,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "7e2da06fc1acbbdec282b8cbc3f32831202b0bc11432df70030776575182f9cb"
+  }
+ ],
+ "file_hint": "GM/P59/12592618/stock/'05 Chevy MPV  Half ton4x4 LM7 os 12592618.bin"
+}
