@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "e8d7c0611a3b5e76e9a5e115e7ad8bc375223aab22500df04cf045c175582ef5",
+ "size": 1048576,
+ "os_id": 12592618,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C025EA",
+   "cvn": "B0CC",
+   "stored_checksum": 35208,
+   "computed_checksum": 35208,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a79dc8205a8ce6f60430c7657842e2a063fb2d8b6450670c987e4529a1dc9787"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90095
+    ]
+   ],
+   "part_number": "00C0242A",
+   "cvn": "CBC0",
+   "stored_checksum": 35998,
+   "computed_checksum": 35998,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "161850494ca3e04f3943ba20cef064e11b2759331f620bea25d8467deb086895"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90096,
+     102703
+    ]
+   ],
+   "part_number": "00C03D9B",
+   "cvn": "F7E4",
+   "stored_checksum": 55754,
+   "computed_checksum": 55754,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "038e3eccc892f05e4b1539756c571f56de4c389b01709facb1a681c4fc11e63b"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     102704,
+     119727
+    ]
+   ],
+   "part_number": "00C0044F",
+   "cvn": "1BA6",
+   "stored_checksum": 26906,
+   "computed_checksum": 26906,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "b28f56dcd63ecc181dfcba23d08567e52fee9ad2e7824af92799c716c60a136b"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     119728,
+     122031
+    ]
+   ],
+   "part_number": "00C00EEA",
+   "cvn": "6567",
+   "stored_checksum": 2344,
+   "computed_checksum": 2344,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "d341241718a4af4f68ac86bf19ba93cdaeed81b2adab94f282105ccad4f2d6b5"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     122032,
+     128687
+    ]
+   ],
+   "part_number": "00C028D1",
+   "cvn": "5FED",
+   "stored_checksum": 5237,
+   "computed_checksum": 5237,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "2db843c8ee584c7ef89066d8cc5103e922451568545bac8f8c6e695958f04175"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128688,
+     130975
+    ]
+   ],
+   "part_number": "00C02430",
+   "cvn": "D9DD",
+   "stored_checksum": 61282,
+   "computed_checksum": 61282,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "0243796c62f1af71d7cff6a16a8f848fd952294b0dee0c319ad60284fb0b6553"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130976,
+     131055
+    ]
+   ],
+   "part_number": "00C0045F",
+   "cvn": "4C39",
+   "stored_checksum": 64484,
+   "computed_checksum": 64484,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "e93253ba656e2ca91fc3ab2c508faa559cc7904e74ab9cc33fba39bc52a4ce7a"
+  }
+ ],
+ "file_hint": "GM/P59/12592618/stock/2005 2500expressDBC(12592618).bin"
+}

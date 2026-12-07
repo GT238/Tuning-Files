@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "73295c3df7b860e8579d24fdd53e4fb161cf04c80f4b69436f081e4fc0cebc35",
+ "size": 1048576,
+ "os_id": 12592618,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C025EA",
+   "cvn": "B0CC",
+   "stored_checksum": 35208,
+   "computed_checksum": 35208,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a79dc8205a8ce6f60430c7657842e2a063fb2d8b6450670c987e4529a1dc9787"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90095
+    ]
+   ],
+   "part_number": "00C02323",
+   "cvn": "61E0",
+   "stored_checksum": 14436,
+   "computed_checksum": 14436,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "ee5e85b6a3d58609a39a2794eb7faaf94cffd04fc4d1bd648b968fff318c7bc2"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90096,
+     102703
+    ]
+   ],
+   "part_number": "00C0259F",
+   "cvn": "3A65",
+   "stored_checksum": 31310,
+   "computed_checksum": 31310,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "c1039b16e24cd5aed88432b07fbf33db5c176cd9fb1000da03f17ec5d2e39d75"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     102704,
+     119727
+    ]
+   ],
+   "part_number": "00BFFFAB",
+   "cvn": "88B2",
+   "stored_checksum": 23389,
+   "computed_checksum": 23389,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "d0f8cb3e1b3f2564d5cb37c320acd361e0724f19a486f258406054a8e91f00e3"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     119728,
+     122031
+    ]
+   ],
+   "part_number": "00BFFFC3",
+   "cvn": "A8FD",
+   "stored_checksum": 56838,
+   "computed_checksum": 56838,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "36179c2561bc7acad9780560b0598714e45ccf1dd3e711f782cc0a12ba0ac87b"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     122032,
+     128687
+    ]
+   ],
+   "part_number": "00C028F5",
+   "cvn": "485E",
+   "stored_checksum": 57213,
+   "computed_checksum": 57213,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "b52b1a7c5735b5075b21d3c75c66d8854d1cd5e780cd99c51257bdedb06c0556"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128688,
+     130975
+    ]
+   ],
+   "part_number": "00C02BB2",
+   "cvn": "FA04",
+   "stored_checksum": 30771,
+   "computed_checksum": 30771,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "5358e265aa36376a7c181dba8830e1238b20501339a58fa51e0e98b864f65d48"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130976,
+     131055
+    ]
+   ],
+   "part_number": "00C00011",
+   "cvn": "E03B",
+   "stored_checksum": 6214,
+   "computed_checksum": 6214,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "7e2da06fc1acbbdec282b8cbc3f32831202b0bc11432df70030776575182f9cb"
+  }
+ ],
+ "file_hint": "GM/P59/12592618/stock/'05Chevy 1500 4x44.8 LR4  12592618.bin"
+}

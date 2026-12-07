@@ -1,0 +1,151 @@
+{
+ "schema": 2,
+ "sha256": "c64cadeec3998ba087d69021a3fe8469e4362528ba26ea2775f144a0082a49c0",
+ "size": 1048576,
+ "os_id": 12587603,
+ "segment_convention": "start/end inclusive; start is the checksum word",
+ "identity_block": "vin_valid",
+ "segments": [
+  {
+   "name": "OS",
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "part_number": "00C01253",
+   "cvn": "F683",
+   "stored_checksum": 53992,
+   "computed_checksum": 53992,
+   "checksum_ok": true,
+   "verdict": "unknown",
+   "verdict_swapped": false,
+   "id": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672"
+  },
+  {
+   "name": "EngineCal",
+   "ranges": [
+    [
+     32768,
+     90831
+    ]
+   ],
+   "part_number": "00C012B2",
+   "cvn": "577B",
+   "stored_checksum": 40501,
+   "computed_checksum": 40501,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270"
+  },
+  {
+   "name": "EngineDiag",
+   "ranges": [
+    [
+     90832,
+     103935
+    ]
+   ],
+   "part_number": "00C00CE4",
+   "cvn": "6BA4",
+   "stored_checksum": 63478,
+   "computed_checksum": 63478,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031"
+  },
+  {
+   "name": "TransCal",
+   "ranges": [
+    [
+     103936,
+     121007
+    ]
+   ],
+   "part_number": "00BFEFD5",
+   "cvn": "6293",
+   "stored_checksum": 32793,
+   "computed_checksum": 32793,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "c134b2ac28151df5dd7a2b6fdb842af34cfee8dc59bdfb9c2b1e41ab5d3cdb17"
+  },
+  {
+   "name": "TransDiag",
+   "ranges": [
+    [
+     121008,
+     123311
+    ]
+   ],
+   "part_number": "00BFEFE6",
+   "cvn": "DBD7",
+   "stored_checksum": 8242,
+   "computed_checksum": 8242,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "4594d999ca3d996e55e415f60c8c58d1036ce682ee4c7c1205b2963c0c9aa563"
+  },
+  {
+   "name": "Fuel",
+   "ranges": [
+    [
+     123312,
+     128703
+    ]
+   ],
+   "part_number": "00BFEFF0",
+   "cvn": "F96F",
+   "stored_checksum": 56746,
+   "computed_checksum": 56746,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "b5515596ee9a1e694f04dba9d6347ab1b7ba232dd1f3ef1b533d64690eb9c4f2"
+  },
+  {
+   "name": "System",
+   "ranges": [
+    [
+     128704,
+     130735
+    ]
+   ],
+   "part_number": "00C00BD4",
+   "cvn": "1667",
+   "stored_checksum": 8967,
+   "computed_checksum": 8967,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "dc4f7fdd2718f19abca7a2da907dcc235edcc8db6a1048357a3c53195a9e7f47"
+  },
+  {
+   "name": "Speedometer",
+   "ranges": [
+    [
+     130736,
+     131039
+    ]
+   ],
+   "part_number": "00BFF0BA",
+   "cvn": "9D54",
+   "stored_checksum": 729,
+   "computed_checksum": 729,
+   "checksum_ok": true,
+   "verdict": "match",
+   "verdict_swapped": false,
+   "id": "1324b1401bcb3e0e5b44c2f583e3d8a5768c9392f7b2d7ff9cf1e54ada5fefff"
+  }
+ ],
+ "file_hint": "GM/P59/12587603/stock/2004 Silverado 4X4 60 4L80.bin"
+}

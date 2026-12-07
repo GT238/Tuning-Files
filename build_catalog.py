@@ -25,6 +25,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import cvn  # cvn.py, next to this file: factory CVN check for GM calibration segments
+import segments  # segments.py, next to this file: derive segments from P01/P59 BINs (spec/SEGMENTS.md)
 
 try:
     import yaml
@@ -130,6 +131,8 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
     entries, missing, dangling, id_mismatch = [], [], [], []
     cvn_ref = cvn.load_reference()
     cvn_modified_stock = []
+    segment_pool = {}
+    bad_checksum_stock = []
     multi_xdf = []
     # index archived XDFs by the OS segment of their path (ecu/<osid>/xdf/...)
     xdf_by_os = {}
@@ -202,6 +205,15 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
                 e["cvn_segments"] = v["segments"]
                 if v["status"] == "modified" and e.get("type") == "stock":
                     cvn_modified_stock.append(rel)
+        # segments: read out of the BIN, never uploaded (spec/SEGMENTS.md)
+        if e.get("type") in ("stock", "tune"):
+            d = segments.derive(data, e, rel, e["sha256"])
+            if d is not None:
+                e["identity"] = d["identity"]
+                e["segment_checksums"] = d["checksums"]
+                segments.merge(segment_pool, d["segments"])
+                if d["checksums"] == "bad" and e.get("type") == "stock":
+                    bad_checksum_stock.append(rel)
         if e.get("xdf") and norm(e["xdf"]) not in found:
             dangling.append((rel, e["xdf"]))
         for t in (e.get("tools") or []):
@@ -210,7 +222,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
         entries.append(e)
         if not meta:
             missing.append(rel)
-    return entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock
+    return entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock
 
 
 def find_duplicates(entries):
@@ -259,7 +271,7 @@ def main():
     found = scan_files(files_dir)
     base = a.base_url.rstrip("/")
     files_url_full = base + a.files_url
-    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir), tools)
+    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir), tools)
     dup_groups = find_duplicates(entries)
     orphans = sorted(set(metadata) - set(found))
 
@@ -273,6 +285,7 @@ def main():
         "report_url": a.report_url or (a.submit_url.rstrip("/") + "/new" if a.submit_url.rstrip("/").endswith("/issues") else ""),
         "tools": tools,
         "files": entries,
+        "segments": sorted(segment_pool.values(), key=lambda s: (s["kind"], s["part_number"], s["id"])),
     }
     (out_dir / "index.json").write_text(
         json.dumps(index, indent=1, ensure_ascii=False), encoding="utf-8"
@@ -324,6 +337,16 @@ def main():
         print(f"\nFiles typed 'stock' whose segments DIFFER from GM's CVN record ({len(cvn_modified_stock)}) - not stock:")
         for rel in cvn_modified_stock:
             print(f"  - {rel}")
+    if segment_pool:
+        by_kind = Counter(s["kind"] for s in segment_pool.values())
+        print(f"  Segments: {len(segment_pool)} distinct (" + ", ".join(f"{k}={by_kind[k]}" for k in segments.ALL_KINDS if by_kind[k]) + ")")
+        need = [s for s in segment_pool.values() if s.get("needs_metadata")]
+        if need:
+            print(f"            {len(need)} need engine/transmission on their BIN's metadata and stay out of the default pool")
+    if bad_checksum_stock:
+        print(f"\nFiles typed 'stock' with a segment checksum that does not match ({len(bad_checksum_stock)}) - damaged or edited:")
+        for rel in bad_checksum_stock:
+            print(f"  {rel}")
     cvn_counts = Counter(e.get("cvn", "not supported") for e in entries if e.get("type") in ("stock", "tune"))
     if cvn_counts:
         print("  CVN:     " + ", ".join(f"{k}={v}" for k, v in sorted(cvn_counts.items())))
