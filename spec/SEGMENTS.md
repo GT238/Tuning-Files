@@ -1,0 +1,157 @@
+# Segments and golden vectors (DRAFT for review)
+
+Status: draft. Nothing here is implemented yet. It is the contract between the catalogue (this repo), PcmTuner and any other tool
+that uses the archive.
+
+## 1. The model
+
+A **segment** is one part of a P01/P59 image: the operating system, a calibration, a diagnostic block and so on. The catalogue does
+not take segments as uploads. It **derives them from each BIN** when the BIN is added, so a segment can never disagree with its
+parent file, and the metadata the BIN already carries (OS, engine, transmission, years, source) is inherited.
+
+- The BIN is the only source of truth. Segment entries point *into* it (parent path, sha256, range). No second copy is stored.
+- The same bytes seen in several BINs are **one segment**, identified by the sha256 of its bytes, with a `seen_in` list.
+- The default pool offered to users is **stock segments only**. Segments from a `tune` parent are marked `modified: true` and
+  are shown only when the user asks for them.
+- **The identity block (0x4000-0x7FFF: VIN, seed/key, hardware number, serial, calibration ID) is never a segment.** It is not in
+  the segment table, so segments carry no identity data. Published BINs keep their VIN as they were found: it is evidence that the
+  file is a read from a real car (all 20 P01/P59 BINs in the archive hold exactly one check-digit-valid VIN, the other slot blank).
+  It does not prove the calibration is stock, because a tune keeps its VIN. Files PcmForge *builds* are different: they never
+  carry a donor's VIN.
+
+## 2. Boundaries (the one convention)
+
+- `start` and `end` are absolute image offsets, **inclusive**, and `start` is **the checksum word** (the first byte of the
+  segment). This is the convention of Universal Patcher's `P01-P59.xml`, the catalogue's `cvn.py` and PcmForge.
+- PcmTuner's reader starts each calibration segment 2 bytes later, just after the checksum word. That is an internal detail: when
+  PcmTuner reads or writes catalogue data it converts (`start = checksum_address`).
+- The **OS** segment is two ranges joined: `0x0000-0x3FFF` and `0x20000-<OS end>`. It is listed as `ranges`, not one span.
+- A segment is placed into a target only if the target's segment table has a segment of the same name with the **same start, end
+  and length**.
+
+## 3. Segment kinds
+
+`OS, EngineCal, EngineDiag, TransCal, TransDiag, Fuel, System, Speedometer` (the names of the segment table, in table order).
+
+| kind | engine | transmission |
+|---|---|---|
+| EngineCal, EngineDiag | **required** | - |
+| TransCal, TransDiag | - | **required** |
+| OS, Fuel, System, Speedometer | - | - |
+
+"Required" means the parent entry's `engine` / `transmission` field must be set, or ingest flags the segment `needs_metadata`
+and keeps it out of the default pool. The BIN itself cannot say whether it is a 6.0L or a 4L80E, so the catalogue never guesses.
+
+`Eeprom_data` (found by search, not by the table) is **out of scope** for the first version. See open questions.
+
+## 4. Segment entry (in `catalog/index.json`, under `segments`)
+
+```json
+{
+  "id": "sha256 of the segment's bytes (canonical ranges)",
+  "kind": "EngineCal",
+  "part_number": "00C0138E",
+  "version": "AD",
+  "cvn": "7009",
+  "gm_record": "match | modified | unknown",
+  "gm_record_swapped": false,
+  "ranges": [[32768, 90831]],
+  "length": 58064,
+  "family": "P59",
+  "image_size": 1048576,
+  "engine": "5.7L LS1 V8",
+  "transmission": null,
+  "modified": false,
+  "needs_metadata": false,
+  "seen_in": [
+    {"os_id": "12587603", "path": "GM/Car-LS/12587603/stock/...", "sha256": "<parent sha256>"}
+  ]
+}
+```
+
+- `part_number` is an 8-digit hex string. `cvn` is 4 hex digits, as stored.
+- `gm_record` uses the three verdicts `cvn.py` already produces. `gm_record_swapped` is true when GM's list has the two bytes the
+  other way round (a match, and said so).
+- `family` and `image_size` come from the parent. P01 and P59 are different families even at the same size.
+
+### Compatibility (what PcmTuner filters by)
+
+A catalogue segment is **offered for a target BIN** when all of these hold:
+
+1. same `kind`, and the same `ranges` and `length` as the target's segment of that kind;
+2. same `image_size` and `family`;
+3. the target's OS id is in the segment's `seen_in` list (**same-OS, the safe default**).
+
+A segment that passes 1 and 2 but not 3 is shown in a separate "different OS" group with the warning PcmTuner already gives
+(`SegmentSwapGuard`). Engine and transmission are shown for every EngineCal/TransCal so the person can see what they are picking.
+
+## 5. Ingest checks (catalogue build)
+
+Each BIN added to the archive is checked. **error** blocks the entry; **flag** keeps it and marks it.
+
+| check | result |
+|---|---|
+| size is 512 KiB or 1 MiB for a P01/P59 entry | error |
+| header OS id (0x504, 0x502 == `00 01`) equals the entry's `os_id` | error on mismatch |
+| segment table readable | error |
+| each segment's stored checksum equals the computed one | flag `checksum_bad` (a tune may differ on purpose) |
+| each segment's CVN against GM's record | recorded as `gm_record`; a `stock/` entry with `modified` is an error |
+| the identity block (0x4000-0x7FFF): one of the two VIN slots (0x4021, 0x6021) holds a VIN whose check digit is valid | informational, recorded as `identity` (`vin_valid`, `vin_missing`, `blank`, `filler`); never an error. Published BINs keep their VIN. |
+| sha256 already in the archive | error (duplicate) |
+| an EngineCal/TransCal segment whose parent lacks engine/transmission | flag `needs_metadata` |
+
+`verified: true` is **not** set by these checks. It still means "matched against a known-good copy".
+
+## 6. Golden vectors
+
+A vector is the correct answer for one real file. Every implementation (this repo's `cvn.py`, PcmTuner's C#, PcmForge while it
+exists) must produce exactly the vector's answer for that file. This is how the three stay in step.
+
+- **No bytes in the vector.** It names the file by `sha256` and holds only expected values. A test finds the BIN locally by its
+  sha256 and **skips** (visibly) if it does not have it. Vectors can therefore be public without publishing a file.
+- Format: schema 2, a superset of PcmForge's schema 1 (`schema`, `sha256`, `size`, `os_id`, `segments[]` of `name, start, end,
+  part_number, version, stored_checksum, cvn, verdict`), plus the fields below.
+
+```json
+{
+  "schema": 2,
+  "sha256": "...", "size": 1048576, "family": "P59",
+  "os_id": 12587603,
+  "segment_convention": "start/end inclusive; start is the checksum word",
+  "identity_block": "blank | filler | present",
+  "segments": [
+    {"name": "EngineCal", "ranges": [[32768, 90831]], "part_number": "00C0138E", "version": "AD",
+     "stored_checksum": 49422, "computed_checksum": 49422, "checksum_ok": true,
+     "cvn": "7009", "verdict": "match", "verdict_swapped": false, "id": "<sha256 of the segment's bytes>"}
+  ]
+}
+```
+
+- `identity_block` is a class, never the VIN.
+- `id` lets a test prove that two tools slice the same bytes, not just agree on numbers.
+- Vectors are generated from the reference implementation and then **reviewed by a person**; they are not regenerated silently.
+  A change to a vector is a visible diff.
+- A negative set is required: a truncated file, a wrong-size file, a non-P01/P59 image, a file with a bad header. Expected result:
+  refused, with a stated reason.
+
+## 7. Who does what
+
+| piece | repo |
+|---|---|
+| this spec, the vectors, the ingest checks, segment derivation, `cvn.py` conformance | catalogue |
+| conformance tests (C#), reading `index.json`, the compatible-segment list in the swap dialog, the cache | PcmTuner |
+| supplying data and vector inputs, then retiring | PcmForge |
+
+## 8. Open questions
+
+1. **Eeprom_data**: include it later, or leave it out for good?
+2. **Part number to engine/transmission map**: DECIDED in principle. A map built from labelled stock BINs may fill missing
+   engine/transmission, but only once it has proved reliable, and a value filled this way is marked `inferred` (never shown as if a
+   contributor stated it). As the archive grows the same part number appears in more BINs and the labels can be cross-checked.
+   Today only 2 of 38 calibration part numbers appear in two or more BINs, so the archive cannot yet prove or disprove it.
+   The labels are free text ("6.0L V8" and "LQ4 6.0L" for the same calibration), so a map needs a controlled vocabulary first.
+3. **Segment files**: DEFERRED. Not decided whether per-segment files are emitted, or whether they would be public at all.
+   Until then segments are index entries only, pointing into the parent BIN.
+4. **Non-P01/P59 families** (E38, E67, P10, Saab): this draft is P01/P59 only. The model carries over; the table reader does not.
+5. **Sidecar**: PcmTuner's `*.segment.json` should be this schema's entry (minus `seen_in`) so a user's own segment can be
+   contributed unchanged. It currently uses `SourceOffset` (after the checksum word) and its own field names.
