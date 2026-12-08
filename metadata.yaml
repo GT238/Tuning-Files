@@ -140,6 +140,7 @@ files:
     vehicle: "Chevrolet Silverado 4x4 (4L80E-equipped)"
     engine: "6.0L V8"
     years: "2004"
+    transmission: "4L80E"
     description: "Stock PCM calibration, 2004 Silverado 4x4 6.0L with 4L80E"
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"

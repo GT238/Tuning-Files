@@ -123,7 +123,12 @@ def check(search):
         else:
             bad += 1
             print(f"FAIL negative: '{label}' was accepted as a P01/P59")
-    print(f"vectors: {ok} ok, {bad} failed, {skipped} skipped (file not present); negatives refused: {refused}")
+    cases = json.loads((ROOT / "spec" / "labels.json").read_text(encoding="utf-8"))["cases"]
+    for c in cases:
+        if segments.labels_agree(c["a"], c["b"]) != c["agree"]:
+            bad += 1
+            print(f"FAIL label case: {c['a']!r} vs {c['b']!r} should {'agree' if c['agree'] else 'differ'}")
+    print(f"vectors: {ok} ok, {bad} failed, {skipped} skipped (file not present); negatives refused: {refused}; label cases: {len(cases)}")
     return 1 if bad else 0
 
 

@@ -1,0 +1,19 @@
+{
+  "about": "When do two engine or transmission labels describe the same thing? Labels are free text, so they are compared by what they state (displacement, RPO code, transmission code), not by spelling. agree=false only when both state something of the same kind and it differs. Every implementation (segments.py here, CatalogueLabels in PcmTuner) must give these answers.",
+  "cases": [
+    {"a": "6.0L V8", "b": "LQ4 6.0L", "agree": true},
+    {"a": "6.0L", "b": "6.0L V8", "agree": true},
+    {"a": "6.0L V8 (per OS family)", "b": "LQ4 6.0L", "agree": true},
+    {"a": "LS1 5.7L", "b": "5.7L V8 (LS1/LS6)", "agree": true},
+    {"a": "5.7L V8 (LS1/LS6)", "b": "LS1 5.7L", "agree": true},
+    {"a": "4L60E", "b": "4L60E/4L65E", "agree": true},
+    {"a": "6-speed manual", "b": "Manual", "agree": true},
+    {"a": "", "b": "6.0L", "agree": true},
+    {"a": "L59 5.3L flex-fuel", "b": "LM7 5.3L", "agree": false},
+    {"a": "LM7 5.3L", "b": "5.7L V8", "agree": false},
+    {"a": "LQ4 6.0L", "b": "LQ9 6.0L", "agree": false},
+    {"a": "LR4 4.8L", "b": "L33 5.3L", "agree": false},
+    {"a": "4.8L", "b": "4.3L", "agree": false},
+    {"a": "4L60E", "b": "4L80E", "agree": false}
+  ]
+}

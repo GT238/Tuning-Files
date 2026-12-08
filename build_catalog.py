@@ -343,6 +343,11 @@ def main():
         need = [s for s in segment_pool.values() if s.get("needs_metadata")]
         if need:
             print(f"            {len(need)} need engine/transmission on their BIN's metadata and stay out of the default pool")
+    conflicted = [s for s in segment_pool.values() if s.get("label_conflicts")]
+    if conflicted:
+        print(f"\nSegments whose BINs disagree about the engine or transmission ({len(conflicted)}) - one of the entries is wrong:")
+        for s in conflicted:
+            print(f"  {s['kind']} {s['part_number_decimal']}: " + "; ".join(s["label_conflicts"]) + "  (" + ", ".join(x["path"] for x in s["seen_in"]) + ")")
     if bad_checksum_stock:
         print(f"\nFiles typed 'stock' with a segment checksum that does not match ({len(bad_checksum_stock)}) - damaged or edited:")
         for rel in bad_checksum_stock:
