@@ -1,6 +1,6 @@
 "use strict";
 
-const state = { files: [], byPath: {}, usedBy: {}, tools: {}, q: "", maker: "all", type: "all", sort: "path", needsOnly: false, filesUrl: "/files/" };
+const state = { files: [], byPath: {}, usedBy: {}, tools: {}, q: "", maker: "all", type: "all", sort: "type", needsOnly: false, filesUrl: "/files/" };
 
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
