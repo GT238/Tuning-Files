@@ -31,5 +31,8 @@ jobs:
           segs = d["segments"]
           assert segs, "the build derived no segments"
           assert all(s["checksum_ok"] for s in segs if not s["modified"]), "a stock segment has a bad checksum"
+          bad = d["checks"]["coded_field_disagreements"]
+          assert not bad, f"an entry disagrees with what its calibration states: {bad}"
+          assert not [s for s in segs if s.get("label_conflicts")], "the same bytes are labelled differently by two BINs"
           print(f"{len(segs)} segments derived")
           PY

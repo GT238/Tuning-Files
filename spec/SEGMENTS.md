@@ -40,7 +40,8 @@ parent file, and the metadata the BIN already carries (OS, engine, transmission,
 | OS, Fuel, System, Speedometer | - | - |
 
 "Required" means the parent entry's `engine` / `transmission` field must be set, or ingest flags the segment `needs_metadata`
-and keeps it out of the default pool. The BIN itself cannot say whether it is a 6.0L or a 4L80E, so the catalogue never guesses.
+and keeps it out of the default pool. A BIN's name and its vehicle cannot say whether it is a 6.0L or a 4L80E, so the catalogue never guesses from them. It does read what the
+calibration itself states (section 9).
 
 `Eeprom_data` (found by search, not by the table) is **out of scope** for the first version. See open questions.
 
@@ -145,13 +146,25 @@ exists) must produce exactly the vector's answer for that file. This is how the 
 ## 8. Open questions
 
 1. **Eeprom_data**: include it later, or leave it out for good?
-2. **Part number to engine/transmission map**: DECIDED in principle. A map built from labelled stock BINs may fill missing
-   engine/transmission, but only once it has proved reliable, and a value filled this way is marked `inferred` (never shown as if a
-   contributor stated it). As the archive grows the same part number appears in more BINs and the labels can be cross-checked.
-   Today only 2 of 38 calibration part numbers appear in two or more BINs, so the archive cannot yet prove or disprove it.
-   The labels are free text ("6.0L V8" and "LQ4 6.0L" for the same calibration), so a map needs a controlled vocabulary first.
+2. **Part number to engine/transmission map**: not needed. The same part number always means the same bytes, so a segment already inherits
+   its label from any BIN that carries those bytes, and labels the catalogue lacks are read from the calibration (section 9).
 3. **Segment files**: DEFERRED. Not decided whether per-segment files are emitted, or whether they would be public at all.
    Until then segments are index entries only, pointing into the parent BIN.
 4. **Non-P01/P59 families** (E38, E67, P10, Saab): this draft is P01/P59 only. The model carries over; the table reader does not.
 5. **Sidecar**: PcmTuner's `*.segment.json` should be this schema's entry (minus `seen_in`) so a user's own segment can be
    contributed unchanged. It currently uses `SourceOffset` (after the checksum word) and its own field names.
+
+## 9. Labels read from the calibration
+
+A P01/P59 calibration holds coded bytes for its own engine and transmission (the XDFs call them "Engine Type" and "Transmission Type").
+`spec/coded_fields.json` lists, per OS, where they are and what each value means.
+
+- **Offsets are from the start of the segment** (its checksum word), never absolute. Each OS puts its segments at slightly different
+  addresses, so a fixed image address is right for one OS and silently wrong for the others (the 2005 CTS-V manual would read "4L60E").
+- A label read this way fills only a field nobody entered, and is marked `engine_from` / `transmission_from` = `calibration`. A label a
+  person entered always outranks it.
+- **A rule enters the file only after it agrees with every labelled BIN of its OSes.** The build re-checks that on every run: an entry that
+  disagrees with its own calibration is listed in `checks.coded_field_disagreements`, and CI fails on it. Neither side is overwritten.
+- The value 0 of the transmission byte is "4L60E" in the XDF and may also cover the 4L65E, which the byte does not separate.
+- A new OS gets no labels until a rule is added for it. A rule for a new OS is found by comparing its BINs that already have stated labels.
+- The golden vectors carry `coded_fields` (what the calibration states) so every tool can check its reading.

@@ -5,7 +5,9 @@ Boundaries follow the spec: absolute offsets, end inclusive, and a segment start
 Used by build_catalog.py and by spec/derive_segments.py. No third-party dependencies.
 """
 import hashlib
+import json
 import re
+from pathlib import Path
 
 import cvn
 
@@ -31,6 +33,7 @@ def _u32(data, at):
 _DISPLACEMENT = re.compile(r"(?<![\d.])\d\.\d(?!\d)")
 _ENGINE_CODE = re.compile(r"\bL[A-Z]?\d{1,2}\b")            # LQ4, LM7, L33, LS1, LR4, L59
 _TRANS_CODE = re.compile(r"\b\d[LR]\d{2}[A-Z]?\b")           # 4L60E, 4L80E, 6L80
+_MANUAL = re.compile(r"\bMANUAL\b|\bM[56]\b")               # "6-speed manual", "Manual", "M6"
 
 
 def label_tokens(label):
@@ -41,6 +44,8 @@ def label_tokens(label):
     out |= {"disp:" + m.group(0) for m in _DISPLACEMENT.finditer(text)}
     out |= {"code:" + m.group(0) for m in _ENGINE_CODE.finditer(text)}
     out |= {"trans:" + m.group(0) for m in _TRANS_CODE.finditer(text)}
+    if _MANUAL.search(text):
+        out.add("trans:MANUAL")
     return out
 
 
@@ -52,6 +57,33 @@ def labels_agree(a, b):
         if ka and kb and not (ka & kb):
             return False
     return True
+
+
+CODED_RULES_PATH = Path(__file__).resolve().parent / "spec" / "coded_fields.json"
+
+
+def load_coded_rules(path=None):
+    """The rules in spec/coded_fields.json: where each OS's calibration states its own engine and transmission."""
+    return json.loads(Path(path or CODED_RULES_PATH).read_text(encoding="utf-8"))["rules"]
+
+
+def coded_fields(data, rules):
+    """{engine, transmission} as the calibration states them, for the keys a rule exists for in this image's OS; None if there are none.
+    Offsets are from the start of the segment (its checksum word), so they hold in every OS whose segments sit elsewhere."""
+    if cvn.p01_p59_segments(data) is None:
+        return None
+    os_id = int.from_bytes(data[0x504:0x508], "big")
+    rs = ranges(data)
+    out = {}
+    for r in rules:
+        if os_id not in r["osids"]:
+            continue
+        at = rs[r["segment"]][0][0] + r["offset"]
+        if at < len(data):
+            label = r["value_map"].get(str(data[at]))
+            if label:
+                out[r["key"]] = label
+    return out or None
 
 
 def is_p01_p59(data):
@@ -154,8 +186,12 @@ def derive(data, meta, rel, sha256):
             entry["gm_record_swapped"] = True
         if kind in NEEDS_ENGINE:
             entry["engine"] = meta.get("engine")
+            if meta.get("engine_from"):
+                entry["engine_from"] = meta["engine_from"]
         if kind in NEEDS_TRANSMISSION:
             entry["transmission"] = meta.get("transmission")
+            if meta.get("transmission_from"):
+                entry["transmission_from"] = meta["transmission_from"]
         if (kind in NEEDS_ENGINE and not meta.get("engine")) or (kind in NEEDS_TRANSMISSION and not meta.get("transmission")):
             entry["needs_metadata"] = True
         entry["seen_in"] = [{"os_id": meta.get("os_id"), "path": rel, "sha256": sha256}]
@@ -176,12 +212,19 @@ def merge(pool, segs):
         for k in ("engine", "transmission"):
             if not have.get(k) and s.get(k):
                 have[k] = s[k]
+                if s.get(k + "_from"):
+                    have[k + "_from"] = s[k + "_from"]
             elif have.get(k) and s.get(k) and not labels_agree(have[k], s[k]):
-                # The same bytes, labelled differently by two BINs: one of the entries is wrong. Said in the build; never resolved silently.
+                # The same bytes, labelled differently by two BINs (or by a BIN and its own calibration): one entry is wrong. Said in the
+                # build; never resolved silently.
                 conflicts = have.setdefault("label_conflicts", [])
                 for label in (have[k], s[k]):
                     if f"{k}: {label}" not in conflicts:
                         conflicts.append(f"{k}: {label}")
+            elif have.get(k + "_from") == "calibration" and s.get(k) and not s.get(k + "_from"):
+                # A hand-entered label outranks one read from the calibration (they agree, or the conflict above was recorded).
+                have[k] = s[k]
+                del have[k + "_from"]
         if have.get("needs_metadata") and not (
                 (have["kind"] in NEEDS_ENGINE and not have.get("engine"))
                 or (have["kind"] in NEEDS_TRANSMISSION and not have.get("transmission"))):

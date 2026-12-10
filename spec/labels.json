@@ -14,6 +14,9 @@
     {"a": "LQ4 6.0L", "b": "LQ9 6.0L", "agree": false},
     {"a": "LR4 4.8L", "b": "L33 5.3L", "agree": false},
     {"a": "4.8L", "b": "4.3L", "agree": false},
-    {"a": "4L60E", "b": "4L80E", "agree": false}
+    {"a": "4L60E", "b": "4L80E", "agree": false},
+    {"a": "4L60E", "b": "Manual", "agree": false},
+    {"a": "6-speed manual", "b": "M6", "agree": true},
+    {"a": "6-speed manual", "b": "4L80E", "agree": false}
   ]
 }

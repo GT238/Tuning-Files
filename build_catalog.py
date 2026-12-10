@@ -133,6 +133,8 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
     cvn_modified_stock = []
     segment_pool = {}
     bad_checksum_stock = []
+    coded_disagreements = []
+    coded_rules = segments.load_coded_rules()
     multi_xdf = []
     # index archived XDFs by the OS segment of their path (ecu/<osid>/xdf/...)
     xdf_by_os = {}
@@ -205,6 +207,18 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
                 e["cvn_segments"] = v["segments"]
                 if v["status"] == "modified" and e.get("type") == "stock":
                     cvn_modified_stock.append(rel)
+        # engine and transmission as the calibration itself states them (spec/coded_fields.json). A label nobody entered is filled in and marked
+        # as read from the calibration; one somebody entered is kept, and a disagreement is reported (and fails CI), never overwritten.
+        if e.get("type") in ("stock", "tune"):
+            coded = segments.coded_fields(data, coded_rules)
+            if coded:
+                e["calibration_says"] = coded
+                for key, label in coded.items():
+                    if not e.get(key):
+                        e[key] = label
+                        e[key + "_from"] = "calibration"
+                    elif not segments.labels_agree(e[key], label):
+                        coded_disagreements.append({"path": rel, "field": key, "entry": e[key], "calibration": label})
         # segments: read out of the BIN, never uploaded (spec/SEGMENTS.md)
         if e.get("type") in ("stock", "tune"):
             d = segments.derive(data, e, rel, e["sha256"])
@@ -222,7 +236,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
         entries.append(e)
         if not meta:
             missing.append(rel)
-    return entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock
+    return entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock, coded_disagreements
 
 
 def find_duplicates(entries):
@@ -271,7 +285,7 @@ def main():
     found = scan_files(files_dir)
     base = a.base_url.rstrip("/")
     files_url_full = base + a.files_url
-    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock = build_entries(found, metadata, files_url_full, git_dates(files_dir), tools)
+    entries, missing, dangling, id_mismatch, multi_xdf, cvn_modified_stock, segment_pool, bad_checksum_stock, coded_disagreements = build_entries(found, metadata, files_url_full, git_dates(files_dir), tools)
     dup_groups = find_duplicates(entries)
     orphans = sorted(set(metadata) - set(found))
 
@@ -286,6 +300,7 @@ def main():
         "tools": tools,
         "files": entries,
         "segments": sorted(segment_pool.values(), key=lambda s: (s["kind"], s["part_number"], s["id"])),
+        "checks": {"coded_field_disagreements": coded_disagreements},
     }
     (out_dir / "index.json").write_text(
         json.dumps(index, indent=1, ensure_ascii=False), encoding="utf-8"
@@ -343,6 +358,13 @@ def main():
         need = [s for s in segment_pool.values() if s.get("needs_metadata")]
         if need:
             print(f"            {len(need)} need engine/transmission on their BIN's metadata and stay out of the default pool")
+    inferred = [e for e in entries if e.get("engine_from") == "calibration" or e.get("transmission_from") == "calibration"]
+    if inferred:
+        print(f"  Labels read from the calibration itself (spec/coded_fields.json): {len(inferred)} BIN(s)")
+    if coded_disagreements:
+        print(f"\nBINs whose entry disagrees with what their calibration states ({len(coded_disagreements)}) - the entry or the rule is wrong:")
+        for c in coded_disagreements:
+            print(f"  {c['path']}: {c['field']} entry '{c['entry']}' vs calibration '{c['calibration']}'")
     conflicted = [s for s in segment_pool.values() if s.get("label_conflicts")]
     if conflicted:
         print(f"\nSegments whose BINs disagree about the engine or transmission ({len(conflicted)}) - one of the entries is wrong:")

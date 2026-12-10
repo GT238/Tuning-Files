@@ -5,6 +5,10 @@
  "os_id": 12592618,
  "segment_convention": "start/end inclusive; start is the checksum word",
  "identity_block": "vin_valid",
+ "coded_fields": {
+  "engine": "5.7L HO",
+  "transmission": "Manual"
+ },
  "segments": [
   {
    "name": "OS",
