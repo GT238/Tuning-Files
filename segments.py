@@ -28,6 +28,32 @@ def _u32(data, at):
     return int.from_bytes(data[at:at + 4], "big")
 
 
+_DISPLACEMENT = re.compile(r"(?<![\d.])\d\.\d(?!\d)")
+_ENGINE_CODE = re.compile(r"\bL[A-Z]?\d{1,2}\b")            # LQ4, LM7, L33, LS1, LR4, L59
+_TRANS_CODE = re.compile(r"\b\d[LR]\d{2}[A-Z]?\b")           # 4L60E, 4L80E, 6L80
+
+
+def label_tokens(label):
+    """The facts an engine or transmission label states, as a set: displacement, RPO code, transmission code.
+    The labels are free text ("6.0L V8" and "LQ4 6.0L" are the same engine), so they are compared by what they state, not by spelling."""
+    text = (label or "").upper()
+    out = set()
+    out |= {"disp:" + m.group(0) for m in _DISPLACEMENT.finditer(text)}
+    out |= {"code:" + m.group(0) for m in _ENGINE_CODE.finditer(text)}
+    out |= {"trans:" + m.group(0) for m in _TRANS_CODE.finditer(text)}
+    return out
+
+
+def labels_agree(a, b):
+    """False only when both labels state something and the two state different things of the same kind."""
+    ta, tb = label_tokens(a), label_tokens(b)
+    for kind in ("disp:", "code:", "trans:"):
+        ka, kb = {t for t in ta if t.startswith(kind)}, {t for t in tb if t.startswith(kind)}
+        if ka and kb and not (ka & kb):
+            return False
+    return True
+
+
 def is_p01_p59(data):
     """True if the image is laid out like a P01/P59 (the same test cvn.py uses)."""
     return cvn.p01_p59_segments(data) is not None
@@ -150,6 +176,12 @@ def merge(pool, segs):
         for k in ("engine", "transmission"):
             if not have.get(k) and s.get(k):
                 have[k] = s[k]
+            elif have.get(k) and s.get(k) and not labels_agree(have[k], s[k]):
+                # The same bytes, labelled differently by two BINs: one of the entries is wrong. Said in the build; never resolved silently.
+                conflicts = have.setdefault("label_conflicts", [])
+                for label in (have[k], s[k]):
+                    if f"{k}: {label}" not in conflicts:
+                        conflicts.append(f"{k}: {label}")
         if have.get("needs_metadata") and not (
                 (have["kind"] in NEEDS_ENGINE and not have.get("engine"))
                 or (have["kind"] in NEEDS_TRANSMISSION and not have.get("transmission"))):
