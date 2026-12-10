@@ -46,6 +46,7 @@ function filtered() {
   const coll = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   const sorts = {
     path:      (a, b) => coll.compare(a.path, b.path),
+    type:      (a, b) => coll.compare(a.type, b.type) || coll.compare(a.path, b.path),
     "size-desc": (a, b) => b.size - a.size,
     "size-asc":  (a, b) => a.size - b.size,
     newest:    (a, b) => (b.modified || "").localeCompare(a.modified || ""),
