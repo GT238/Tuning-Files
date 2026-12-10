@@ -45,6 +45,7 @@ def answer(data):
         "os_id": int.from_bytes(data[0x504:0x508], "big"),
         "segment_convention": "start/end inclusive; start is the checksum word",
         "identity_block": segments.identity_class(data),
+        "coded_fields": segments.coded_fields(data, segments.load_coded_rules()),
         "segments": out,
     }
 

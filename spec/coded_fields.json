@@ -1,0 +1,35 @@
+{
+  "about": "Where a P01/P59 calibration states its own engine and transmission. The calibration holds coded bytes ('Engine Type', 'Transmission Type' in the TunerPro XDFs); reading them is evidence from the calibration itself, not a guess from a file name. Each rule gives the OS ids it applies to, the segment, and the byte's offset FROM THE START OF THAT SEGMENT (its checksum word), because the segments sit at different addresses in different OSes: a fixed image address is only right for one OS. A label filled in this way is marked engine_from/transmission_from = calibration and is never shown as hand-entered. A rule is only added once it agrees with every BIN of its OSes that already has a stated label; the catalogue build re-checks that on every run and a disagreement fails CI.",
+  "rules": [
+    {
+      "key": "engine",
+      "segment": "EngineCal",
+      "offset": 264,
+      "offset_hex": "0x108",
+      "osids": [12587603, 12587604, 12585950, 12592433],
+      "value_map": {"0": "5.3L", "1": "5.7L", "2": "4.8L", "3": "6.0L", "4": "4.3L", "5": "5.0L", "6": "8.1L", "7": "5.7L HO"},
+      "source": "XDF constant 'Engine Type' (12587603); the same offset agrees with every labelled BIN of the other three OSes",
+      "validated": "8 of 8 labelled BINs agree (12587603 x3, 12587604 x2, 12585950 x2, 12592433 x1)"
+    },
+    {
+      "key": "engine",
+      "segment": "EngineCal",
+      "offset": 268,
+      "offset_hex": "0x10C",
+      "osids": [12592618],
+      "value_map": {"0": "5.3L", "1": "5.7L", "2": "4.8L", "3": "6.0L", "4": "4.3L", "5": "5.0L", "6": "8.1L", "7": "5.7L HO"},
+      "source": "found by searching the engine calibration of the 12592618 BINs for the one offset where every stated engine matches its code (the 2005 layout moved the byte 4 bytes from 0x108); the byte at 0x108 does not vary with the engine in this OS",
+      "validated": "10 of 10 labelled BINs agree, and it is the only offset of the segment that does (5 x 6.0L, 2 x 5.3L, 2 x 4.8L, 1 x LS6)"
+    },
+    {
+      "key": "transmission",
+      "segment": "TransCal",
+      "offset": 30,
+      "offset_hex": "0x1E",
+      "osids": [12587603, 12587604, 12585950, 12592433, 12592618],
+      "value_map": {"0": "4L60E", "1": "4L80E", "2": "Manual", "3": "Non-electronic automatic", "4": "Allison"},
+      "source": "XDF constant 'Transmission Type' (12587603), 0x1961E = 0x1E from the start of its TransCal. The coded value 0 is '4L60E' in the XDF and may also cover the 4L65E, which this byte does not separate.",
+      "validated": "6 of 6 labelled BINs agree across four OSes (Manual x4 incl. 12587604, 12592433 and the 2005 CTS-V on 12592618; 4L80E; 4L60E)"
+    }
+  ]
+}

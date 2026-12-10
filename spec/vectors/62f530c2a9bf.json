@@ -5,6 +5,10 @@
  "os_id": 12592618,
  "segment_convention": "start/end inclusive; start is the checksum word",
  "identity_block": "vin_valid",
+ "coded_fields": {
+  "engine": "6.0L",
+  "transmission": "4L60E"
+ },
  "segments": [
   {
    "name": "OS",
