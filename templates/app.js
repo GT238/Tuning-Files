@@ -120,6 +120,7 @@ function cvnNote(f) {
     modified: f.type === "tune"
       ? ["chk-na", "modified from GM", "Some segments differ from GM's CVN, as expected for a tune."]
       : ["chk-invalid", "≠ GM CVN", "Some segments differ from GM's CVN record: this is not a stock file."],
+    candidate: ["chk-na", "≈ candidate CVN", "GM has no record for these part numbers, but the segments match CVNs the archive has seen in other files believed to be stock. This is not confirmed by GM or by a CVN read from a car."],
     unknown: ["chk-na", "no GM CVN record", "The segments' part numbers are not in the archive's CVN reference list."],
   }[f.cvn];
   if (!status) return "";

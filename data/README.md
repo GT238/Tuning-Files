@@ -23,6 +23,20 @@ Sources:
   read from a PCM by a named contributor. Keep one row per part number and source; if two sources disagree, keep both rows and
   raise it with the maintainers.
 
+### Evidence grades
+
+The `source` column says how strong the evidence for a row is, and the checks treat the grades differently:
+
+| source starts with | meaning | effect |
+|---|---|---|
+| `snapshot-` | GM's list, as imported | a segment that differs is **modified**; a stock file with a modified segment fails CI |
+| `read-` | a CVN read from a PCM that was never reprogrammed, by OBD-II Mode 9 PID 04, with the BIN read from the same PCM calculating to the same value | same as `snapshot-` |
+| `candidate-` | the same CVN calculated from several **independent** BINs believed to be stock (different vehicles or contributors, not copies of one forum file), for a part number GM's list lacks | shown as "≈ candidate CVN"; never fails a file and never counts as a match |
+
+A candidate becomes a `read-` row when someone confirms it from a car. Keep the evidence in the source, for example
+`candidate-3-independent-bins-2026-12`. A candidate can only be added for a part number that has no `snapshot-` or `read-` row.
+`python cvn.py --validate` checks the file (CI runs it).
+
 To add or correct a value, edit this file in a pull request and say where the value came from.
 
 **Byte order.** For some older P01 part numbers (1999-2000 calibrations, for example 9358673) the snapshot holds the CVN with its two

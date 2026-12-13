@@ -10,6 +10,8 @@ So for each segment of a BIN this works out the CVN and looks the part number up
     match      the segment is byte for byte what GM released under that part number
     modified   the segment has been changed (a tune, a corrupted file, or a "stock" file that is not stock)
     unknown    the part number is not in the reference list, so nothing can be said
+    candidate  the part number is not in GM's list, but the segment's CVN is one the archive has seen in files believed to be
+               stock (data/README.md, "Evidence grades"). Weaker than a match; it never fails a file and never vouches for one.
 
 What this does NOT tell you: a file whose segments all match may still have had whole segments swapped in from another
 calibration (a different transmission or fuel segment). Each swapped segment is genuine, so it matches; only a list of which
@@ -26,6 +28,7 @@ described in data/README.md.
 
 Usage:
     python cvn.py FILE.bin [...]           print each segment and the verdict
+    python cvn.py --validate                check data/gm-cvn-reference.csv (columns, hex, known sources, no redundant candidates)
     python cvn.py --check BASE [REFERENCE]  (CI) check the BINs a pull request adds or changes since commit BASE;
                                             fails if a BIN filed under stock/ has a modified segment
 """
@@ -38,6 +41,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REFERENCE = ROOT / "data" / "gm-cvn-reference.csv"
+
+# Evidence grades of a reference row, by the start of its `source`:
+#   snapshot-*   GM's own list (as shipped with Universal Patcher)              -> reference
+#   read-*       a CVN read from a PCM that was never reprogrammed (OBD Mode 9)  -> reference
+#   candidate-*  the same CVN calculated from several independent BINs believed to be stock, not confirmed by GM or a car
+# Reference rows can fail a file filed as stock. Candidate rows never can.
+REFERENCE_SOURCES = ("snapshot-", "read-")
+CANDIDATE_SOURCES = ("candidate-",)
 
 SEGMENT_NAMES = ["Engine cal", "Engine diag", "Trans cal", "Trans diag", "Fuel", "System", "Speedo"]
 
@@ -96,25 +107,63 @@ def p01_p59_segments(data):
     return segs
 
 
-def load_reference(path=REFERENCE):
-    ref = {}
+def _rows(path):
     if path.exists():
         with open(path, encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
-                ref.setdefault(row["part_number"].strip(), set()).add(row["cvn"].strip().upper().lstrip("0").rjust(4, "0"))
+                yield (row["part_number"].strip(), row["cvn"].strip().upper().lstrip("0").rjust(4, "0"),
+                       (row.get("source") or "").strip())
+
+
+def load_reference(path=REFERENCE):
+    """part number -> set of CVNs that GM (or a car read) vouches for. Candidate rows are not included."""
+    ref = {}
+    for pn, cvn, source in _rows(path):
+        if not source.startswith(CANDIDATE_SOURCES):
+            ref.setdefault(pn, set()).add(cvn)
     return ref
 
 
-def check(data, ref):
+def load_candidates(path=REFERENCE):
+    """part number -> set of candidate CVNs: seen in independent files believed stock, but not confirmed."""
+    cand = {}
+    for pn, cvn, source in _rows(path):
+        if source.startswith(CANDIDATE_SOURCES):
+            cand.setdefault(pn, set()).add(cvn)
+    return cand
+
+
+def validate_reference(path=REFERENCE):
+    """Problems in the reference file, as a list of messages (empty = fine)."""
+    problems, seen = [], {}
+    known = REFERENCE_SOURCES + CANDIDATE_SOURCES
+    for n, (pn, cvn, source) in enumerate(_rows(path), start=2):
+        if not pn.isdigit():
+            problems.append(f"line {n}: part number {pn!r} is not a number")
+        if not all(c in "0123456789ABCDEF" for c in cvn) or not 4 <= len(cvn) <= 8:
+            problems.append(f"line {n}: CVN {cvn!r} is not 4 to 8 hex digits")
+        if not source.startswith(known):
+            problems.append(f"line {n}: source {source!r} must start with one of {', '.join(known)}")
+        seen.setdefault(pn, {}).setdefault(cvn, set()).add(source.split("-")[0])
+    for pn, by_cvn in seen.items():
+        for cvn, kinds in by_cvn.items():
+            if "candidate" in kinds and len(kinds) > 1:
+                problems.append(f"part {pn}: CVN {cvn} is a candidate and also a reference row; drop the candidate row")
+    return problems
+
+
+def check(data, ref, candidates=None):
     """Verdict for one image: None if the layout is not supported, else a dict with
     status:   "match"     every segment found in the reference matches (and at least one was found)
               "modified"  at least one segment differs from its reference CVN
+              "candidate" nothing is in GM's list, but at least one segment matches a candidate CVN
               "unknown"   no segment's part number is in the reference
     segments: [{name, pn, cvn, result: match|modified|unknown, expected}]
     """
     segs = p01_p59_segments(data)
     if segs is None:
         return None
+    candidates = candidates or {}
     out = []
     for name, pn, cvn in segs:
         expected = ref.get(str(pn))
@@ -122,12 +171,17 @@ def check(data, ref):
         # bytes the other way round, so a stock file misses on every segment by exactly a byte swap. Count that as a match and
         # say so ("swapped"); the chance of a changed segment matching that way by accident is 1 in 65,536.
         swapped = bool(expected) and cvn not in expected and (cvn[2:] + cvn[:2]).lstrip("0").rjust(4, "0") in expected
-        result = "unknown" if not expected else ("match" if cvn in expected or swapped else "modified")
+        if expected:
+            result = "match" if cvn in expected or swapped else "modified"
+        else:
+            # Not in GM's list. A candidate CVN can only ever say "seen before in believed-stock files", never "modified".
+            result = "candidate" if cvn in candidates.get(str(pn), ()) else "unknown"
         out.append({"name": name, "pn": str(pn), "cvn": cvn, "result": result,
                     **({"swapped": True} if swapped else {}),
                     **({"expected": sorted(expected)} if expected and (result == "modified" or swapped) else {})})
     results = {s["result"] for s in out}
-    status = "modified" if "modified" in results else ("match" if "match" in results else "unknown")
+    status = ("modified" if "modified" in results else "match" if "match" in results
+              else "candidate" if "candidate" in results else "unknown")
     return {"status": status, "segments": out}
 
 
@@ -153,11 +207,12 @@ def ci_check(base, reference=None):
     out = subprocess.run(["git", "diff", "-z", "--name-only", "--diff-filter=AMR", f"{base}...HEAD", "--", "files"],
                          capture_output=True, check=True).stdout.decode("utf-8")
     ref = load_reference(Path(reference) if reference else REFERENCE)
+    cand = load_candidates(Path(reference) if reference else REFERENCE)
     rows, failed = [], 0
     for path in filter(None, out.split("\0")):
         if not path.lower().endswith(".bin") or not Path(path).exists():
             continue
-        v = check(Path(path).read_bytes(), ref)
+        v = check(Path(path).read_bytes(), ref, cand)
         is_stock = "/stock/" in path
         if v is None:
             verdict = "not supported (not a P01/P59 image)"
@@ -168,10 +223,12 @@ def ci_check(base, reference=None):
         elif v["status"] == "modified":
             verdict = "modified segments (expected for a tune): " + ", ".join(s["name"] for s in v["segments"] if s["result"] == "modified")
         elif v["status"] == "match":
-            unknown = [s["name"] for s in v["segments"] if s["result"] == "unknown"]
+            unknown = [s["name"] for s in v["segments"] if s["result"] in ("unknown", "candidate")]
             swapped = [s["name"] for s in v["segments"] if s.get("swapped")]
             verdict = "matches GM's CVNs" + (f" (no record for: {', '.join(unknown)})" if unknown else "") \
                       + (f" (GM's list has the bytes the other way round for: {', '.join(swapped)})" if swapped else "")
+        elif v["status"] == "candidate":
+            verdict = "no GM record; matches CVNs seen in other believed-stock files (candidate, not confirmed)"
         else:
             verdict = "no GM record for these part numbers"
         print(f"[{verdict.split(':')[0].strip('*')}] {path}")
@@ -190,15 +247,21 @@ def ci_check(base, reference=None):
 
 
 def main(argv):
+    if argv[:1] == ["--validate"]:
+        problems = validate_reference()
+        for m in problems:
+            print("ERROR: " + m)
+        print("reference file: " + ("OK" if not problems else f"{len(problems)} problem(s)"))
+        return 1 if problems else 0
     if len(argv) >= 2 and argv[0] == "--check":
         return ci_check(argv[1], argv[2] if len(argv) > 2 else None)
     if not argv:
         print(__doc__)
         return 2
-    ref = load_reference()
+    ref, cand = load_reference(), load_candidates()
     for p in argv:
         print(p)
-        print(describe(check(Path(p).read_bytes(), ref)))
+        print(describe(check(Path(p).read_bytes(), ref, cand)))
         print()
     return 0
 
