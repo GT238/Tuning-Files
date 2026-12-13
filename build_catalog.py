@@ -130,6 +130,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
     tool_ids = {t["id"] for t in tools}
     entries, missing, dangling, id_mismatch = [], [], [], []
     cvn_ref = cvn.load_reference()
+    cvn_cand = cvn.load_candidates()
     cvn_modified_stock = []
     segment_pool = {}
     bad_checksum_stock = []
@@ -201,7 +202,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
                     id_mismatch.append((rel, idk, claimed))
         # factory CVN check: does each calibration segment match GM's record for its part number?
         if e.get("type") in ("stock", "tune"):
-            v = cvn.check(data, cvn_ref)
+            v = cvn.check(data, cvn_ref, cvn_cand)
             if v is not None:
                 e["cvn"] = v["status"]
                 e["cvn_segments"] = v["segments"]
