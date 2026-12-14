@@ -16632,7 +16632,7 @@
     <description>Time for A/C idle speed control to be active.&#013;&#010;&#013;&#010;Note: Setting this cal to 13421772.79 (MAX(Seconds_L)) will result in an infinite time. Allows flexibility to select the ac on engine speed for a complete ignition cycle if ac ever comes on.</description>
     <CATEGORYMEM index="0" category="15" />
     <CATEGORYMEM index="1" category="3" />
-    <EMBEDDEDDATA mmedaddress="0xF6EA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0xF6EA" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Seconds</units>
     <decimalpl>1</decimalpl>
     <rangehigh>409.000000</rangehigh>
@@ -36855,14 +36855,14 @@
     <title>Vehicle Speed Filtering Coefficient</title>
     <description>Vehicle speed filter coefficient used in the first order lag filter applied to the raw vehicle speed value.</description>
     <CATEGORYMEM index="0" category="16" />
-    <EMBEDDEDDATA mmedaddress="0x1FEEE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0x1FEEE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>%</units>
     <decimalpl>6</decimalpl>
     <rangehigh>100.000000</rangehigh>
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="x/256">
+    <MATH equation="x/65536">
       <VAR id="x" />
     </MATH>
   </XDFCONSTANT>
@@ -42283,7 +42283,7 @@
     <description>Use soaktimer modifier if engine runtime during previous ignition cycle is less than this value and coolant temp is less than KE_Soaktimer_Coolant_Limit.</description>
     <CATEGORYMEM index="0" category="12" />
     <CATEGORYMEM index="1" category="47" />
-    <EMBEDDEDDATA mmedaddress="0xB8CA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0xB8CA" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
@@ -42296,7 +42296,7 @@
     <description>Key-on Prime is delivered if the previous key-on primedelivered was at least this time ago which is based onthe soak timer.</description>
     <CATEGORYMEM index="0" category="12" />
     <CATEGORYMEM index="1" category="47" />
-    <EMBEDDEDDATA mmedaddress="0xB8D0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0xB8D0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Seconds</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -42310,7 +42310,7 @@
     <description>Enable sequential fueling during crank when coolant temperature is less than this calibration.</description>
     <CATEGORYMEM index="0" category="12" />
     <CATEGORYMEM index="1" category="47" />
-    <EMBEDDEDDATA mmedaddress="0xBA06" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0xBA06" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>F</units>
     <decimalpl>0</decimalpl>
     <datatype>0</datatype>
