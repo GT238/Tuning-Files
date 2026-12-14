@@ -626,6 +626,17 @@ files:
     tags: [xdf, p59, 1mb, 2004]
     notes: "PRIMARY definition for OS 12587603: linked from every bin of this OS. Open (not protected) so any tool can read it, 1439 tables (measured 2026-11-28). The newest and fullest of the Release series: it contains the tables of 'Release' (174 more, and 6 shared tables sit at a different address). Not checked against a car."
 
+  - path: "GM/P59/12587603/xdf/12587603 - Latest Release + 22 merged.xdf"
+    type: xdf
+    manufacturer: GM
+    ecu: P59
+    os_id: "12587603"
+    author: "PERSINGC (base); merged by GT238"
+    description: "OS 12587603 definition: 'Latest Release' plus 22 definitions that file lacks, taken from the other two gearhead-efi.com XDFs"
+    source: "built from 'Latest Release' and 'Release' (both PERSINGC) and '2004 1mb' (author unknown), all in this archive"
+    tags: [xdf, p59, 1mb, 2004]
+    notes: "1461 tables: everything in 'Latest Release', unchanged, plus 22 more that file does not have, in two extra categories named for where they came from ('Merged from Release.xdf (PERSINGC)', 4 tables; 'Merged from 2004 1mb.xdf (author unknown)', 18 tables). Only definitions that overlap nothing in 'Latest Release' were added (255 others overlapped and were left out). Where the files disagree on a size or label, 'Latest Release' wins. Checked by reading every added definition from the two stock 12587603 BINs in this archive (all values plausible) and by opening it in TunerPro and PCM Tuner; not tried on a car. The primary definition for this OS is still 'Latest Release'."
+
   - path: "GM/P59/12587603/xdf/Operating System 12587603 - 1Mb PCM - 2004 model year.xdf"
     type: xdf
     manufacturer: GM
