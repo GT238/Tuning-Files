@@ -281,7 +281,9 @@ function trackControlsHeight() {
 }
 trackControlsHeight();
 
-fetch("index.json")
+// "no-cache" makes the browser ask the server whether the list changed (a cheap check), so a new file shows up
+// without a hard refresh.
+fetch("index.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     state.files = data.files || [];
