@@ -4,7 +4,7 @@
     <flags>0x1</flags>
     <fileversion>Ver 1</fileversion>
     <deftitle>12587603 complete XDF (merged)</deftitle>
-    <description>MERGED FILE. Base: "12587603 -Latest Release.xdf" by PERSINGC. Added definitions that file lacks, taken from "12587603 - Release.xdf" (PERSINGC) and "12587603 - 2004 1mb.xdf" (author unknown), under the categories "Merged from ...". Also added 478 definitions from a Universal Patcher generated XDF (category "Merged from Universal Patcher generated XDF"), only where they overlap nothing already defined and every decoded value fits the range the generated file declares in at least 75% of 16 stock 12587603 BINs. Five widths in the base were corrected from the BIN data (0xBA06, 0xB8CA, 0xB8D0, 0xF6EA, 0x1FEEE). Not tested on a car.&#013;&#010;&#013;&#010;XDF for Operating System 12587603 1MB PCM.&#013;&#010;&#013;&#010;Use only for OS 12587603 bins. You can verify bin Operating System in &quot;Calibration Segment ID&quot;.&#013;&#010;&#013;&#010;Naming convention for most items matches EfiLive for easy cross-reference of parameters.&#013;&#010;Definition has been quite thoroughly tested, but I take no responsibility if anything goes wrong and you brick your PCM.&#013;&#010;&#013;&#010;For best readability use Parameter Category view.</description>
+    <description>MERGED FILE. Base: "12587603 -Latest Release.xdf" by PERSINGC. Added definitions that file lacks, taken from "12587603 - Release.xdf" (PERSINGC) and "12587603 - 2004 1mb.xdf" (author unknown), under the categories "Merged from ...". Also added 478 definitions from a Universal Patcher generated XDF (category "Merged from Universal Patcher generated XDF"), only where they overlap nothing already defined and every decoded value fits the range the generated file declares in at least 75% of 16 stock 12587603 BINs. Five widths in the base were corrected from the BIN data (0xBA06, 0xB8CA, 0xB8D0, 0xF6EA, 0x1FEEE). Not tested on a car. Also: Idle To OffIdle MPH and OffIdle to Idle Max MPH (0xF6D2, 0xF6F0) changed from X/256 to X/128, the scale every other vehicle speed in this OS uses (and the Universal Patcher file's); D3601 (Performance Mode Pressure Adjust flag) from Release; units copied from 2004 1mb for 8 constants; two idle RPM filter coefficients (0xF56A, 0xF56C) widened to 16-bit with X/65536 (the base read only the high byte with X/256).&#013;&#010;&#013;&#010;XDF for Operating System 12587603 1MB PCM.&#013;&#010;&#013;&#010;Use only for OS 12587603 bins. You can verify bin Operating System in &quot;Calibration Segment ID&quot;.&#013;&#010;&#013;&#010;Naming convention for most items matches EfiLive for easy cross-reference of parameters.&#013;&#010;Definition has been quite thoroughly tested, but I take no responsibility if anything goes wrong and you brick your PCM.&#013;&#010;&#013;&#010;For best readability use Parameter Category view.</description>
     <author>PERSINGC</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="1" outputtype="2" signed="0" lsbfirst="0" float="0" />
@@ -11934,6 +11934,7 @@
     <CATEGORYMEM index="1" category="54" />
     <CATEGORYMEM index="2" category="89" />
     <EMBEDDEDDATA mmedaddress="0xEBC6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Mult.</units>
     <decimalpl>6</decimalpl>
     <rangehigh>2.000000</rangehigh>
     <datatype>0</datatype>
@@ -12540,6 +12541,7 @@
     <CATEGORYMEM index="1" category="27" />
     <CATEGORYMEM index="2" category="25" />
     <EMBEDDEDDATA mmedaddress="0xED82" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Scalar</units>
     <decimalpl>3</decimalpl>
     <rangehigh>1.000000</rangehigh>
     <datatype>0</datatype>
@@ -13104,6 +13106,7 @@
     <CATEGORYMEM index="1" category="27" />
     <CATEGORYMEM index="2" category="58" />
     <EMBEDDEDDATA mmedaddress="0xF5A6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Sec.</units>
     <decimalpl>1</decimalpl>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -13352,13 +13355,14 @@
     <CATEGORYMEM index="0" category="12" />
     <CATEGORYMEM index="1" category="27" />
     <CATEGORYMEM index="2" category="58" />
-    <EMBEDDEDDATA mmedaddress="0xF56A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0xF56A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Coeff.</units>
     <decimalpl>4</decimalpl>
     <rangehigh>1.000000</rangehigh>
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X/256">
+    <MATH equation="X/65536">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -13368,13 +13372,14 @@
     <CATEGORYMEM index="0" category="12" />
     <CATEGORYMEM index="1" category="27" />
     <CATEGORYMEM index="2" category="58" />
-    <EMBEDDEDDATA mmedaddress="0xF56C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <EMBEDDEDDATA mmedaddress="0xF56C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Coeff.</units>
     <decimalpl>4</decimalpl>
     <rangehigh>1.000000</rangehigh>
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X/256">
+    <MATH equation="X/65536">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -40188,6 +40193,7 @@
     <CATEGORYMEM index="0" category="14" />
     <CATEGORYMEM index="1" category="17" />
     <EMBEDDEDDATA mmedaddress="0x19696" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>MPH</units>
     <decimalpl>0</decimalpl>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -40201,6 +40207,7 @@
     <CATEGORYMEM index="0" category="14" />
     <CATEGORYMEM index="1" category="17" />
     <EMBEDDEDDATA mmedaddress="0x19692" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>MPH</units>
     <decimalpl>0</decimalpl>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -40214,6 +40221,7 @@
     <CATEGORYMEM index="0" category="14" />
     <CATEGORYMEM index="1" category="17" />
     <EMBEDDEDDATA mmedaddress="0x1968E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%TPS</units>
     <decimalpl>0</decimalpl>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -40227,6 +40235,7 @@
     <CATEGORYMEM index="0" category="14" />
     <CATEGORYMEM index="1" category="17" />
     <EMBEDDEDDATA mmedaddress="0x19690" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>F</units>
     <outputtype>2</outputtype>
     <decimalpl>1</decimalpl>
     <datatype>0</datatype>
@@ -44163,7 +44172,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X/256">
+    <MATH equation="X/128">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -44210,7 +44219,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X/256">
+    <MATH equation="X/128">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -62669,4 +62678,18 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFFLAG uniqueid="0x7C00">
+    <title>D3601 - Performace Mode Pressure Adjust</title>
+    <description>Enable/Disable the updating of the transmission pressure adapt cells when in performance mode.
+
+Unchecked = Enabled
+Checked - Disabled
+
+Only the following values may be entered into this table:
+  - Enable
+  - Disable
+</description>
+    <CATEGORYMEM index="0" category="98" /><EMBEDDEDDATA mmedaddress="0x1CE55" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <mask>0x01</mask>
+  </XDFFLAG>
 </XDFFORMAT>
