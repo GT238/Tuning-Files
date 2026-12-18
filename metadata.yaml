@@ -789,7 +789,7 @@ files:
     ecu: P59
     os_id: '12587604'
     vehicle: 2004 GTO
-    engine: '5.1'
+    engine: '5.7'
     description: 'Submitted in issue #36'
     source: PcmHacking.net Download
     author: GT238
