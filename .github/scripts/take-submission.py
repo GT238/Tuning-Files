@@ -35,6 +35,9 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT))  # cvn.py, from the archive checkout, is how a BIN's own OS id is read
+import cvn  # noqa: E402
+
 FILES = ROOT / "files"
 METADATA = ROOT / "metadata.yaml"
 
@@ -166,21 +169,64 @@ def archive_hashes():
     return hashes
 
 
+def read_os_id(content):
+    """The OS id a P01/P59 image states about itself (the OS part number in its segment table, 0x504), or "" if the image is not
+    laid out like one. The same read the catalogue build uses; nothing is trusted from the file but these bytes."""
+    if cvn.p01_p59_segments(content) is None:
+        return ""
+    os_id = str(int.from_bytes(content[0x504:0x508], "big"))
+    return os_id if re.fullmatch(r"\d{7,8}", os_id) else ""
+
+
+def families_of(os_id):
+    """The ECU families the archive already files this OS id under (files/GM/<family>/<OS id>/...)."""
+    gm = FILES / "GM"
+    if not gm.is_dir():
+        return set()
+    return {d.parent.name for d in gm.glob(f"*/{os_id}") if d.is_dir() and d.parent.name in FAMILIES}
+
+
 def place(fields, files, number, author):
     kind = fields.get("type", "")
-    family = fields.get("family", "")
-    os_id = fields.get("os_id", "").strip()
+    form_family = fields.get("family", "")
+    form_os = fields.get("os_id", "").strip()
     cal_id = one_line(fields.get("cal_id", ""), 40)
-    if os_id and not re.fullmatch(r"\d{7,8}", os_id):
-        raise Problem(f"The OS id `{one_line(os_id, 40)}` is not a 7 or 8 digit number. Fix it or leave it blank.")
-    filed = family in FAMILIES and bool(os_id)
-    ecu = family if filed else "Unverified"
-    os_dir = os_id or "unknown"
+    if form_os and not re.fullmatch(r"\d{7,8}", form_os):
+        raise Problem(f"The OS id `{one_line(form_os, 40)}` is not a 7 or 8 digit number. Fix it or leave it blank.")
+
+    # What the form left blank is read from the BIN itself, and the family from where the archive already keeps that OS id. What the
+    # contributor typed is never overridden: if it is wrong, the BIN check fails the file for being filed under the wrong OS id.
+    ident, read_from_file = {}, {}
+    for name, content in files:
+        if Path(name).suffix.lower() != ".bin":
+            continue
+        os_id = form_os or read_os_id(content)
+        family = form_family if form_family in FAMILIES else ""
+        if os_id and not family:
+            found = families_of(os_id)
+            family = next(iter(found)) if len(found) == 1 else ""
+        ident[name] = (family, os_id)
+        read_from_file[name] = (not form_os and bool(os_id), form_family not in FAMILIES and bool(family))
+    # A definition sent with BINs that all agree is filed with them.
+    distinct = set(ident.values())
+    shared = next(iter(distinct)) if len(distinct) == 1 and all(next(iter(distinct))) else None
 
     known = archive_hashes()
-    entries, placed = [], []
+    entries, placed, filed_all, auto_notes = [], [], [], []
     for name, content in files:
         ext = Path(name).suffix.lower()
+        if name in ident:
+            family, os_id = ident[name]
+        elif shared and not form_os and form_family not in FAMILIES:
+            family, os_id = shared
+        else:
+            family, os_id = (form_family if form_family in FAMILIES else ""), form_os
+        file_filed = bool(family and os_id)
+        ecu = family if file_filed else "Unverified"
+        os_dir = os_id or "unknown"
+        filed_all.append(file_filed)
+        got_os, got_family = read_from_file.get(name, (False, False))
+        auto = [w for w, g in (("OS id", got_os), ("ECU family", got_family)) if g]
         if ext == ".xdf":
             ftype, folder = "xdf", "xdf"
         elif kind.startswith("Tuned"):
@@ -209,10 +255,16 @@ def place(fields, files, number, author):
         e["description"] = one_line(fields.get("description", ""), 2000) or f"Submitted in issue #{number}"
         e["source"] = one_line(fields.get("source", ""))
         e["author"] = author
-        e["notes"] = f"Submitted by @{author} in issue #{number}." + ("" if filed else " Filed as Unverified: ECU family or OS id not given.")
+        note = f"Submitted by @{author} in issue #{number}."
+        if auto:
+            note += f" {' and '.join(auto)} read from the file, not typed in."
+            auto_notes.append(f"`{name}`: {' and '.join(auto)} read from the file")
+        if not file_filed:
+            note += " Filed as Unverified: ECU family or OS id not given and not found in the file."
+        e["notes"] = note
         entries.append(e)
         placed.append((name, rel, ftype, len(content)))
-    return entries, placed, filed
+    return entries, placed, all(filed_all), auto_notes
 
 
 def append_metadata(entries):
@@ -261,7 +313,7 @@ def main():
             f, s = unpack(download(u))
             files += f
             skipped += s
-        entries, placed, filed = place(fields, files, number, author)
+        entries, placed, filed, auto_notes = place(fields, files, number, author)
         append_metadata(entries)
     except Problem as p:
         fail(str(p))
@@ -277,9 +329,10 @@ def main():
     )
     note = (
         "" if filed else
-        "\n> [!NOTE]\n> The ECU family or OS id was not given, so this is filed under `GM/Unverified/` and the BIN check skips it. "
+        "\n> [!NOTE]\n> The ECU family or OS id was not given and could not be read from the file, so at least one file is under `GM/Unverified/` and the BIN check skips it. "
         "That is fine to merge. To file it properly instead, ask the contributor to fill in both and edit the issue, and this pull request updates itself.\n"
     )
+    auto_note = ("\nRead from the file itself (the form left it blank): " + "; ".join(auto_notes) + ".\n") if auto_notes else ""
     skipped_note = f"\nIgnored in the zip (not .bin or .xdf): {', '.join('`' + one_line(s, 60) + '`' for s in skipped[:10])}\n" if skipped else ""
     pr = f"""Submitted by @{author} in #{number}. Merging this publishes the file(s) and closes the issue.
 
@@ -290,8 +343,8 @@ def main():
 {details}
 
 **Anything else:** {one_line(fields.get('description', ''), 2000) or '—'}
-{note}{skipped_note}
-**To review:** wait for the **Check BIN files** result below, read the entry added to `metadata.yaml`, then merge (or close with a comment).
+{auto_note}{note}{skipped_note}
+**To review:** wait for the **Check BIN files** result below, read the entry added to `metadata.yaml`, then merge (or close with a comment).\nA BIN that passes the check gets its `file_check: valid` entry added to this pull request automatically.
 You can edit `metadata.yaml` in this pull request on the website before merging.
 
 Closes #{number}

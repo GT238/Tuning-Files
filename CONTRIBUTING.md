@@ -27,8 +27,8 @@ Files must be 25 MB or smaller (GitHub's limit for attachments).
 ## What happens to your file
 
 A workflow takes the file out of your zip, files it in the archive under its ECU family and OS id, writes its catalogue entry from what you
-filled in, and opens a pull request. If you left the ECU family or OS id blank, it is filed under *Unverified* and a maintainer can move it
-later.
+filled in, and opens a pull request. If you left the OS id blank, it is read from the BIN itself, and the ECU family is taken from where the
+archive already keeps that OS id. Only when neither works is the file filed under *Unverified*, where a maintainer can move it later.
 
 The check then runs PCM Hammer's own file validator on every BIN and:
 - fails it if PCM Hammer does not recognise it or a checksum is wrong,
@@ -41,8 +41,9 @@ GM part number, and GM gave each part number a CVN, a fingerprint of the segment
 segment whose fingerprint differs from GM's, it has been changed, and the check fails: submit it as a tune instead. The fingerprints
 are in [`data/gm-cvn-reference.csv`](data/gm-cvn-reference.csv).
 
-A pass means a sound image. It does not mean the file has been tried on a car, and the site says so. Files under *Unverified* are not
-checked.
+A pass means a sound image. It does not mean the file has been tried on a car, and the site says so. A BIN that passes gets the green
+**file check: valid** badge automatically: the check adds `file_check: valid` to the pull request's `metadata.yaml`. Files under *Unverified*
+are not checked, so they get no badge.
 
 ## After you have used a file
 
@@ -85,7 +86,7 @@ Add one block to the end of `metadata.yaml`. `path` is the file's location under
     source: "My own read, PCM Hammer 1.x"
 ```
 
-Do **not** add `file_check`, `verified` or `reports`. The maintainer sets those. For a tune, say in the description which stock BIN it is
+Do **not** add `file_check`, `verified` or `reports`. `file_check` is added automatically when a pull request from the submission form passes the check; the maintainer sets the others. For a tune, say in the description which stock BIN it is
 based on: the check compares a tune with the stock files of the same OS already in the archive.
 
 ---

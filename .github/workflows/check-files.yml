@@ -58,6 +58,8 @@ jobs:
           # Started by hand or by the submission workflow: compare with where the branch left the default branch.
           [ -n "$base" ] || base="$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)"
           echo "BASE=$base" >> "$GITHUB_ENV"
+          # The BINs that PASS are listed here for the "record" job below.
+          export CHECK_RESULTS="$RUNNER_TEMP/passed.txt"
           bash .github/scripts/check-bins.sh "$base" tunecheck-bin/tunecheck.dll
 
       # Factory CVN check: a BIN filed under stock/ must match GM's CVN for every segment the reference list knows.
@@ -76,3 +78,62 @@ jobs:
             checker="cvn.py"; reference="data/gm-cvn-reference.csv"
           fi
           python "$checker" --check "$BASE" "$reference"
+
+      - name: Keep the list of BINs that passed
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: passed-bins
+          path: ${{ runner.temp }}/passed.txt
+          if-no-files-found: ignore
+
+  # Writes "file_check: valid" into metadata.yaml for the BINs that passed, so the site shows the green badge without a maintainer
+  # doing it by hand. Only for submission branches (the "Take a submission" workflow starts this check on them), and only when the whole
+  # check passed. It is a separate job so the write access is not available to the steps that build and run the checker.
+  # A push made with the workflow's own token does not start a check by itself, so after pushing it starts one more run for the new
+  # head commit (the pull request needs a check result on its latest commit). That run finds nothing left to record and stops.
+  record:
+    needs: check
+    if: needs.check.result == 'success' && github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'submission/issue-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: passed-bins
+          path: ${{ runner.temp }}/passed
+
+      - name: Record the passes in metadata.yaml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pyyaml
+          # The recording script is taken from the default branch, not from the submission branch being checked.
+          git show "origin/$DEFAULT_BRANCH:.github/scripts/record-checks.py" > "$RUNNER_TEMP/record-checks.py"
+          recorded="$(python "$RUNNER_TEMP/record-checks.py" "$RUNNER_TEMP/passed/passed.txt")"
+          if [ -z "$recorded" ]; then
+            echo "Nothing new to record."
+            exit 0
+          fi
+          echo "Recorded file_check: valid for:"; echo "$recorded"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metadata.yaml
+          git commit --quiet -m "Record the file check result in metadata.yaml" -m "Passed the BIN check:
+          $recorded"
+          # A plain push: if the submission was edited meanwhile and the branch moved, this fails and the new run does the recording.
+          git push --quiet origin "HEAD:refs/heads/$BRANCH"
+          gh workflow run check-files.yml --ref "$BRANCH"
