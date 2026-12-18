@@ -783,6 +783,8 @@ files:
 
   - path: GM/P59/12587604/stock/2004 Pontiac Gto 5.7 - 12587604 - 6G2VX12G44L265825.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-18"
     manufacturer: GM
     ecu: P59
     os_id: '12587604'
