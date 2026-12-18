@@ -12,6 +12,9 @@ set -u
 
 BASE="$1"
 TUNECHECK="$2"
+# If set, the path of a file that gets one line (the path under files/) for every BIN that PASSED. record-checks.py reads it.
+RESULTS="${CHECK_RESULTS:-}"
+[ -z "$RESULTS" ] || : > "$RESULTS"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 WORK="$(mktemp -d)"
 
@@ -66,7 +69,7 @@ while IFS= read -r -d '' f; do
   code=$?
 
   case "$code" in
-    0) verdict="PASS";   passed=$((passed + 1)) ;;
+    0) verdict="PASS";   passed=$((passed + 1)); [ -z "$RESULTS" ] || printf '%s\n' "${f#files/}" >> "$RESULTS" ;;
     1) verdict="REVIEW"; review=$((review + 1)) ;;
     *) verdict="FAIL";   failed=$((failed + 1)) ;;
   esac

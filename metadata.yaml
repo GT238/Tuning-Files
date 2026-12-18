@@ -767,13 +767,16 @@ files:
     author: GT238
     notes: 'Submitted by @GT238 in issue #15. Filed as Unverified: ECU family or OS id not given.'
 
-  - path: GM/Unverified/unknown/stock/2004 Pontiac Gto 5.7 - 12587604 - 6G2VX12G84L291814.bin
+  - path: GM/Car-LS/12587604/stock/2004 Pontiac Gto 5.7 - 12587604 - 6G2VX12G84L291814.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-18"
     manufacturer: GM
-    ecu: Unverified
+    ecu: Car-LS
+    os_id: "12587604"
     vehicle: 2004 GTO
     engine: '5.7'
     description: 'Submitted in issue #33'
     source: PcmHacking.Net Download
     author: GT238
-    notes: 'Submitted by @GT238 in issue #33. Filed as Unverified: ECU family or OS id not given.'
+    notes: 'Submitted by @GT238 in issue #33. Moved from Unverified once the OS id (12587604, read from the file) was known.'
