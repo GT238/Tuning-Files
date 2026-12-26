@@ -34,7 +34,10 @@ The check then runs PCM Hammer's own file validator on every BIN and:
 - fails it if PCM Hammer does not recognise it or a checksum is wrong,
 - fails it if it is filed under an OS id that is not the one inside it,
 - fails a tune whose operating-system code differs from stock (a doctored file can have correct checksums),
-- asks the maintainer to look when there is nothing to compare it with.
+- asks the maintainer to look when there is nothing to compare a tune with.
+
+A BIN filed under `stock/` is judged on its own (a recognised image of the right OS, correct checksums) and is not compared with other
+stock files, because another vehicle's calibration differs from them by design. Whether it really is GM's calibration is the CVN check below.
 
 It also checks each P01/P59 BIN against GM's **CVN** records. Every calibration segment (engine, transmission, fuel, ...) carries its
 GM part number, and GM gave each part number a CVN, a fingerprint of the segment's exact contents. If a BIN filed as **stock** has a

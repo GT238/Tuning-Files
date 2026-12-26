@@ -797,6 +797,8 @@ files:
 
   - path: GM/P59/12587603/stock/04_hummer_lq4.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -817,6 +819,8 @@ files:
 
   - path: GM/P59/12587603/stock/12587603 GMC truck 5.3 4X4.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -858,6 +862,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004 Express Van 6.0 4L80E 12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -878,6 +884,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004 GMC Savanna 2500 6.0L.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -898,6 +906,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004 Silverado 4X4 6.0 4L80 Original File 0001.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -919,6 +929,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004 Tahoe 5.3 Flex Fuel 12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -942,6 +954,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004-4.8L-LR4-DBC-4L80E-Express-Van-12587603-OS-STOCK.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -986,6 +1000,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004-Blazer-4_3L-12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1006,6 +1022,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004-C1500-5_3L-os12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1048,6 +1066,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004-Chevy-MPV-4x4-Half-Ton-LM7-os12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1069,6 +1089,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004-GMC-1T-4x4-8_1-L18-os12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1092,6 +1114,8 @@ files:
 
   - path: GM/Car-LS/12587603/stock/2004-Vette-M6-os12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: Car-LS
@@ -1114,6 +1138,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004_Express_6.0L_4L80E_OS12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1134,6 +1160,8 @@ files:
 
   - path: GM/P59/12587603/stock/2004_SSR-Stock-5_3L-os-12587603.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1176,6 +1204,8 @@ files:
 
   - path: GM/P59/12587603/stock/Escalade 2004 LQ9 6.0_4L60E.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
@@ -1196,6 +1226,8 @@ files:
 
   - path: GM/P59/12587603/stock/Express van 6.0L 4L80E.bin
     type: stock
+    file_check: valid
+    file_check_date: "2026-12-26"
     xdf: GM/P59/12587603/xdf/12587603 -Latest Release.xdf
     manufacturer: GM
     ecu: P59
