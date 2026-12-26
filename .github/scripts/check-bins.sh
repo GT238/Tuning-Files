@@ -65,8 +65,27 @@ while IFS= read -r -d '' f; do
     expect=(--expect-os "$osdir")
   fi
 
-  out="$(dotnet "$TUNECHECK" "$f" --stock "$WORK/stock" --xdf-dir "$WORK/xdfs" "${expect[@]}" 2>&1)"
-  code=$?
+  case "$f" in
+    */stock/*)
+      # A factory calibration is judged on its own: a recognised image of the OS it is filed under, with correct checksums. It is NOT
+      # compared with the archive's other stock files (another vehicle's calibration differs from them by design, and the checker would
+      # send every one of them to a person). That the calibration really is GM's is the separate CVN step in check-files.yml, which
+      # fails a stock BIN that has been changed. Only the checker's "no stock file to compare with" warning is let through here; any
+      # other warning, or any failure, keeps the file at REVIEW or FAIL.
+      out="$(dotnet "$TUNECHECK" "$f" --xdf-dir "$WORK/xdfs" "${expect[@]}" 2>&1)"
+      code=$?
+      if [ "$code" -eq 1 ] \
+         && grep -q 'all checksums are valid' <<<"$out" \
+         && [ "$(grep -c '\[WARN\]' <<<"$out")" -eq 1 ] \
+         && grep -q '\[WARN\] No stock file of OS .* was supplied' <<<"$out"; then
+        code=0
+      fi
+      ;;
+    *)
+      out="$(dotnet "$TUNECHECK" "$f" --stock "$WORK/stock" --xdf-dir "$WORK/xdfs" "${expect[@]}" 2>&1)"
+      code=$?
+      ;;
+  esac
 
   case "$code" in
     0) verdict="PASS";   passed=$((passed + 1)); [ -z "$RESULTS" ] || printf '%s\n' "${f#files/}" >> "$RESULTS" ;;
@@ -89,7 +108,7 @@ done < <(git diff -z --name-only --diff-filter=AMR "$BASE"...HEAD -- files)
     echo
     echo "- **FAIL**: the file is not a sound image, is filed under the wrong OS id, or (P01/P59) has OS code that differs from stock. It must not be merged."
     echo "- **REVIEW**: nothing is wrong that a machine can see, but something needs a person (no stock file to compare with, edits outside the documented tables, unusual values)."
-    echo "- **PASS** means a sound image of the right OS with only calibration changed. It does not mean the tune is safe for an engine."
+    echo "- **PASS** means a sound image of the right OS (for a tune: with only calibration changed). A BIN in stock/ is judged on that alone, not compared with other stock files; the CVN step checks it is GM's. It does not mean a file is safe for an engine."
     echo
     echo "| file | result |"
     echo "|---|---|"
