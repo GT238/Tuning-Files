@@ -145,7 +145,7 @@ The generator warns about a report without `who` or with a `result` other than `
   When it is a valid VIN (correct check digit), the build decodes three facts from it: the make (first three characters), the model
   year (10th) and the engine (8th, whose meaning differs between cars and trucks), and compares them with the entry's vehicle and years,
   and the engine with what the calibration itself states. The site shows **✓ VIN matches** or **⚠ VIN differs** (hover for what each side
-  says). A year nobody entered is filled in from the VIN and marked as such. Only the three decoded facts are published, never the VIN.
+  says). A year nobody entered is filled in from the VIN and marked as such. Only the three decoded facts and the VIN with its serial number masked (`6G2VX12G84L******`) are published. The full VIN stays inside the BIN, which is never altered, and file names that carry a VIN are renamed at intake.
   A VIN shows where a PCM came from, not what is on it: a PCM reflashed or moved from another vehicle keeps its old VIN, so a
   disagreement is a flag for a person, not an error. An engine code with no rule in the file is not checked. Tests: `python spec/vin_checks.py`.
 - TCM bins (and some ECM bins) can contain the **VIN of the donor vehicle**

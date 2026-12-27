@@ -233,6 +233,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
                     e["years_from"] = "vin"
                 e["vin_check"] = v["status"]
                 e["vin_says"] = v["says"]
+                e["vin_masked"] = v["masked"]
                 if v["problems"]:
                     e["vin_problems"] = v["problems"]
         # segments: read out of the BIN, never uploaded (spec/SEGMENTS.md)

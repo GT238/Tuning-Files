@@ -198,6 +198,12 @@ def place(fields, files, number, author):
 
     # What the form left blank is read from the BIN itself, and the family from where the archive already keeps that OS id. What the
     # contributor typed is never overridden: if it is wrong, the BIN check fails the file for being filed under the wrong OS id.
+    # A file name that carries a full VIN is renamed without it: the serial number identifies one vehicle and is never published.
+    scrubbed = [(vin.scrub_name(n), c) for n, c in files]
+    renamed = [(o, n) for (o, _), (n, _) in zip(files, scrubbed) if o != n]
+    if len({n for n, _ in scrubbed}) != len(scrubbed):
+        raise Problem("Removing the VIN from the file names would make two of them identical. Rename them and attach the zip again.")
+    files = scrubbed
     ident, read_from_file = {}, {}
     for name, content in files:
         if Path(name).suffix.lower() != ".bin":
@@ -216,6 +222,8 @@ def place(fields, files, number, author):
     known = archive_hashes()
     entries, placed, filed_all, auto_notes, vin_notes = [], [], [], [], []
     vin_rules, coded_rules = vin.load_rules(), segments.load_coded_rules()
+    for _, new in renamed:
+        vin_notes.append(f"`{new}`: the file name carried a full VIN, so it was filed without it (the VIN inside the file is untouched).")
     for name, content in files:
         ext = Path(name).suffix.lower()
         if name in ident:

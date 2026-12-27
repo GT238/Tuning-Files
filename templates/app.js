@@ -114,11 +114,11 @@ function checkNote(f) {
 }
 
 // What the BIN's own VIN says (vin.py, spec/vin_rules.json): make, model year and engine, against the vehicle, years and engine on the entry.
-// The VIN itself is never published; only these facts are.
+// The VIN's serial number (last 6 characters) is never published: only these facts and the VIN with the serial masked.
 function vinNote(f) {
   if (f.vin_check !== "match" && f.vin_check !== "mismatch") return "";
   const says = f.vin_says || {};
-  const facts = [says.year, says.division, says.engine].filter(Boolean).join(" ");
+  const facts = [says.year, says.division, says.engine].filter(Boolean).join(" ") + (f.vin_masked ? " (VIN " + f.vin_masked + ")" : "");
   if (f.vin_check === "match") {
     return `<span class="badge chk-valid" title="${esc("The VIN inside the file says: " + facts + ".\nThat agrees with this entry's vehicle, years and engine.\nA VIN shows which vehicle the PCM came from, not that the calibration is stock.")}">✓ VIN matches</span>`;
   }

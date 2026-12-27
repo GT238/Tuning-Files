@@ -1,8 +1,9 @@
 """vin.py -- what a BIN's own VIN says about the vehicle, checked against the catalogue entry. See spec/vin_rules.json.
 
 Reads the VIN out of a P01/P59 image (the two slots of the identity block, spec/SEGMENTS.md), decodes the make, model year and
-engine, and compares them with the entry's vehicle, years and (via the calibration) engine. The VIN itself is never returned:
-only the three decoded facts and the result, so nothing the catalogue publishes can identify a donor vehicle.
+engine, and compares them with the entry's vehicle, years and (via the calibration) engine. The full VIN is never returned: only the
+three decoded facts, the result, and the VIN with its serial number masked (mask), so nothing the catalogue publishes can identify
+a donor vehicle. The BIN itself is never altered: the full VIN stays in the file.
 Used by build_catalog.py and by .github/scripts/take-submission.py. No third-party dependencies.
 """
 import json
@@ -31,6 +32,23 @@ def read_vin(data):
             if segments.vin_check_digit_ok(vin):
                 return vin
     return None
+
+
+def mask(vin):
+    """The VIN with its serial number (characters 12-17) hidden: make, series, engine, check digit, model year and plant stay, which
+    is everything that says what the vehicle is. The serial only says which one it was. This is the only form the catalogue publishes."""
+    return vin[:11] + "*" * 6
+
+
+def scrub_name(name):
+    """A file name with any full VIN removed (and the separator it hung on), so a name never publishes a serial number."""
+    stem, dot, ext = name.rpartition(".")
+    if not dot:
+        stem, ext = name, ""
+    out = re.sub(r"[\s_.-]*(?<![A-Za-z0-9])(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])", "", stem).strip(" ._-")
+    if out == stem:
+        return name
+    return (out or "read") + (dot + ext if dot else "")
 
 
 def model_year(char, window):
@@ -86,7 +104,8 @@ def check(data, entry, rules, coded=None):
                'decoded'   the VIN was read, but nothing in the entry could be compared with it
                'match'     everything that could be compared agrees
                'mismatch'  something disagrees; each is listed in `problems`
-      says     {division, year, engine}: the decoded facts (never the VIN)
+      says     {division, year, engine}: the decoded facts
+      masked   the VIN with its serial hidden, e.g. 6G2VX12G84L******
       problems [{field, entry, vin_says, calibration}]; `calibration` is True when the VIN's engine contradicts the engine code inside
                the calibration itself. That is not a mislabelled file name: the PCM was probably reflashed or moved from another
                vehicle, and it keeps the old VIN. It is flagged for a person, never an error.
@@ -94,7 +113,7 @@ def check(data, entry, rules, coded=None):
     """
     vin = read_vin(data)
     if vin is None:
-        return {"status": "none", "says": {}, "problems": []}
+        return {"status": "none", "says": {}, "problems": [], "masked": None}
     d = decode(vin, rules)
     says = {k: d[k] for k in ("division", "year", "engine") if d[k]}
     problems, compared = [], 0
@@ -125,4 +144,4 @@ def check(data, entry, rules, coded=None):
                 problems.append({"field": "engine", "entry": str(entry["engine"]), "vin_says": d["engine"], "calibration": False})
 
     status = "mismatch" if problems else ("match" if compared else "decoded")
-    return {"status": status, "says": says, "problems": problems}
+    return {"status": status, "says": says, "problems": problems, "masked": mask(vin)}

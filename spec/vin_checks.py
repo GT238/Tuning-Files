@@ -113,6 +113,18 @@ check("bad check digit", run(bad, {"vehicle": "Chevrolet"})["status"], "none")
 out = json.dumps(run(good, {"vehicle": "GMC", "years": "1999", "engine": "8.1L"}, cal60))
 check("the VIN is not in the result", good in out or good[9:] in out, False)
 
+# only the masked form comes out: serial (characters 12-17) hidden, everything that says what the vehicle is kept
+m = run(good, {"vehicle": "GMC"}, None)["masked"]
+check("masked VIN keeps the first 11 characters", m, good[:11] + "******")
+check("masked VIN hides the serial", good[11:] in m, False)
+check("no VIN, no masked form", run(None, {"vehicle": "x"})["masked"], None)
+
+# a file name never carries a full VIN
+check("VIN removed from a file name", vin.scrub_name(f"2004 GTO 5.7 - 12587604 - {good}.bin"), "2004 GTO 5.7 - 12587604.bin")
+check("a name that is only a VIN", vin.scrub_name(f"{good}.bin"), "read.bin")
+check("a name without a VIN is untouched", vin.scrub_name("04_hummer_lq4.bin"), "04_hummer_lq4.bin")
+check("an OS id is not mistaken for a VIN", vin.scrub_name("OS-12587603-Release.xdf"), "OS-12587603-Release.xdf")
+
 # the rules file is well formed: every WMI has a division and a class, every engine class has a WMI using it
 classes = {v["class"] for v in RULES["wmi"].values()}
 for cls in [k for k in RULES["engine_codes"] if not k.startswith("_")]:
