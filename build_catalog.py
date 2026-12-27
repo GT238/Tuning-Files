@@ -26,6 +26,7 @@ from urllib.parse import quote
 
 import cvn  # cvn.py, next to this file: factory CVN check for GM calibration segments
 import segments  # segments.py, next to this file: derive segments from P01/P59 BINs (spec/SEGMENTS.md)
+import vin  # vin.py, next to this file: what a BIN's own VIN says about the vehicle (spec/vin_rules.json)
 
 try:
     import yaml
@@ -136,6 +137,7 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
     bad_checksum_stock = []
     coded_disagreements = []
     coded_rules = segments.load_coded_rules()
+    vin_rules = vin.load_rules()
     multi_xdf = []
     # index archived XDFs by the OS segment of their path (ecu/<osid>/xdf/...)
     xdf_by_os = {}
@@ -220,6 +222,20 @@ def build_entries(found, metadata, files_url, commit_dates=None, tools=()):
                         e[key + "_from"] = "calibration"
                     elif not segments.labels_agree(e[key], label):
                         coded_disagreements.append({"path": rel, "field": key, "entry": e[key], "calibration": label})
+        # what the BIN's own VIN says (make, model year, engine) against the entry's vehicle, years and engine. The VIN is never stored:
+        # only the three decoded facts and the result. A year nobody entered is filled in from the VIN and marked as such.
+        if e.get("type") in ("stock", "tune"):
+            coded_now = e.get("calibration_says")
+            v = vin.check(data, e, vin_rules, coded_now)
+            if v["status"] != "none":
+                if not e.get("years") and v["says"].get("year"):
+                    e["years"] = str(v["says"]["year"])
+                    e["years_from"] = "vin"
+                e["vin_check"] = v["status"]
+                e["vin_says"] = v["says"]
+                e["vin_masked"] = v["masked"]
+                if v["problems"]:
+                    e["vin_problems"] = v["problems"]
         # segments: read out of the BIN, never uploaded (spec/SEGMENTS.md)
         if e.get("type") in ("stock", "tune"):
             d = segments.derive(data, e, rel, e["sha256"])
@@ -301,7 +317,8 @@ def main():
         "tools": tools,
         "files": entries,
         "segments": sorted(segment_pool.values(), key=lambda s: (s["kind"], s["part_number"], s["id"])),
-        "checks": {"coded_field_disagreements": coded_disagreements},
+        "checks": {"coded_field_disagreements": coded_disagreements,
+                   "vin_flags": [{"path": e["path"], "problems": e["vin_problems"]} for e in entries if e.get("vin_problems")]},
     }
     (out_dir / "index.json").write_text(
         json.dumps(index, indent=1, ensure_ascii=False), encoding="utf-8"
@@ -366,6 +383,15 @@ def main():
         print(f"\nBINs whose entry disagrees with what their calibration states ({len(coded_disagreements)}) - the entry or the rule is wrong:")
         for c in coded_disagreements:
             print(f"  {c['path']}: {c['field']} entry '{c['entry']}' vs calibration '{c['calibration']}'")
+    vin_checked = Counter(e["vin_check"] for e in entries if e.get("vin_check"))
+    if vin_checked:
+        print("  VIN:     " + ", ".join(f"{k}={n}" for k, n in sorted(vin_checked.items())) + "  (spec/vin_rules.json)")
+    flagged = [e for e in entries if e.get("vin_problems")]
+    if flagged:
+        print(f"\nBINs whose own VIN disagrees with their entry or their calibration ({len(flagged)}) - for a person to resolve:")
+        for e in flagged:
+            for p in e["vin_problems"]:
+                print(f"  {e['path']}: {p['field']} - entry '{p['entry']}', VIN says '{p['vin_says']}'" + (" (the calibration, not just the label)" if p["calibration"] else ""))
     conflicted = [s for s in segment_pool.values() if s.get("label_conflicts")]
     if conflicted:
         print(f"\nSegments whose BINs disagree about the engine or transmission ({len(conflicted)}) - one of the entries is wrong:")

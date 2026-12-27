@@ -106,8 +106,25 @@ function checkNote(f) {
     invalid: ["chk-invalid", "✗ fails file check", `PCM Hammer's file check${when} rejects this file. Do not flash it.`],
     "not-supported": ["chk-na", "not checkable", `PCM Hammer does not check this kind of file${when}, so its soundness is unknown.`],
   }[f.file_check];
-  if (!status) return "";
-  return `<div class="sub"><span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span> ${cvnNote(f)} ${(f.reports || []).length ? "" : '<span class="untested">not tested on a car</span>'}</div>`;
+  // A file with no file check result still shows what the other checks found (CVN, VIN).
+  const badge = status ? `<span class="badge ${status[0]}" title="${esc(status[2])}">${status[1]}</span>` : "";
+  const rest = `${cvnNote(f)} ${vinNote(f)}`.trim();
+  if (!badge && !rest) return "";
+  return `<div class="sub">${badge} ${rest} ${(f.reports || []).length ? "" : '<span class="untested">not tested on a car</span>'}</div>`;
+}
+
+// What the BIN's own VIN says (vin.py, spec/vin_rules.json): make, model year and engine, against the vehicle, years and engine on the entry.
+// The VIN's serial number (last 6 characters) is never published: only these facts and the VIN with the serial masked.
+function vinNote(f) {
+  if (f.vin_check !== "match" && f.vin_check !== "mismatch") return "";
+  const says = f.vin_says || {};
+  const facts = [says.year, says.division, says.engine].filter(Boolean).join(" ") + (f.vin_masked ? " (VIN " + f.vin_masked + ")" : "");
+  if (f.vin_check === "match") {
+    return `<span class="badge chk-valid" title="${esc("The VIN inside the file says: " + facts + ".\nThat agrees with this entry's vehicle, years and engine.\nA VIN shows which vehicle the PCM came from, not that the calibration is stock.")}">✓ VIN matches</span>`;
+  }
+  const lines = (f.vin_problems || []).map(p =>
+    `${p.field}: entry says "${p.entry}", the VIN says ${p.vin_says}${p.calibration ? " (the calibration itself says otherwise: the PCM may have been reflashed or moved from another vehicle)" : ""}`).join("\n");
+  return `<span class="badge chk-na" title="${esc("The VIN inside the file says: " + facts + ".\n\n" + lines)}">⚠ VIN differs</span>`;
 }
 
 // Factory CVN check (cvn.py): does each calibration segment match GM's record for its part number?
