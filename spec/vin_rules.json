@@ -1,0 +1,35 @@
+{
+  "about": "What a BIN's own VIN says about the vehicle, so a vehicle label can be checked against evidence instead of a file name. Three facts are read from a check-digit-valid VIN: the make (from the first three characters, the WMI), the model year (the 10th character), and the engine (the 8th character). They are compared with the entry's vehicle and years, and the engine with what the calibration itself states (spec/coded_fields.json). The VIN is never stored or published by the catalogue, only these three facts. A code with no rule here is not checked, never failed. A disagreement is a flag for a person, not an error: a PCM reflashed or moved from another vehicle keeps its old VIN. The meaning of the 8th character depends on the kind of vehicle (G is 5.7L on a car and 8.1L on a truck), so engine codes are keyed by the WMI's class.",
+  "year_window": [1996, 2012],
+  "wmi": {
+    "1G1": {"division": "Chevrolet", "class": "car"},
+    "1G2": {"division": "Pontiac", "class": "car"},
+    "1G6": {"division": "Cadillac", "class": "car"},
+    "6G2": {"division": "Pontiac", "class": "car"},
+    "1GB": {"division": "Chevrolet", "class": "truck"},
+    "1GC": {"division": "Chevrolet", "class": "truck"},
+    "1GN": {"division": "Chevrolet", "class": "truck"},
+    "2GC": {"division": "Chevrolet", "class": "truck"},
+    "3GN": {"division": "Chevrolet", "class": "truck"},
+    "1GK": {"division": "GMC", "class": "truck"},
+    "1GT": {"division": "GMC", "class": "truck"},
+    "2GT": {"division": "GMC", "class": "truck"},
+    "1GY": {"division": "Cadillac", "class": "truck"},
+    "3GY": {"division": "Cadillac", "class": "truck"},
+    "5GR": {"division": "Hummer", "class": "truck"}
+  },
+  "engine_codes": {
+    "_source": "Each code below was read from the BINs of this archive, where the VIN's 8th character and the calibration's own engine code agree for every file that has it, and it matches GM's published assignments for these model years. A new code is added only after it agrees with every BIN that carries it; the catalogue build reports every BIN whose VIN disagrees with its entry or its calibration, for a person to resolve.",
+    "truck": {"B": "5.3L", "G": "8.1L", "N": "6.0L", "P": "5.3L", "T": "5.3L", "U": "6.0L", "V": "4.8L", "X": "4.3L", "Z": "5.3L"},
+    "car": {"G": "5.7L", "S": "5.7L"}
+  },
+  "brands": {
+    "_about": "Words in a vehicle label that name a GM division. A label naming a division the VIN contradicts is reported. Model names count: Express is a Chevrolet, Savana a GMC. A label that names no division is not checked.",
+    "Chevrolet": ["chevrolet", "chevy", "silverado", "c1500", "k1500", "tahoe", "suburban", "blazer", "ssr", "corvette", "express", "avalanche", "camaro", "impala", "monte carlo", "malibu", "venture", "cavalier", "trailblazer"],
+    "GMC": ["gmc", "sierra", "yukon", "savana", "savanna", "envoy", "jimmy"],
+    "Cadillac": ["cadillac", "escalade", "cts", "deville", "seville"],
+    "Pontiac": ["pontiac", "gto", "grand am", "firebird", "trans am", "bonneville", "grand prix"],
+    "Hummer": ["hummer"],
+    "Buick": ["buick", "lesabre", "regal", "lacrosse", "century"]
+  }
+}

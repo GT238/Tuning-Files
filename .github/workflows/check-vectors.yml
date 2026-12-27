@@ -25,6 +25,8 @@ jobs:
         run: python spec/cvn_grades.py
       - name: Check the vectors
         run: python spec/vectors.py check
+      - name: The VIN checks behave
+        run: python spec/vin_checks.py
       - name: The build still works and derives the segments
         run: |
           pip install pyyaml

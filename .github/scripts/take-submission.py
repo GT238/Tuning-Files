@@ -37,6 +37,8 @@ import yaml
 ROOT = Path.cwd()
 sys.path.insert(0, str(ROOT))  # cvn.py, from the archive checkout, is how a BIN's own OS id is read
 import cvn  # noqa: E402
+import segments  # noqa: E402
+import vin  # noqa: E402
 
 FILES = ROOT / "files"
 METADATA = ROOT / "metadata.yaml"
@@ -212,7 +214,8 @@ def place(fields, files, number, author):
     shared = next(iter(distinct)) if len(distinct) == 1 and all(next(iter(distinct))) else None
 
     known = archive_hashes()
-    entries, placed, filed_all, auto_notes = [], [], [], []
+    entries, placed, filed_all, auto_notes, vin_notes = [], [], [], [], []
+    vin_rules, coded_rules = vin.load_rules(), segments.load_coded_rules()
     for name, content in files:
         ext = Path(name).suffix.lower()
         if name in ident:
@@ -262,9 +265,17 @@ def place(fields, files, number, author):
         if not file_filed:
             note += " Filed as Unverified: ECU family or OS id not given and not found in the file."
         e["notes"] = note
+        if ext == ".bin":
+            v = vin.check(content, e, vin_rules, segments.coded_fields(content, coded_rules) if segments.is_p01_p59(content) else None)
+            facts = " ".join(str(v["says"][k]) for k in ("year", "division", "engine") if v["says"].get(k))
+            if v["status"] == "mismatch":
+                vin_notes.append(f"`{name}`: the VIN inside the file says {facts}, which disagrees with the entry: " + "; ".join(
+                    f"{p['field']} is \"{one_line(p['entry'], 80)}\" but the VIN says {p['vin_says']}" for p in v["problems"]))
+            elif v["status"] in ("match", "decoded") and facts:
+                vin_notes.append(f"`{name}`: the VIN inside the file says {facts}" + ("; this agrees with the entry." if v["status"] == "match" else "."))
         entries.append(e)
         placed.append((name, rel, ftype, len(content)))
-    return entries, placed, all(filed_all), auto_notes
+    return entries, placed, all(filed_all), auto_notes, vin_notes
 
 
 def append_metadata(entries):
@@ -313,7 +324,7 @@ def main():
             f, s = unpack(download(u))
             files += f
             skipped += s
-        entries, placed, filed, auto_notes = place(fields, files, number, author)
+        entries, placed, filed, auto_notes, vin_notes = place(fields, files, number, author)
         append_metadata(entries)
     except Problem as p:
         fail(str(p))
@@ -333,6 +344,7 @@ def main():
         "That is fine to merge. To file it properly instead, ask the contributor to fill in both and edit the issue, and this pull request updates itself.\n"
     )
     auto_note = ("\nRead from the file itself (the form left it blank): " + "; ".join(auto_notes) + ".\n") if auto_notes else ""
+    vin_note = ("\n**VIN check** (what the VIN inside each BIN says; the VIN itself is not published):\n" + "\n".join("- " + n for n in vin_notes) + "\n") if vin_notes else ""
     skipped_note = f"\nIgnored in the zip (not .bin or .xdf): {', '.join('`' + one_line(s, 60) + '`' for s in skipped[:10])}\n" if skipped else ""
     pr = f"""Submitted by @{author} in #{number}. Merging this publishes the file(s) and closes the issue.
 
@@ -343,7 +355,7 @@ def main():
 {details}
 
 **Anything else:** {one_line(fields.get('description', ''), 2000) or '—'}
-{auto_note}{note}{skipped_note}
+{auto_note}{vin_note}{note}{skipped_note}
 **To review:** wait for the **Check BIN files** result below, read the entry added to `metadata.yaml`, then merge (or close with a comment).\nA BIN that passes the check gets its `file_check: valid` entry added to this pull request automatically.
 You can edit `metadata.yaml` in this pull request on the website before merging.
 

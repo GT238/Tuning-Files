@@ -333,14 +333,14 @@ files:
     module: PCM
     os_id: "12592618"
     xdf: "GM/P59/12592618/xdf/Operating System 12592618 1Mb PCM- 2005 VR1.xdf"
-    vehicle: "Chevrolet Silverado 3500 (1-ton)"
+    vehicle: "GMC one-ton truck (the filename says 'Chevy 1Ton')"
     engine: "LQ4 6.0L"
     years: "2005"
-    description: "Stock PCM calibration, 2005 Silverado 1-ton 6.0L"
+    description: "Stock PCM calibration, 2005 one-ton truck 6.0L"
     source: "downloaded from gearhead-efi.com (owner's collection)"
     source_url: "https://www.gearhead-efi.com"
     tags: [lq4, 6.0, 1-ton, p59]
-    notes: "Filename claims OS 12589463 but that ID is NOT embedded in the bin; the bin embeds the 12592618 OS family. 12589463 may be the CAL ID. Verify."
+    notes: "Filename claims OS 12589463 but that ID is NOT embedded in the bin; the bin embeds the 12592618 OS family. 12589463 may be the CAL ID. Verify. The VIN inside the file is a 2005 GMC's, not a Chevrolet's as the filename says; the vehicle was corrected to match."
 
   - path: "GM/P59/12592618/stock/05 Escalade 6.0L 4x4 os12592618.bin"
     type: stock
@@ -849,16 +849,16 @@ files:
     cal_id: '12587727'
     vehicle: Express van
     engine: 6.0L
-    years: '2003'
+    years: '2004'
     transmission: 4L80E
-    description: 'Modified calibration: Express van 2003, 6.0L, 4L80E. Segments that differ from GM''s CVN record: Engine cal, Engine diag, System. The stock file it was made from is not stated.'
+    description: 'Modified calibration: Express van 2004, 6.0L, 4L80E. Segments that differ from GM''s CVN record: Engine cal, Engine diag, System. The stock file it was made from is not stated.'
     source: 'pcmhacking.net forum, Tuning Files Catalog thread: pile of 12587603 BINs posted by dubcrazy8392 on 2026-12-24 (where each individual read came from was not stated)'
     author: dubcrazy8392
     tags:
     - express-van
     - verify-attribution
     - modified
-    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. The calibration does not match GM's factory CVN record, so this is filed as a tune, not stock. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed.
+    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. The calibration does not match GM's factory CVN record, so this is filed as a tune, not stock. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed. The filename says 2003 but the VIN inside the file is a 2004 model year; the years were corrected to match the VIN.
 
   - path: GM/P59/12587603/stock/2004 Express Van 6.0 4L80E 12587603.bin
     type: stock
@@ -870,17 +870,17 @@ files:
     module: PCM
     os_id: '12587603'
     cal_id: '12587698'
-    vehicle: Express van
+    vehicle: GMC Savana (the filename says 'Express van')
     engine: 6.0L
     years: '2004'
     transmission: 4L80E
-    description: 'Stock PCM calibration: Express van 2004, 6.0L, 4L80E. Every calibration segment matches GM''s CVN record.'
+    description: 'Stock PCM calibration: GMC Savana 2004, 6.0L, 4L80E. Every calibration segment matches GM''s CVN record.'
     source: 'pcmhacking.net forum, Tuning Files Catalog thread: pile of 12587603 BINs posted by dubcrazy8392 on 2026-12-24 (where each individual read came from was not stated)'
     author: dubcrazy8392
     tags:
     - express-van
     - verify-attribution
-    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed.
+    notes: 'OS 12587603 embedded. CAL id is the engine calibration''s part number read from the file. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed. The VIN inside the file is a GMC''s with a 4.8L engine code, but the calibration is the 6.0L: the PCM was probably reflashed or moved from another vehicle, so the VIN does not describe this calibration.'
 
   - path: GM/P59/12587603/stock/2004 GMC Savanna 2500 6.0L.bin
     type: stock
@@ -962,18 +962,18 @@ files:
     module: PCM
     os_id: '12587603'
     cal_id: '12587724'
-    vehicle: Express van (drive-by-cable)
+    vehicle: GMC Savana (drive-by-cable; the filename says 'Express van')
     engine: 4.8L V8 (LR4)
     years: '2004'
     transmission: 4L80E
-    description: 'Stock PCM calibration: Express van (drive-by-cable) 2004, 4.8L V8 (LR4), 4L80E. Every calibration segment matches GM''s CVN record.'
+    description: 'Stock PCM calibration: GMC Savana (drive-by-cable) 2004, 4.8L V8 (LR4), 4L80E. Every calibration segment matches GM''s CVN record.'
     source: 'pcmhacking.net forum, Tuning Files Catalog thread: pile of 12587603 BINs posted by dubcrazy8392 on 2026-12-24 (where each individual read came from was not stated)'
     author: dubcrazy8392
     tags:
     - express-van
     - dbc
     - verify-attribution
-    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed. The filename says 'OS-STOCK'.
+    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed (the VIN inside the file is a GMC's, so Savana rather than Express). The filename says 'OS-STOCK'.
 
   - path: GM/P59/12587603/tunes/2004-4.8L-LR4-express van converted to 2WD silverado 4.8.bin
     type: tune
@@ -983,11 +983,11 @@ files:
     module: PCM
     os_id: '12587603'
     cal_id: '12587724'
-    vehicle: Express van 4.8L converted to a 2WD Silverado
+    vehicle: GMC Savana 4.8L converted to a 2WD Silverado (the filename says 'Express van')
     engine: 4.8L V8 (LR4)
     years: '2004'
     transmission: 4L60E
-    description: 'Modified calibration: Express van 4.8L converted to a 2WD Silverado 2004, 4.8L V8 (LR4), 4L60E. Segments that differ from GM''s CVN record: Engine cal, Engine diag, Trans cal, Fuel, System. The stock file it was made from is not stated.'
+    description: 'Modified calibration: GMC Savana 4.8L converted to a 2WD Silverado 2004, 4.8L V8 (LR4), 4L60E. Segments that differ from GM''s CVN record: Engine cal, Engine diag, Trans cal, Fuel, System. The stock file it was made from is not stated.'
     source: 'pcmhacking.net forum, Tuning Files Catalog thread: pile of 12587603 BINs posted by dubcrazy8392 on 2026-12-24 (where each individual read came from was not stated)'
     author: dubcrazy8392
     tags:
@@ -996,7 +996,7 @@ files:
     - swap
     - verify-attribution
     - modified
-    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. The calibration does not match GM's factory CVN record, so this is filed as a tune, not stock. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed. Filename says the van's PCM was converted for use in a 2WD Silverado; the transmission in the calibration is the 4L60E, not the van's 4L80E.
+    notes: OS 12587603 embedded. CAL id is the engine calibration's part number read from the file. The calibration does not match GM's factory CVN record, so this is filed as a tune, not stock. That OS is shared across many cars and trucks, so the vehicle is per filename and unconfirmed (the VIN inside the file is a GMC's, so Savana rather than Express). Filename says the van's PCM was converted for use in a 2WD Silverado; the transmission in the calibration is the 4L60E, not the van's 4L80E.
 
   - path: GM/P59/12587603/stock/2004-Blazer-4_3L-12587603.bin
     type: stock
