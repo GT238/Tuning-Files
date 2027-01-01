@@ -26,6 +26,7 @@ from urllib.parse import quote
 
 import cvn  # cvn.py, next to this file: factory CVN check for GM calibration segments
 import segments  # segments.py, next to this file: derive segments from P01/P59 BINs (spec/SEGMENTS.md)
+import library  # library.py, next to this file: the published segment library a tool builds a BIN from (spec/SEGMENTS.md section 10)
 import vin  # vin.py, next to this file: what a BIN's own VIN says about the vehicle (spec/vin_rules.json)
 
 try:
@@ -287,6 +288,8 @@ def main():
                     help="base URL of the 'I used this file' issue form (default: derived from --submit-url when that is a GitHub issues page)")
     ap.add_argument("--submit-url", default="/submit",
                     help="where the Submit button points (e.g. GitHub issues when no Flask app is deployed)")
+    ap.add_argument("--no-segment-files", action="store_true",
+                    help="publish the segment library's manifests but not the segment files (each option then says available: false)")
     a = ap.parse_args()
 
     root = Path(a.root)
@@ -324,6 +327,10 @@ def main():
         json.dumps(index, indent=1, ensure_ascii=False), encoding="utf-8"
     )
 
+    # The segment library: what PcmTuner's wizard reads to put a BIN together. Derived from the index just written, never edited.
+    lib_made, lib_files = library.write_library(index, out_dir / "library", files_dir, None, not a.no_segment_files)
+    lib_problems = library.verify_library(out_dir / "library")
+
     with open(out_dir / "sha256sums.txt", "w", encoding="utf-8", newline="\n") as f:
         for e in entries:
             f.write(f'{e["sha256"]}  {e["path"]}\n')
@@ -340,6 +347,10 @@ def main():
     print(f"Catalog built: {len(entries)} files ({total_mb:.1f} MB) -> {out_dir}/")
     print("  by type: " + (", ".join(f"{k}={v}" for k, v in sorted(types.items())) or "-"))
     print("  makers:  " + (", ".join(f"{k}={v}" for k, v in sorted(makers.items())) or "-"))
+    print(f"  Segment library: {len(lib_made)} OS manifest(s), {len(lib_files)} segment file(s) -> {out_dir}/library/"
+          + (" (segment files not published)" if a.no_segment_files else ""))
+    for p in lib_problems:
+        print(f"  SEGMENT LIBRARY PROBLEM: {p}")
     if dup_groups:
         print(f"\nByte-identical duplicate groups ({len(dup_groups)}):")
         for g in dup_groups:
@@ -419,6 +430,8 @@ def main():
         print("  CVN:     " + ", ".join(f"{k}={v}" for k, v in sorted(cvn_counts.items())))
     if entries and not missing and not orphans and not dangling and not id_mismatch and not multi_xdf and not cvn_modified_stock:
         print("All metadata checks passed.")
+    if lib_problems:
+        sys.exit(1)     # the segment library must be consistent: a tool builds BINs from it
 
 
 if __name__ == "__main__":

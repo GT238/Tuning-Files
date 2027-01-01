@@ -6,7 +6,8 @@
     python library.py --os 12587603      # one OS only
 
 Derived entirely from catalog/index.json (and, with --with-bytes, the BINs under files/), so it is rebuilt, never edited. The format is
-spec/SEGMENTS.md section 10. Nothing here is published yet and nothing in CI runs it.
+spec/SEGMENTS.md section 10. build_catalog.py runs this on every build (into <out>/library/, with the segment files unless
+--no-segment-files is given), and the site publishes it beside the catalogue's index.
 
 No VIN, path, author or other identity data goes into a manifest: a BIN is described only by the ids of the segments it was made of.
 """
@@ -129,6 +130,96 @@ def manifest(db, index, os_id, available, generated):
     }
 
 
+def write_library(index, out, files_dir=FILES, only=None, with_bytes=True):
+    """Writes the published library under `out`: index.json, os/<os id>.json and (with_bytes) segments/<sha256>.bin.
+
+    Only files this module writes are replaced, so a leftover from an earlier build cannot be served as current. Returns
+    (manifests, ids of the segment files written). Every segment file is checked against its id before it is written.
+    """
+    out = Path(out)
+    (out / "os").mkdir(parents=True, exist_ok=True)
+    (out / "segments").mkdir(parents=True, exist_ok=True)
+    for old in list((out / "os").glob("*.json")) + list((out / "segments").glob("*.bin")) + [out / "index.json"]:
+        if old.exists():
+            old.unlink()
+    available = set()
+    made = []
+    with tempfile.TemporaryDirectory() as tmp:
+        db = segdb.build(index, False, Path(tmp) / "s.sqlite")
+        oses = [r[0] for r in db.execute("SELECT DISTINCT os_id FROM bins WHERE os_id IS NOT NULL ORDER BY os_id")]
+        if only:
+            oses = [o for o in oses if o == only]
+        for os_id in oses:
+            m = manifest(db, index, os_id, available, index["generated"])
+            if not m:
+                continue
+            if with_bytes:
+                wanted = {o["id"] for v in m["kinds"].values() for o in v["options"]}
+                for s in index["segments"]:
+                    if s["id"] not in wanted or s["id"] in available:
+                        continue
+                    for x in s["seen_in"]:
+                        p = Path(files_dir) / x["path"]
+                        if not p.exists():
+                            continue
+                        data = p.read_bytes()
+                        if not segments.is_p01_p59(data):
+                            continue
+                        raw = segments.body(data, segments.ranges(data)[s["kind"]])
+                        if hashlib.sha256(raw).hexdigest() == s["id"]:
+                            (out / "segments" / f"{s['id']}.bin").write_bytes(raw)
+                            available.add(s["id"])
+                            break
+                m = manifest(db, index, os_id, available, index["generated"])
+            (out / "os" / f"{os_id}.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8", newline="\n")
+            made.append(m)
+        db.close()
+    listing = {
+        "format": FORMAT, "format_version": FORMAT_VERSION, "generated": index["generated"],
+        "os": [{"os_id": m["os_id"], "families": m["families"], "rating": m["rating"], "offered": m["offered"],
+                "stock_reads": m["stock_reads"], "manifest": f"os/{m['os_id']}.json"} for m in made],
+    }
+    (out / "index.json").write_text(json.dumps(listing, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return made, available
+
+
+def verify_library(out):
+    """Re-reads what write_library wrote and returns a list of problems (empty when it is consistent).
+
+    Every segment file present must hash to its name; a manifest option says `available` exactly when its file is there; every stock
+    composition names only listed segments; the index names every manifest.
+    """
+    out = Path(out)
+    problems = []
+    try:
+        listing = json.loads((out / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"index.json unreadable: {e}"]
+    if listing.get("format") != FORMAT or listing.get("format_version") != FORMAT_VERSION:
+        problems.append("index.json has the wrong format or version")
+    for f in (out / "segments").glob("*.bin"):
+        if hashlib.sha256(f.read_bytes()).hexdigest() != f.stem:
+            problems.append(f"segments/{f.name} does not hash to its name")
+    for entry in listing.get("os", []):
+        mp = out / entry["manifest"]
+        if not mp.exists():
+            problems.append(f"{entry['manifest']} is listed but missing")
+            continue
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        ids = {}
+        for kind, k in m["kinds"].items():
+            for o in k["options"]:
+                ids.setdefault(kind, set()).add(o["id"])
+                there = (out / o["file"]).exists()
+                if there != o["available"]:
+                    problems.append(f"{entry['manifest']}: {kind} {o['part_number']} says available={o['available']} but the file is {'there' if there else 'missing'}")
+        for c in m["stock_compositions"]:
+            for kind, sid in c["segments"].items():
+                if sid not in ids.get(kind, ()):
+                    problems.append(f"{entry['manifest']}: a stock composition names a {kind} segment that is not listed")
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--with-bytes", action="store_true", help="write each listed stock segment's bytes as segments/<sha256>.bin")
@@ -138,53 +229,12 @@ def main():
     if not INDEX.exists():
         sys.exit("catalog/index.json not found: run python build_catalog.py first")
     index = json.loads(INDEX.read_text(encoding="utf-8"))
-    with tempfile.TemporaryDirectory() as tmp:
-        db = segdb.build(index, False, Path(tmp) / "s.sqlite")
-        oses = [r[0] for r in db.execute("SELECT DISTINCT os_id FROM bins WHERE os_id IS NOT NULL ORDER BY os_id")]
-        if a.os:
-            oses = [o for o in oses if o == a.os]
-        a.out.mkdir(parents=True, exist_ok=True)
-        (a.out / "os").mkdir(exist_ok=True)
-        available = set()
-        if a.with_bytes:
-            (a.out / "segments").mkdir(exist_ok=True)
-        made = []
-        for os_id in oses:
-            m = manifest(db, index, os_id, available, index["generated"])
-            if not m:
-                continue
-            if a.with_bytes:
-                wanted = {o["id"] for v in m["kinds"].values() for o in v["options"]}
-                bad = 0
-                for s in index["segments"]:
-                    if s["id"] not in wanted or s["id"] in available:
-                        continue
-                    for x in s["seen_in"]:
-                        p = FILES / x["path"]
-                        if not p.exists():
-                            continue
-                        data = p.read_bytes()
-                        if not segments.is_p01_p59(data):
-                            continue
-                        raw = segments.body(data, segments.ranges(data)[s["kind"]])
-                        if hashlib.sha256(raw).hexdigest() == s["id"]:
-                            (a.out / "segments" / f"{s['id']}.bin").write_bytes(raw)
-                            available.add(s["id"])
-                            break
-                        bad += 1
-                if bad:
-                    print(f"{bad} byte ranges did not hash to their id", file=sys.stderr)
-                m = manifest(db, index, os_id, available, index["generated"])
-            (a.out / "os" / f"{os_id}.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8", newline="\n")
-            made.append(m)
-        listing = {
-            "format": FORMAT, "format_version": FORMAT_VERSION, "generated": index["generated"],
-            "os": [{"os_id": m["os_id"], "families": m["families"], "rating": m["rating"], "offered": m["offered"],
-                    "stock_reads": m["stock_reads"], "manifest": f"os/{m['os_id']}.json"} for m in made],
-        }
-        (a.out / "index.json").write_text(json.dumps(listing, indent=1) + "\n", encoding="utf-8", newline="\n")
-        db.close()
+    made, available = write_library(index, a.out, FILES, a.os, a.with_bytes)
+    problems = verify_library(a.out)
     print(f"{len(made)} OS manifests in {a.out}" + (f", {len(available)} segment files" if a.with_bytes else ""), file=sys.stderr)
+    for p in problems:
+        print("PROBLEM: " + p, file=sys.stderr)
+    sys.exit(1 if problems else 0)
 
 
 if __name__ == "__main__":

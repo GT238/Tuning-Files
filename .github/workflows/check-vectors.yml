@@ -41,4 +41,14 @@ jobs:
           assert not bad, f"an entry disagrees with what its calibration states: {bad}"
           assert not [s for s in segs if s.get("label_conflicts")], "the same bytes are labelled differently by two BINs"
           print(f"{len(segs)} segments derived")
+          # The published segment library (library.py, run by the build): consistent, and every file it lists is really there.
+          from pathlib import Path
+          lib = Path("_ci_catalog/library")
+          idx = json.load(open(lib / "index.json", encoding="utf-8"))
+          assert idx["format"] == "tuning-files-segment-library" and idx["os"], "the segment library lists no operating system"
+          for e in idx["os"]:
+              m = json.load(open(lib / e["manifest"], encoding="utf-8"))
+              assert m["os_id"] == e["os_id"], "a manifest is filed under the wrong OS"
+              assert all(o["available"] == (lib / o["file"]).exists() for k in m["kinds"].values() for o in k["options"]), "available does not match the files"
+          print(len(idx["os"]), "segment library manifests,", len(list((lib / "segments").glob("*.bin"))), "segment files")
           PY

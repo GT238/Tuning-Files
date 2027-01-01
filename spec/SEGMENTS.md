@@ -155,8 +155,8 @@ exists) must produce exactly the vector's answer for that file. This is how the 
 2. **Part number to engine/transmission map**: not needed. The same part number always means the same bytes, so a segment already inherits
    its label from any BIN that carries those bytes, and labels the catalogue lacks are read from the calibration (section 9).
 3. **Segment files**: the library (section 10) names a file per segment (`segments/<sha256>.bin`) and says whether it is `available`.
-   Whether the files are published, and where, is still the maintainer's decision; until then the manifests are published without them
-   (`available: false`) and segments stay index entries pointing into the parent BIN.
+   The build writes them by default (they are the same bytes as the parts of the published BINs, each checked against its id), and
+   `--no-segment-files` turns that off. Whether to keep them published is the maintainer's decision; the format does not depend on it.
 4. **Non-P01/P59 families** (E38, E67, P10, Saab): this draft is P01/P59 only. The model carries over; the table reader does not.
 5. **Sidecar**: PcmTuner's `*.segment.json` should be this schema's entry (minus `seen_in`) so a user's own segment can be
    contributed unchanged. It currently uses `SourceOffset` (after the checksum word) and its own field names.
@@ -178,7 +178,7 @@ A P01/P59 calibration holds coded bytes for its own engine and transmission (the
 
 ## 10. The segment library (what an assembling tool reads)
 
-Status: draft, format version 1. It is a **published view of the segments above**, made by `library.py` from `catalog/index.json`. It
+Status: draft, format version 1. It is a **published view of the segments above**, made by `library.py` from `catalog/index.json`. `build_catalog.py` runs it on every build and the site publishes it at `catalog/library/`, beside the catalogue's `index.json` (so a tool finds it at `library/` relative to the index's address). `--no-segment-files` publishes the manifests without the segment files; each option then says `available: false`. The build fails if the library is inconsistent (a file that does not hash to its name, an `available` flag that disagrees with the files, a composition naming an unlisted segment). It
 adds nothing the catalogue does not already know; it is shaped for a tool that builds a BIN (PcmTuner's wizard) rather than for
 searching. The example is `spec/examples/library-os-12587603.json`.
 
