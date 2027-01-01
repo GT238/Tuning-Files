@@ -1,0 +1,1441 @@
+{
+ "format": "tuning-files-segment-library",
+ "format_version": 1,
+ "generated": "2027-01-01T13:48:44+00:00",
+ "os_id": "12587603",
+ "families": [
+  "Car-LS",
+  "P59"
+ ],
+ "image_size": 1048576,
+ "rating": "thin",
+ "offered": false,
+ "stock_reads": 19,
+ "donors": 1,
+ "coverage": {
+  "EngineCal": 0.42,
+  "TransCal": 0.42
+ },
+ "outside_segments": [
+  [
+   16384,
+   32767
+  ],
+  [
+   131040,
+   131071
+  ],
+  [
+   1048574,
+   1048575
+  ]
+ ],
+ "kinds": {
+  "OS": {
+   "choice": false,
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "options": [
+    {
+     "id": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+     "part_number": "12587603",
+     "part_number_hex": "00C01253",
+     "cvn": "F683",
+     "gm_record": "unknown",
+     "length": 933886,
+     "reads": 19,
+     "file": "segments/06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672.bin",
+     "available": false
+    }
+   ]
+  },
+  "EngineCal": {
+   "choice": true,
+   "ranges": [
+    [
+     32768,
+     90831
+    ]
+   ],
+   "options": [
+    {
+     "id": "8a8fb2c836f4c2f9bb01b7c5659a7fa5b183c0854f2127cfe907f5b308238b35",
+     "part_number": "12587685",
+     "part_number_hex": "00C012A5",
+     "cvn": "C9BB",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 3,
+     "file": "segments/8a8fb2c836f4c2f9bb01b7c5659a7fa5b183c0854f2127cfe907f5b308238b35.bin",
+     "available": false,
+     "label": "5.3L"
+    },
+    {
+     "id": "338075aaac5c71880b36c197c39dde39fb5e9cfcd44d3b4db3f024ea2a9c40d7",
+     "part_number": "12587686",
+     "part_number_hex": "00C012A6",
+     "cvn": "0038",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/338075aaac5c71880b36c197c39dde39fb5e9cfcd44d3b4db3f024ea2a9c40d7.bin",
+     "available": false,
+     "label": "5.3L V8 (LM7)"
+    },
+    {
+     "id": "f2fc1fbafa199fe2281f43b2a7f6b274974c41dcafafff4b712a66256b856a42",
+     "part_number": "12587696",
+     "part_number_hex": "00C012B0",
+     "cvn": "FDB0",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/f2fc1fbafa199fe2281f43b2a7f6b274974c41dcafafff4b712a66256b856a42.bin",
+     "available": false,
+     "label": "6.0L V8 (LQ9)"
+    },
+    {
+     "id": "1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270",
+     "part_number": "12587698",
+     "part_number_hex": "00C012B2",
+     "cvn": "577B",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 3,
+     "file": "segments/1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "1bb4842dbbaed605f9b692ec42aac0491ea36bcb82873389501b63b151afd7bb",
+     "part_number": "12587704",
+     "part_number_hex": "00C012B8",
+     "cvn": "A532",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/1bb4842dbbaed605f9b692ec42aac0491ea36bcb82873389501b63b151afd7bb.bin",
+     "available": false,
+     "label": "8.1L V8 (L18)"
+    },
+    {
+     "id": "185038800cd56683d8a4f4f1b5c144e866a544c6ae88190b4340f8f2f86632ad",
+     "part_number": "12587710",
+     "part_number_hex": "00C012BE",
+     "cvn": "0659",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/185038800cd56683d8a4f4f1b5c144e866a544c6ae88190b4340f8f2f86632ad.bin",
+     "available": false,
+     "label": "6.0L V8 (LQ4)"
+    },
+    {
+     "id": "ccf4184273cdcbb74fb45800d8d467e59fcdfcce88ef26e6c04e13620c931f0c",
+     "part_number": "12587724",
+     "part_number_hex": "00C012CC",
+     "cvn": "2127",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/ccf4184273cdcbb74fb45800d8d467e59fcdfcce88ef26e6c04e13620c931f0c.bin",
+     "available": false,
+     "label": "4.8L V8 (LR4)"
+    },
+    {
+     "id": "940f963ac18c3d074b26dd7731dac5e3da27c0a45f6d883dac6554e51d2c7ac9",
+     "part_number": "12587727",
+     "part_number_hex": "00C012CF",
+     "cvn": "792F",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 2,
+     "file": "segments/940f963ac18c3d074b26dd7731dac5e3da27c0a45f6d883dac6554e51d2c7ac9.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "fb82804e1f24d9fb87d0f0663a2440d3b350e5fd43f2ec087834307aeda14e09",
+     "part_number": "12587728",
+     "part_number_hex": "00C012D0",
+     "cvn": "070F",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/fb82804e1f24d9fb87d0f0663a2440d3b350e5fd43f2ec087834307aeda14e09.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "ab73d2756a54f4ed46414fb6a4e0efe0790861087964dac63b18dcd4909e9e05",
+     "part_number": "12587741",
+     "part_number_hex": "00C012DD",
+     "cvn": "047D",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/ab73d2756a54f4ed46414fb6a4e0efe0790861087964dac63b18dcd4909e9e05.bin",
+     "available": false,
+     "label": "4.3L"
+    },
+    {
+     "id": "a89c9f62c3f12fe6c95ee9c2916c867bb1c7e6d1044e42b422ab430f16a0c6bb",
+     "part_number": "12587746",
+     "part_number_hex": "00C012E2",
+     "cvn": "28FD",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/a89c9f62c3f12fe6c95ee9c2916c867bb1c7e6d1044e42b422ab430f16a0c6bb.bin",
+     "available": false,
+     "label": "5.3L"
+    },
+    {
+     "id": "f842ea19ce19bb5af9771b668bba1f55720c93ec28dcc0dab3e7b6a8ccc0a3a3",
+     "part_number": "12587918",
+     "part_number_hex": "00C0138E",
+     "cvn": "7009",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/f842ea19ce19bb5af9771b668bba1f55720c93ec28dcc0dab3e7b6a8ccc0a3a3.bin",
+     "available": false,
+     "label": "5.7L V8 (LS1/LS6)"
+    },
+    {
+     "id": "f64c7ed1f6c76e4ea491624d1292bf51b7afc065b3dddf5c6935c727939a632e",
+     "part_number": "12587919",
+     "part_number_hex": "00C0138F",
+     "cvn": "401F",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/f64c7ed1f6c76e4ea491624d1292bf51b7afc065b3dddf5c6935c727939a632e.bin",
+     "available": false,
+     "label": "5.7L HO"
+    },
+    {
+     "id": "6654e7c1b2b658da90beba864c8b8ba0bfa1e7a941e7ad843e65eef462151800",
+     "part_number": "12599949",
+     "part_number_hex": "00C0428D",
+     "cvn": "F097",
+     "gm_record": "match",
+     "length": 58064,
+     "reads": 1,
+     "file": "segments/6654e7c1b2b658da90beba864c8b8ba0bfa1e7a941e7ad843e65eef462151800.bin",
+     "available": false,
+     "label": "5.3L V8 (L59)"
+    }
+   ]
+  },
+  "EngineDiag": {
+   "choice": false,
+   "ranges": [
+    [
+     90832,
+     103935
+    ]
+   ],
+   "options": [
+    {
+     "id": "c90683dd50000bc1d88dc9cda3ff66c0988f32409312fe44d9729f1a7dc57be8",
+     "part_number": "12586166",
+     "part_number_hex": "00C00CB6",
+     "cvn": "AC67",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/c90683dd50000bc1d88dc9cda3ff66c0988f32409312fe44d9729f1a7dc57be8.bin",
+     "available": false,
+     "label": "4.8L V8 (LR4)"
+    },
+    {
+     "id": "da5fc88fee2502e33d0137197af84c4e64730017bb6aa60b5414b9d51f990b9e",
+     "part_number": "12586169",
+     "part_number_hex": "00C00CB9",
+     "cvn": "6A5F",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/da5fc88fee2502e33d0137197af84c4e64730017bb6aa60b5414b9d51f990b9e.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "ad176c9a5e06e903d082f31284944b58ca6a24ce4e67df710981b55773e4d04f",
+     "part_number": "12586170",
+     "part_number_hex": "00C00CBA",
+     "cvn": "2017",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/ad176c9a5e06e903d082f31284944b58ca6a24ce4e67df710981b55773e4d04f.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "bbbf9eaba3eac04fc4644a50087c9035c8ff3e271afd1dcb94bed1cb6fd75010",
+     "part_number": "12586172",
+     "part_number_hex": "00C00CBC",
+     "cvn": "5F8B",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/bbbf9eaba3eac04fc4644a50087c9035c8ff3e271afd1dcb94bed1cb6fd75010.bin",
+     "available": false,
+     "label": "6.0L"
+    },
+    {
+     "id": "4eea851b9a1e820b0861c524eceb4c6493e3bb8c57cfce13168ddf6818c84a16",
+     "part_number": "12586182",
+     "part_number_hex": "00C00CC6",
+     "cvn": "5499",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/4eea851b9a1e820b0861c524eceb4c6493e3bb8c57cfce13168ddf6818c84a16.bin",
+     "available": false,
+     "label": "4.3L"
+    },
+    {
+     "id": "a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031",
+     "part_number": "12586212",
+     "part_number_hex": "00C00CE4",
+     "cvn": "6BA4",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 3,
+     "file": "segments/a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031.bin",
+     "available": false,
+     "label": "LQ4 6.0L"
+    },
+    {
+     "id": "ccd1d7355468b77de7f845718d24a556194618854f0fcac8acfed03f96ce169c",
+     "part_number": "12586232",
+     "part_number_hex": "00C00CF8",
+     "cvn": "740E",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/ccd1d7355468b77de7f845718d24a556194618854f0fcac8acfed03f96ce169c.bin",
+     "available": false,
+     "label": "8.1L V8 (L18)"
+    },
+    {
+     "id": "a2b0fdb18ee335ff70b022c6ce8ddb588ce26c11ba69ab5c16f82e19b9289346",
+     "part_number": "12586875",
+     "part_number_hex": "00C00F7B",
+     "cvn": "A294",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/a2b0fdb18ee335ff70b022c6ce8ddb588ce26c11ba69ab5c16f82e19b9289346.bin",
+     "available": false,
+     "label": "5.7L V8 (LS1/LS6)"
+    },
+    {
+     "id": "fb143ee83998d40b785f6b9127d6a70e3369c56e77dea3bf3c8cd17399157687",
+     "part_number": "12586878",
+     "part_number_hex": "00C00F7E",
+     "cvn": "F2BF",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/fb143ee83998d40b785f6b9127d6a70e3369c56e77dea3bf3c8cd17399157687.bin",
+     "available": false,
+     "label": "5.7L HO"
+    },
+    {
+     "id": "634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a",
+     "part_number": "12587947",
+     "part_number_hex": "00C013AB",
+     "cvn": "96E2",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 4,
+     "file": "segments/634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a.bin",
+     "available": false,
+     "label": "5.3L"
+    },
+    {
+     "id": "d0843d4ca627499e8554e0e3638ded84a9023a1c7041f162d0942127e50aab3e",
+     "part_number": "12587952",
+     "part_number_hex": "00C013B0",
+     "cvn": "6939",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/d0843d4ca627499e8554e0e3638ded84a9023a1c7041f162d0942127e50aab3e.bin",
+     "available": false,
+     "label": "6.0L V8 (LQ9)"
+    },
+    {
+     "id": "610b46810d267abd2d1cb9c5e2e6d1400490fcbda3fcb0d0fc3c2f77f0c7e13b",
+     "part_number": "12587955",
+     "part_number_hex": "00C013B3",
+     "cvn": "44F6",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/610b46810d267abd2d1cb9c5e2e6d1400490fcbda3fcb0d0fc3c2f77f0c7e13b.bin",
+     "available": false,
+     "label": "5.3L V8 (L59)"
+    },
+    {
+     "id": "bbbd39cef0cd11c224ec1552e6adbfeb92bf10ab9d963e6b66649c27082b67b6",
+     "part_number": "12587961",
+     "part_number_hex": "00C013B9",
+     "cvn": "DEF4",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/bbbd39cef0cd11c224ec1552e6adbfeb92bf10ab9d963e6b66649c27082b67b6.bin",
+     "available": false,
+     "label": "6.0L V8 (LQ4)"
+    },
+    {
+     "id": "51d8f755dc1f3c82105ac89b29b90660aa772b9b5131a80f0e0ad6993f666f38",
+     "part_number": "12587987",
+     "part_number_hex": "00C013D3",
+     "cvn": "4C44",
+     "gm_record": "match",
+     "length": 13104,
+     "reads": 1,
+     "file": "segments/51d8f755dc1f3c82105ac89b29b90660aa772b9b5131a80f0e0ad6993f666f38.bin",
+     "available": false,
+     "label": "5.3L"
+    }
+   ]
+  },
+  "TransCal": {
+   "choice": true,
+   "ranges": [
+    [
+     103936,
+     121007
+    ]
+   ],
+   "options": [
+    {
+     "id": "5c4dbd15d736cdb32340e93122e5e661ff76e198caa8f46f520e0a85911e3c71",
+     "part_number": "12577291",
+     "part_number_hex": "00BFEA0B",
+     "cvn": "2B8E",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 2,
+     "file": "segments/5c4dbd15d736cdb32340e93122e5e661ff76e198caa8f46f520e0a85911e3c71.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "baa13641993cfc04bf63d6d652280e6f121e24e225d7e5b0247e9ff20294ce38",
+     "part_number": "12577295",
+     "part_number_hex": "00BFEA0F",
+     "cvn": "05A7",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/baa13641993cfc04bf63d6d652280e6f121e24e225d7e5b0247e9ff20294ce38.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "5b162284a008629e89df51dff93bc2331af2ba75c05e9adeffa7da97d850927e",
+     "part_number": "12577296",
+     "part_number_hex": "00BFEA10",
+     "cvn": "C408",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 2,
+     "file": "segments/5b162284a008629e89df51dff93bc2331af2ba75c05e9adeffa7da97d850927e.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "0085e51d2a814c5277b4f492b4b52e7ede340b39b1bc77a5fe6e9b1688bd6223",
+     "part_number": "12578772",
+     "part_number_hex": "00BFEFD4",
+     "cvn": "67F4",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/0085e51d2a814c5277b4f492b4b52e7ede340b39b1bc77a5fe6e9b1688bd6223.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "c134b2ac28151df5dd7a2b6fdb842af34cfee8dc59bdfb9c2b1e41ab5d3cdb17",
+     "part_number": "12578773",
+     "part_number_hex": "00BFEFD5",
+     "cvn": "6293",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/c134b2ac28151df5dd7a2b6fdb842af34cfee8dc59bdfb9c2b1e41ab5d3cdb17.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "3e0fedfffc40812dc60e192e0e2d3dbeea43b28f62e259ad1ebcc8872d7a1347",
+     "part_number": "12578784",
+     "part_number_hex": "00BFEFE0",
+     "cvn": "C551",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/3e0fedfffc40812dc60e192e0e2d3dbeea43b28f62e259ad1ebcc8872d7a1347.bin",
+     "available": false,
+     "label": "Allison automatic"
+    },
+    {
+     "id": "e101591d6e1583a788560adb4f82e4e12ff4ad0aeab92dd39910a44f25aa4d57",
+     "part_number": "12578941",
+     "part_number_hex": "00BFF07D",
+     "cvn": "CDE6",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/e101591d6e1583a788560adb4f82e4e12ff4ad0aeab92dd39910a44f25aa4d57.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "423642e70444bb8897330ad7ef658e564f6f0ac2d0ad92c1a1b0c4f847a1a400",
+     "part_number": "12579111",
+     "part_number_hex": "00BFF127",
+     "cvn": "6211",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/423642e70444bb8897330ad7ef658e564f6f0ac2d0ad92c1a1b0c4f847a1a400.bin",
+     "available": false,
+     "label": "6-speed manual"
+    },
+    {
+     "id": "f391d9b9ef9f9946ec1c7526dee3408d603be0b30a2422598b31792ab5373724",
+     "part_number": "12579113",
+     "part_number_hex": "00BFF129",
+     "cvn": "191C",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/f391d9b9ef9f9946ec1c7526dee3408d603be0b30a2422598b31792ab5373724.bin",
+     "available": false,
+     "label": "6-speed manual"
+    },
+    {
+     "id": "1b7e16cff79adc32a7efc7b77acb90d77889c84b3a8219660038c111b1de73f2",
+     "part_number": "12579686",
+     "part_number_hex": "00BFF366",
+     "cvn": "0F5C",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/1b7e16cff79adc32a7efc7b77acb90d77889c84b3a8219660038c111b1de73f2.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "a2cbee7d8857cb67ae85dc43788624a6c3c1503c27871d68e988cc347c940c3a",
+     "part_number": "12586034",
+     "part_number_hex": "00C00C32",
+     "cvn": "BCF5",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/a2cbee7d8857cb67ae85dc43788624a6c3c1503c27871d68e988cc347c940c3a.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "17e84b68998867d4821592ed555ac8aa448b787ccac75edcec436e9f07379796",
+     "part_number": "12586038",
+     "part_number_hex": "00C00C36",
+     "cvn": "E0E1",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/17e84b68998867d4821592ed555ac8aa448b787ccac75edcec436e9f07379796.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "ff897ede55e08da038cd192545317229677e7e27d5f443c35cc3815b34aa478a",
+     "part_number": "12587978",
+     "part_number_hex": "00C013CA",
+     "cvn": "1C8E",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 1,
+     "file": "segments/ff897ede55e08da038cd192545317229677e7e27d5f443c35cc3815b34aa478a.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622",
+     "part_number": "12587979",
+     "part_number_hex": "00C013CB",
+     "cvn": "24AA",
+     "gm_record": "match",
+     "length": 17072,
+     "reads": 4,
+     "file": "segments/8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622.bin",
+     "available": false,
+     "label": "4L60E"
+    }
+   ]
+  },
+  "TransDiag": {
+   "choice": false,
+   "ranges": [
+    [
+     121008,
+     123311
+    ]
+   ],
+   "options": [
+    {
+     "id": "46fe22c0b3729bf79ea68dab32ca5686e1c7a2811ab0bd31a469c2f5996b05a0",
+     "part_number": "12577300",
+     "part_number_hex": "00BFEA14",
+     "cvn": "5FDD",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 2,
+     "file": "segments/46fe22c0b3729bf79ea68dab32ca5686e1c7a2811ab0bd31a469c2f5996b05a0.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "335e0d5d67b24019d16da391faf550adca51d719d3184d586c06998edbe3ee44",
+     "part_number": "12577301",
+     "part_number_hex": "00BFEA15",
+     "cvn": "A37E",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 3,
+     "file": "segments/335e0d5d67b24019d16da391faf550adca51d719d3184d586c06998edbe3ee44.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "c85e38a74441321be493df4723c6162c82716ccc4951bbdaa7411c7281397e8e",
+     "part_number": "12578619",
+     "part_number_hex": "00BFEF3B",
+     "cvn": "1910",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/c85e38a74441321be493df4723c6162c82716ccc4951bbdaa7411c7281397e8e.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a",
+     "part_number": "12578787",
+     "part_number_hex": "00BFEFE3",
+     "cvn": "2A74",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 5,
+     "file": "segments/76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "6256943c4247d1ae7566b566052cd95115f03f7913527afe616aa61533e64658",
+     "part_number": "12578788",
+     "part_number_hex": "00BFEFE4",
+     "cvn": "7245",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/6256943c4247d1ae7566b566052cd95115f03f7913527afe616aa61533e64658.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "4594d999ca3d996e55e415f60c8c58d1036ce682ee4c7c1205b2963c0c9aa563",
+     "part_number": "12578790",
+     "part_number_hex": "00BFEFE6",
+     "cvn": "DBD7",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 2,
+     "file": "segments/4594d999ca3d996e55e415f60c8c58d1036ce682ee4c7c1205b2963c0c9aa563.bin",
+     "available": false,
+     "label": "4L80E"
+    },
+    {
+     "id": "fd5bf840b8ff82bb95a5b5eab639bbd9a700f80fd82db570dba5f5dc7b5d5379",
+     "part_number": "12578791",
+     "part_number_hex": "00BFEFE7",
+     "cvn": "D42A",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/fd5bf840b8ff82bb95a5b5eab639bbd9a700f80fd82db570dba5f5dc7b5d5379.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "cc7c1ffdfcd2b489520bca889dfd46a5ac7d34d4d804c14ef406e4ddb1631108",
+     "part_number": "12578794",
+     "part_number_hex": "00BFEFEA",
+     "cvn": "3DF5",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/cc7c1ffdfcd2b489520bca889dfd46a5ac7d34d4d804c14ef406e4ddb1631108.bin",
+     "available": false,
+     "label": "Allison automatic"
+    },
+    {
+     "id": "17dc3e892ab078ca7edf6b442d933bf518c2eb8f4bdd245e614ea38e9b9f1976",
+     "part_number": "12578942",
+     "part_number_hex": "00BFF07E",
+     "cvn": "BD37",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/17dc3e892ab078ca7edf6b442d933bf518c2eb8f4bdd245e614ea38e9b9f1976.bin",
+     "available": false,
+     "label": "4L60E"
+    },
+    {
+     "id": "8b0566d7751bbda33d0dcdc76c9bb2693da88bee2273b419d9da32f7ac1fc4eb",
+     "part_number": "12579115",
+     "part_number_hex": "00BFF12B",
+     "cvn": "C285",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/8b0566d7751bbda33d0dcdc76c9bb2693da88bee2273b419d9da32f7ac1fc4eb.bin",
+     "available": false,
+     "label": "6-speed manual"
+    },
+    {
+     "id": "5f088de50660dc24e6433790998716c130958346aa22b335bb46d727ddbdd5fd",
+     "part_number": "12579117",
+     "part_number_hex": "00BFF12D",
+     "cvn": "F48B",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/5f088de50660dc24e6433790998716c130958346aa22b335bb46d727ddbdd5fd.bin",
+     "available": false,
+     "label": "6-speed manual"
+    }
+   ]
+  },
+  "Fuel": {
+   "choice": false,
+   "ranges": [
+    [
+     123312,
+     128703
+    ]
+   ],
+   "options": [
+    {
+     "id": "6531f48a92e2a4606d528771b156d73802f3db92eb4cbfb58674b043b710c48f",
+     "part_number": "12578620",
+     "part_number_hex": "00BFEF3C",
+     "cvn": "F6C2",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/6531f48a92e2a4606d528771b156d73802f3db92eb4cbfb58674b043b710c48f.bin",
+     "available": false
+    },
+    {
+     "id": "cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d",
+     "part_number": "12578797",
+     "part_number_hex": "00BFEFED",
+     "cvn": "A7EE",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 4,
+     "file": "segments/cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d.bin",
+     "available": false
+    },
+    {
+     "id": "81a0fd9a5c9aa95de2e31e8eb5c6088afa5fb0a071353e9e1b51c21b86273ea2",
+     "part_number": "12578799",
+     "part_number_hex": "00BFEFEF",
+     "cvn": "D85A",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/81a0fd9a5c9aa95de2e31e8eb5c6088afa5fb0a071353e9e1b51c21b86273ea2.bin",
+     "available": false
+    },
+    {
+     "id": "b5515596ee9a1e694f04dba9d6347ab1b7ba232dd1f3ef1b533d64690eb9c4f2",
+     "part_number": "12578800",
+     "part_number_hex": "00BFEFF0",
+     "cvn": "F96F",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/b5515596ee9a1e694f04dba9d6347ab1b7ba232dd1f3ef1b533d64690eb9c4f2.bin",
+     "available": false
+    },
+    {
+     "id": "0ab5f82bee9729cef75b7c19d35ff69247618401f9bc07a64a8c5b941beb23af",
+     "part_number": "12578806",
+     "part_number_hex": "00BFEFF6",
+     "cvn": "1A7C",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 2,
+     "file": "segments/0ab5f82bee9729cef75b7c19d35ff69247618401f9bc07a64a8c5b941beb23af.bin",
+     "available": false
+    },
+    {
+     "id": "ff49bd205c81ab0fff152c8c3f2763e5b7b6c4bef388ab88142917e6cc9388cf",
+     "part_number": "12578944",
+     "part_number_hex": "00BFF080",
+     "cvn": "345A",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/ff49bd205c81ab0fff152c8c3f2763e5b7b6c4bef388ab88142917e6cc9388cf.bin",
+     "available": false
+    },
+    {
+     "id": "ed593bdbe72fcd71e266f504ae648dc7aec71e68d2097acace1e20c83914f64f",
+     "part_number": "12579622",
+     "part_number_hex": "00BFF326",
+     "cvn": "79AB",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/ed593bdbe72fcd71e266f504ae648dc7aec71e68d2097acace1e20c83914f64f.bin",
+     "available": false
+    },
+    {
+     "id": "8d492c53f5ddc548e2fecbb53d3d8d9e073758ee1096b895ca80faa270b71c1a",
+     "part_number": "12584409",
+     "part_number_hex": "00C005D9",
+     "cvn": "6ECC",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/8d492c53f5ddc548e2fecbb53d3d8d9e073758ee1096b895ca80faa270b71c1a.bin",
+     "available": false
+    },
+    {
+     "id": "0625481c539138fdce2d85dec0b50083282887dfea68ace5d472ed3eb69bdebe",
+     "part_number": "12584410",
+     "part_number_hex": "00C005DA",
+     "cvn": "10CE",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/0625481c539138fdce2d85dec0b50083282887dfea68ace5d472ed3eb69bdebe.bin",
+     "available": false
+    },
+    {
+     "id": "db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4",
+     "part_number": "12587990",
+     "part_number_hex": "00C013D6",
+     "cvn": "AAB6",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 4,
+     "file": "segments/db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4.bin",
+     "available": false
+    },
+    {
+     "id": "79766d214f9ac29391334c5b737b250d3a02b79a501529737c769578313f85ee",
+     "part_number": "12587992",
+     "part_number_hex": "00C013D8",
+     "cvn": "0DB5",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/79766d214f9ac29391334c5b737b250d3a02b79a501529737c769578313f85ee.bin",
+     "available": false
+    },
+    {
+     "id": "8f3273b72ae97a474dbd1db3ce77ec621f96b971fc8a6731bf1efa543411371f",
+     "part_number": "12597473",
+     "part_number_hex": "00C038E1",
+     "cvn": "85BB",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/8f3273b72ae97a474dbd1db3ce77ec621f96b971fc8a6731bf1efa543411371f.bin",
+     "available": false
+    }
+   ]
+  },
+  "System": {
+   "choice": false,
+   "ranges": [
+    [
+     128704,
+     130735
+    ]
+   ],
+   "options": [
+    {
+     "id": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+     "part_number": "12577307",
+     "part_number_hex": "00BFEA1B",
+     "cvn": "8792",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 5,
+     "file": "segments/bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874.bin",
+     "available": false
+    },
+    {
+     "id": "2cb4f71fe2fe8785dd7b8ae55d3a386f7f0e96d567fde8b54a6ef39c4b44e5bc",
+     "part_number": "12578834",
+     "part_number_hex": "00BFF012",
+     "cvn": "597F",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/2cb4f71fe2fe8785dd7b8ae55d3a386f7f0e96d567fde8b54a6ef39c4b44e5bc.bin",
+     "available": false
+    },
+    {
+     "id": "8aa02727e193896b2a0c1918b298be32b52c8062b9670eca1d9012a5efd23738",
+     "part_number": "12578946",
+     "part_number_hex": "00BFF082",
+     "cvn": "F560",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/8aa02727e193896b2a0c1918b298be32b52c8062b9670eca1d9012a5efd23738.bin",
+     "available": false
+    },
+    {
+     "id": "eb104c0c897c7fca0d1586c8d328eb89b90d627bdc463b20fa220a14f61d1623",
+     "part_number": "12579628",
+     "part_number_hex": "00BFF32C",
+     "cvn": "8672",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/eb104c0c897c7fca0d1586c8d328eb89b90d627bdc463b20fa220a14f61d1623.bin",
+     "available": false
+    },
+    {
+     "id": "5ac3544c59167e64bac90895c651d4dde598e1a09b7f15280236acdc5600fbc7",
+     "part_number": "12585027",
+     "part_number_hex": "00C00843",
+     "cvn": "58EF",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/5ac3544c59167e64bac90895c651d4dde598e1a09b7f15280236acdc5600fbc7.bin",
+     "available": false
+    },
+    {
+     "id": "ce6d91bad3089a8fe829f8f89df98c48db2879d92cce0450f4789822a4be7a51",
+     "part_number": "12585028",
+     "part_number_hex": "00C00844",
+     "cvn": "20FD",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/ce6d91bad3089a8fe829f8f89df98c48db2879d92cce0450f4789822a4be7a51.bin",
+     "available": false
+    },
+    {
+     "id": "2d30cb52926d08eb1cd02f84d2615c72c244e10e5c3707124299d53157a603c1",
+     "part_number": "12585935",
+     "part_number_hex": "00C00BCF",
+     "cvn": "454F",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/2d30cb52926d08eb1cd02f84d2615c72c244e10e5c3707124299d53157a603c1.bin",
+     "available": false
+    },
+    {
+     "id": "9f5e011c90248261970723d9c8365456bbc0450f31d9e27d159eef86e8d39ade",
+     "part_number": "12585936",
+     "part_number_hex": "00C00BD0",
+     "cvn": "5CF7",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/9f5e011c90248261970723d9c8365456bbc0450f31d9e27d159eef86e8d39ade.bin",
+     "available": false
+    },
+    {
+     "id": "148c6dd9ca40e78192d6cc904151b1405abc3d207aed0de425894720195511c8",
+     "part_number": "12585937",
+     "part_number_hex": "00C00BD1",
+     "cvn": "7C60",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 3,
+     "file": "segments/148c6dd9ca40e78192d6cc904151b1405abc3d207aed0de425894720195511c8.bin",
+     "available": false
+    },
+    {
+     "id": "dc4f7fdd2718f19abca7a2da907dcc235edcc8db6a1048357a3c53195a9e7f47",
+     "part_number": "12585940",
+     "part_number_hex": "00C00BD4",
+     "cvn": "1667",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/dc4f7fdd2718f19abca7a2da907dcc235edcc8db6a1048357a3c53195a9e7f47.bin",
+     "available": false
+    },
+    {
+     "id": "b94f35f99d6991cbe1d7d2280dc6a0a824e5fbe9452bf253454993873654a4e9",
+     "part_number": "12585943",
+     "part_number_hex": "00C00BD7",
+     "cvn": "10B8",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/b94f35f99d6991cbe1d7d2280dc6a0a824e5fbe9452bf253454993873654a4e9.bin",
+     "available": false
+    },
+    {
+     "id": "fdabb66b09994fdae2efd6f6d5a11c7be4c3c459b306884d7d9f2c1b14514bb0",
+     "part_number": "12585944",
+     "part_number_hex": "00C00BD8",
+     "cvn": "C7C2",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/fdabb66b09994fdae2efd6f6d5a11c7be4c3c459b306884d7d9f2c1b14514bb0.bin",
+     "available": false
+    },
+    {
+     "id": "c2f29d6279acde92925bf8364ac9353c20c63e8cefcdcf9d81d654826cabf7fc",
+     "part_number": "12585956",
+     "part_number_hex": "00C00BE4",
+     "cvn": "C36D",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/c2f29d6279acde92925bf8364ac9353c20c63e8cefcdcf9d81d654826cabf7fc.bin",
+     "available": false
+    }
+   ]
+  },
+  "Speedometer": {
+   "choice": false,
+   "ranges": [
+    [
+     130736,
+     131039
+    ]
+   ],
+   "options": [
+    {
+     "id": "748edf1729804e0650a68315cf585cd0164cd7c71b610c101246d8e26bf25c68",
+     "part_number": "12577313",
+     "part_number_hex": "00BFEA21",
+     "cvn": "A0D0",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 3,
+     "file": "segments/748edf1729804e0650a68315cf585cd0164cd7c71b610c101246d8e26bf25c68.bin",
+     "available": false
+    },
+    {
+     "id": "a416afdf6f5a7111253eebf72715720d4e0aea5833244bbc5ac4f74c08defe07",
+     "part_number": "12578622",
+     "part_number_hex": "00BFEF3E",
+     "cvn": "0A73",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/a416afdf6f5a7111253eebf72715720d4e0aea5833244bbc5ac4f74c08defe07.bin",
+     "available": false
+    },
+    {
+     "id": "bcc74fafa7961b5e6948644b79d461df0ac970a9a424a646effa125848aee56b",
+     "part_number": "12578952",
+     "part_number_hex": "00BFF088",
+     "cvn": "A6D4",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/bcc74fafa7961b5e6948644b79d461df0ac970a9a424a646effa125848aee56b.bin",
+     "available": false
+    },
+    {
+     "id": "edcea233887d9e0f50e771aaebada05ba40305897f87f4b454597687d65c770a",
+     "part_number": "12578993",
+     "part_number_hex": "00BFF0B1",
+     "cvn": "1D32",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/edcea233887d9e0f50e771aaebada05ba40305897f87f4b454597687d65c770a.bin",
+     "available": false
+    },
+    {
+     "id": "68292a31bb2f39465fd1acbcc5812fdfeeffb050b4b6c8db66dadf404c47a7d5",
+     "part_number": "12579000",
+     "part_number_hex": "00BFF0B8",
+     "cvn": "6AD9",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 3,
+     "file": "segments/68292a31bb2f39465fd1acbcc5812fdfeeffb050b4b6c8db66dadf404c47a7d5.bin",
+     "available": false
+    },
+    {
+     "id": "1324b1401bcb3e0e5b44c2f583e3d8a5768c9392f7b2d7ff9cf1e54ada5fefff",
+     "part_number": "12579002",
+     "part_number_hex": "00BFF0BA",
+     "cvn": "9D54",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 2,
+     "file": "segments/1324b1401bcb3e0e5b44c2f583e3d8a5768c9392f7b2d7ff9cf1e54ada5fefff.bin",
+     "available": false
+    },
+    {
+     "id": "35d7891a8e6f70f23c6113734c04c2448467b15346bca5d053661ae602513d3a",
+     "part_number": "12579005",
+     "part_number_hex": "00BFF0BD",
+     "cvn": "D6BB",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/35d7891a8e6f70f23c6113734c04c2448467b15346bca5d053661ae602513d3a.bin",
+     "available": false
+    },
+    {
+     "id": "27b0d79460b7cd1194b60de687a2182795424701f3ff8cdc916efd3ef67d1ba6",
+     "part_number": "12579019",
+     "part_number_hex": "00BFF0CB",
+     "cvn": "DEEB",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/27b0d79460b7cd1194b60de687a2182795424701f3ff8cdc916efd3ef67d1ba6.bin",
+     "available": false
+    },
+    {
+     "id": "84574eb1038103ad2b1d65eaad4662c216405f0b7bc8f240734bcf2ea652444d",
+     "part_number": "12579125",
+     "part_number_hex": "00BFF135",
+     "cvn": "ACC1",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/84574eb1038103ad2b1d65eaad4662c216405f0b7bc8f240734bcf2ea652444d.bin",
+     "available": false
+    },
+    {
+     "id": "4a21d3554a405a15228d8f381d871d549be030303de3d087d2d57b04642ba2eb",
+     "part_number": "12579127",
+     "part_number_hex": "00BFF137",
+     "cvn": "26D6",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/4a21d3554a405a15228d8f381d871d549be030303de3d087d2d57b04642ba2eb.bin",
+     "available": false
+    },
+    {
+     "id": "453e8c8fc1baa7bbc951bd7655f8b8acbf1f5baa7b87872917a57bd730a7ac5a",
+     "part_number": "12579635",
+     "part_number_hex": "00BFF333",
+     "cvn": "E64A",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/453e8c8fc1baa7bbc951bd7655f8b8acbf1f5baa7b87872917a57bd730a7ac5a.bin",
+     "available": false
+    },
+    {
+     "id": "49b92a75080b857a180309fec72eadd8eced9e6d9b979c8141e334fbba838ec4",
+     "part_number": "12585064",
+     "part_number_hex": "00C00868",
+     "cvn": "150D",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 1,
+     "file": "segments/49b92a75080b857a180309fec72eadd8eced9e6d9b979c8141e334fbba838ec4.bin",
+     "available": false
+    },
+    {
+     "id": "688341d87b2116b11f0c03e5c08a99b90671519cffaddceed4707eacfa7ba915",
+     "part_number": "12586178",
+     "part_number_hex": "00C00CC2",
+     "cvn": "EFD2",
+     "gm_record": "match",
+     "length": 304,
+     "reads": 2,
+     "file": "segments/688341d87b2116b11f0c03e5c08a99b90671519cffaddceed4707eacfa7ba915.bin",
+     "available": false
+    }
+   ]
+  }
+ },
+ "stock_compositions": [
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "8a8fb2c836f4c2f9bb01b7c5659a7fa5b183c0854f2127cfe907f5b308238b35",
+    "EngineDiag": "634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a",
+    "Fuel": "cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "edcea233887d9e0f50e771aaebada05ba40305897f87f4b454597687d65c770a",
+    "System": "9f5e011c90248261970723d9c8365456bbc0450f31d9e27d159eef86e8d39ade",
+    "TransCal": "8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622",
+    "TransDiag": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "8a8fb2c836f4c2f9bb01b7c5659a7fa5b183c0854f2127cfe907f5b308238b35",
+    "EngineDiag": "634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a",
+    "Fuel": "cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "27b0d79460b7cd1194b60de687a2182795424701f3ff8cdc916efd3ef67d1ba6",
+    "System": "2d30cb52926d08eb1cd02f84d2615c72c244e10e5c3707124299d53157a603c1",
+    "TransCal": "ff897ede55e08da038cd192545317229677e7e27d5f443c35cc3815b34aa478a",
+    "TransDiag": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "8a8fb2c836f4c2f9bb01b7c5659a7fa5b183c0854f2127cfe907f5b308238b35",
+    "EngineDiag": "634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a",
+    "Fuel": "cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "35d7891a8e6f70f23c6113734c04c2448467b15346bca5d053661ae602513d3a",
+    "System": "148c6dd9ca40e78192d6cc904151b1405abc3d207aed0de425894720195511c8",
+    "TransCal": "8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622",
+    "TransDiag": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "338075aaac5c71880b36c197c39dde39fb5e9cfcd44d3b4db3f024ea2a9c40d7",
+    "EngineDiag": "634305f54c4163558c84e283a09e82288669f76a01300e9fa2e5f79276289a2a",
+    "Fuel": "0ab5f82bee9729cef75b7c19d35ff69247618401f9bc07a64a8c5b941beb23af",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "68292a31bb2f39465fd1acbcc5812fdfeeffb050b4b6c8db66dadf404c47a7d5",
+    "System": "148c6dd9ca40e78192d6cc904151b1405abc3d207aed0de425894720195511c8",
+    "TransCal": "8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622",
+    "TransDiag": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "f2fc1fbafa199fe2281f43b2a7f6b274974c41dcafafff4b712a66256b856a42",
+    "EngineDiag": "d0843d4ca627499e8554e0e3638ded84a9023a1c7041f162d0942127e50aab3e",
+    "Fuel": "0ab5f82bee9729cef75b7c19d35ff69247618401f9bc07a64a8c5b941beb23af",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "49b92a75080b857a180309fec72eadd8eced9e6d9b979c8141e334fbba838ec4",
+    "System": "fdabb66b09994fdae2efd6f6d5a11c7be4c3c459b306884d7d9f2c1b14514bb0",
+    "TransCal": "17e84b68998867d4821592ed555ac8aa448b787ccac75edcec436e9f07379796",
+    "TransDiag": "fd5bf840b8ff82bb95a5b5eab639bbd9a700f80fd82db570dba5f5dc7b5d5379"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270",
+    "EngineDiag": "a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031",
+    "Fuel": "db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "748edf1729804e0650a68315cf585cd0164cd7c71b610c101246d8e26bf25c68",
+    "System": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+    "TransCal": "5c4dbd15d736cdb32340e93122e5e661ff76e198caa8f46f520e0a85911e3c71",
+    "TransDiag": "46fe22c0b3729bf79ea68dab32ca5686e1c7a2811ab0bd31a469c2f5996b05a0"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270",
+    "EngineDiag": "a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031",
+    "Fuel": "cebe74f9da3e5c07a0fecad38b8367dffff6d75290fec1658bdd4f7dd4b61e6d",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "68292a31bb2f39465fd1acbcc5812fdfeeffb050b4b6c8db66dadf404c47a7d5",
+    "System": "b94f35f99d6991cbe1d7d2280dc6a0a824e5fbe9452bf253454993873654a4e9",
+    "TransCal": "0085e51d2a814c5277b4f492b4b52e7ede340b39b1bc77a5fe6e9b1688bd6223",
+    "TransDiag": "4594d999ca3d996e55e415f60c8c58d1036ce682ee4c7c1205b2963c0c9aa563"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "1154c2c283077ef555b2bfa0d5dc89da9d7a20becdd1b6750f63eb2f3636c270",
+    "EngineDiag": "a5b5286d2a5924875878d0b84864a5e06ebeb62698db2603b376227fce4da031",
+    "Fuel": "b5515596ee9a1e694f04dba9d6347ab1b7ba232dd1f3ef1b533d64690eb9c4f2",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "1324b1401bcb3e0e5b44c2f583e3d8a5768c9392f7b2d7ff9cf1e54ada5fefff",
+    "System": "dc4f7fdd2718f19abca7a2da907dcc235edcc8db6a1048357a3c53195a9e7f47",
+    "TransCal": "c134b2ac28151df5dd7a2b6fdb842af34cfee8dc59bdfb9c2b1e41ab5d3cdb17",
+    "TransDiag": "4594d999ca3d996e55e415f60c8c58d1036ce682ee4c7c1205b2963c0c9aa563"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "1bb4842dbbaed605f9b692ec42aac0491ea36bcb82873389501b63b151afd7bb",
+    "EngineDiag": "ccd1d7355468b77de7f845718d24a556194618854f0fcac8acfed03f96ce169c",
+    "Fuel": "81a0fd9a5c9aa95de2e31e8eb5c6088afa5fb0a071353e9e1b51c21b86273ea2",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "1324b1401bcb3e0e5b44c2f583e3d8a5768c9392f7b2d7ff9cf1e54ada5fefff",
+    "System": "2cb4f71fe2fe8785dd7b8ae55d3a386f7f0e96d567fde8b54a6ef39c4b44e5bc",
+    "TransCal": "3e0fedfffc40812dc60e192e0e2d3dbeea43b28f62e259ad1ebcc8872d7a1347",
+    "TransDiag": "cc7c1ffdfcd2b489520bca889dfd46a5ac7d34d4d804c14ef406e4ddb1631108"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "185038800cd56683d8a4f4f1b5c144e866a544c6ae88190b4340f8f2f86632ad",
+    "EngineDiag": "bbbd39cef0cd11c224ec1552e6adbfeb92bf10ab9d963e6b66649c27082b67b6",
+    "Fuel": "6531f48a92e2a4606d528771b156d73802f3db92eb4cbfb58674b043b710c48f",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "a416afdf6f5a7111253eebf72715720d4e0aea5833244bbc5ac4f74c08defe07",
+    "System": "c2f29d6279acde92925bf8364ac9353c20c63e8cefcdcf9d81d654826cabf7fc",
+    "TransCal": "a2cbee7d8857cb67ae85dc43788624a6c3c1503c27871d68e988cc347c940c3a",
+    "TransDiag": "c85e38a74441321be493df4723c6162c82716ccc4951bbdaa7411c7281397e8e"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "ccf4184273cdcbb74fb45800d8d467e59fcdfcce88ef26e6c04e13620c931f0c",
+    "EngineDiag": "c90683dd50000bc1d88dc9cda3ff66c0988f32409312fe44d9729f1a7dc57be8",
+    "Fuel": "db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "748edf1729804e0650a68315cf585cd0164cd7c71b610c101246d8e26bf25c68",
+    "System": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+    "TransCal": "5c4dbd15d736cdb32340e93122e5e661ff76e198caa8f46f520e0a85911e3c71",
+    "TransDiag": "46fe22c0b3729bf79ea68dab32ca5686e1c7a2811ab0bd31a469c2f5996b05a0"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "940f963ac18c3d074b26dd7731dac5e3da27c0a45f6d883dac6554e51d2c7ac9",
+    "EngineDiag": "ad176c9a5e06e903d082f31284944b58ca6a24ce4e67df710981b55773e4d04f",
+    "Fuel": "db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "688341d87b2116b11f0c03e5c08a99b90671519cffaddceed4707eacfa7ba915",
+    "System": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+    "TransCal": "5b162284a008629e89df51dff93bc2331af2ba75c05e9adeffa7da97d850927e",
+    "TransDiag": "335e0d5d67b24019d16da391faf550adca51d719d3184d586c06998edbe3ee44"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "940f963ac18c3d074b26dd7731dac5e3da27c0a45f6d883dac6554e51d2c7ac9",
+    "EngineDiag": "da5fc88fee2502e33d0137197af84c4e64730017bb6aa60b5414b9d51f990b9e",
+    "Fuel": "79766d214f9ac29391334c5b737b250d3a02b79a501529737c769578313f85ee",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "688341d87b2116b11f0c03e5c08a99b90671519cffaddceed4707eacfa7ba915",
+    "System": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+    "TransCal": "5b162284a008629e89df51dff93bc2331af2ba75c05e9adeffa7da97d850927e",
+    "TransDiag": "335e0d5d67b24019d16da391faf550adca51d719d3184d586c06998edbe3ee44"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "fb82804e1f24d9fb87d0f0663a2440d3b350e5fd43f2ec087834307aeda14e09",
+    "EngineDiag": "bbbf9eaba3eac04fc4644a50087c9035c8ff3e271afd1dcb94bed1cb6fd75010",
+    "Fuel": "db65f86cf9a2ac2e165009e4954b228921923072bc40c163f07ff3b8cf02a5a4",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "748edf1729804e0650a68315cf585cd0164cd7c71b610c101246d8e26bf25c68",
+    "System": "bc4fe052f54b34d35682a9e1c01ccb3dbf4b8915824c6aeb174cd09bf280f874",
+    "TransCal": "baa13641993cfc04bf63d6d652280e6f121e24e225d7e5b0247e9ff20294ce38",
+    "TransDiag": "335e0d5d67b24019d16da391faf550adca51d719d3184d586c06998edbe3ee44"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "ab73d2756a54f4ed46414fb6a4e0efe0790861087964dac63b18dcd4909e9e05",
+    "EngineDiag": "4eea851b9a1e820b0861c524eceb4c6493e3bb8c57cfce13168ddf6818c84a16",
+    "Fuel": "ed593bdbe72fcd71e266f504ae648dc7aec71e68d2097acace1e20c83914f64f",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "453e8c8fc1baa7bbc951bd7655f8b8acbf1f5baa7b87872917a57bd730a7ac5a",
+    "System": "eb104c0c897c7fca0d1586c8d328eb89b90d627bdc463b20fa220a14f61d1623",
+    "TransCal": "1b7e16cff79adc32a7efc7b77acb90d77889c84b3a8219660038c111b1de73f2",
+    "TransDiag": "76e377d823ea05ff232d2ed595615a087d2bdfb15431cb273e2eef76a7f9d97a"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "a89c9f62c3f12fe6c95ee9c2916c867bb1c7e6d1044e42b422ab430f16a0c6bb",
+    "EngineDiag": "51d8f755dc1f3c82105ac89b29b90660aa772b9b5131a80f0e0ad6993f666f38",
+    "Fuel": "ff49bd205c81ab0fff152c8c3f2763e5b7b6c4bef388ab88142917e6cc9388cf",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "bcc74fafa7961b5e6948644b79d461df0ac970a9a424a646effa125848aee56b",
+    "System": "8aa02727e193896b2a0c1918b298be32b52c8062b9670eca1d9012a5efd23738",
+    "TransCal": "e101591d6e1583a788560adb4f82e4e12ff4ad0aeab92dd39910a44f25aa4d57",
+    "TransDiag": "17dc3e892ab078ca7edf6b442d933bf518c2eb8f4bdd245e614ea38e9b9f1976"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "f842ea19ce19bb5af9771b668bba1f55720c93ec28dcc0dab3e7b6a8ccc0a3a3",
+    "EngineDiag": "a2b0fdb18ee335ff70b022c6ce8ddb588ce26c11ba69ab5c16f82e19b9289346",
+    "Fuel": "8d492c53f5ddc548e2fecbb53d3d8d9e073758ee1096b895ca80faa270b71c1a",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "4a21d3554a405a15228d8f381d871d549be030303de3d087d2d57b04642ba2eb",
+    "System": "5ac3544c59167e64bac90895c651d4dde598e1a09b7f15280236acdc5600fbc7",
+    "TransCal": "423642e70444bb8897330ad7ef658e564f6f0ac2d0ad92c1a1b0c4f847a1a400",
+    "TransDiag": "8b0566d7751bbda33d0dcdc76c9bb2693da88bee2273b419d9da32f7ac1fc4eb"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "f64c7ed1f6c76e4ea491624d1292bf51b7afc065b3dddf5c6935c727939a632e",
+    "EngineDiag": "fb143ee83998d40b785f6b9127d6a70e3369c56e77dea3bf3c8cd17399157687",
+    "Fuel": "0625481c539138fdce2d85dec0b50083282887dfea68ace5d472ed3eb69bdebe",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "84574eb1038103ad2b1d65eaad4662c216405f0b7bc8f240734bcf2ea652444d",
+    "System": "ce6d91bad3089a8fe829f8f89df98c48db2879d92cce0450f4789822a4be7a51",
+    "TransCal": "f391d9b9ef9f9946ec1c7526dee3408d603be0b30a2422598b31792ab5373724",
+    "TransDiag": "5f088de50660dc24e6433790998716c130958346aa22b335bb46d727ddbdd5fd"
+   }
+  },
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "6654e7c1b2b658da90beba864c8b8ba0bfa1e7a941e7ad843e65eef462151800",
+    "EngineDiag": "610b46810d267abd2d1cb9c5e2e6d1400490fcbda3fcb0d0fc3c2f77f0c7e13b",
+    "Fuel": "8f3273b72ae97a474dbd1db3ce77ec621f96b971fc8a6731bf1efa543411371f",
+    "OS": "06369e805c6dc7493aa1b710fb4732eb415c0fc5eeb79821347511356ebd4672",
+    "Speedometer": "68292a31bb2f39465fd1acbcc5812fdfeeffb050b4b6c8db66dadf404c47a7d5",
+    "System": "148c6dd9ca40e78192d6cc904151b1405abc3d207aed0de425894720195511c8",
+    "TransCal": "8db7f50c4bfba545f1a18819a09c5823ed1d38691f16ead8d6ec00c45f138622",
+    "TransDiag": "6256943c4247d1ae7566b566052cd95115f03f7913527afe616aa61533e64658"
+   }
+  }
+ ]
+}
