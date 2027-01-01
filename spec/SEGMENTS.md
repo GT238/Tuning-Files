@@ -56,19 +56,24 @@ calibration itself states (section 9).
   "cvn": "7009",
   "gm_record": "match | modified | unknown",
   "gm_record_swapped": false,
-  "ranges": [[32768, 90831]],
   "length": 58064,
   "family": "P59",
-  "image_size": 1048576,
   "engine": "5.7L LS1 V8",
   "transmission": null,
   "modified": false,
   "needs_metadata": false,
   "seen_in": [
-    {"os_id": "12587603", "path": "GM/Car-LS/12587603/stock/...", "sha256": "<parent sha256>"}
+    {"os_id": "12587603", "path": "GM/Car-LS/12587603/stock/...", "sha256": "<parent sha256>",
+     "ranges": [[32768, 90831]], "image_size": 1048576}
   ]
 }
 ```
+
+- **Placement belongs to the sighting.** `ranges` and `image_size` are per `seen_in` item, not per segment: the same bytes can sit at
+  different addresses under different OS ids (7 of the first 211 segments do: the same Fuel or TransDiag block, shifted by 16 bytes,
+  under OS 12585950 and 12587603). Earlier drafts kept one `ranges` on the entry, taken from whichever BIN came first, which is wrong
+  for every other sighting. Within one OS id the placement is the same in every BIN (the segment table is part of the OS segment); the
+  build warns if it is not, which would mean a BIN with a changed segment table.
 
 - `part_number` is an 8-digit hex string; `part_number_decimal` is the number as GM and the XDFs write it. `cvn` is 4 hex digits, as stored.
 - `gm_record` uses the three verdicts `cvn.py` already produces. `gm_record_swapped` is true when GM's list has the two bytes the
@@ -79,8 +84,9 @@ calibration itself states (section 9).
 
 A catalogue segment is **offered for a target BIN** when all of these hold:
 
-1. same `kind`, and the same `ranges` and `length` as the target's segment of that kind;
-2. same `image_size` and `family`;
+1. same `kind`, and the same `ranges` and `length` as the target's segment of that kind, **taken from the sighting under the target's
+   OS id** (a segment seen under several OS ids has one placement per sighting, and they may differ);
+2. same `image_size` (from that sighting) and `family`;
 3. the target's OS id is in the segment's `seen_in` list (**same-OS, the safe default**).
 
 A segment that passes 1 and 2 but not 3 is shown in a separate "different OS" group with the warning PcmTuner already gives

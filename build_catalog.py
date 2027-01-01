@@ -19,7 +19,7 @@ import json
 import shutil
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -373,6 +373,19 @@ def main():
     if segment_pool:
         by_kind = Counter(s["kind"] for s in segment_pool.values())
         print(f"  Segments: {len(segment_pool)} distinct (" + ", ".join(f"{k}={by_kind[k]}" for k in segments.ALL_KINDS if by_kind[k]) + ")")
+        # Placement is per sighting. The same bytes at different addresses under different OS ids are fine (they just cannot be swapped
+        # between those OSes); two BINs of ONE OS with a segment at different addresses means one has a changed segment table.
+        moved = [s for s in segment_pool.values() if len({(json.dumps(x["ranges"]), x["image_size"]) for x in s["seen_in"]}) > 1]
+        if moved:
+            print(f"            {len(moved)} segment(s) seen at different addresses in different BINs (same bytes, not swappable between those)")
+        where = defaultdict(set)
+        for s in segment_pool.values():
+            for x in s["seen_in"]:
+                where[(x["os_id"], s["kind"])].add((json.dumps(x["ranges"]), x["image_size"]))
+        odd = sorted(k for k, v in where.items() if len(v) > 1)
+        if odd:
+            print("            WARNING: one OS id with more than one placement for a segment kind (changed segment table?): "
+                  + ", ".join(f"{o} {k}" for o, k in odd))
         need = [s for s in segment_pool.values() if s.get("needs_metadata")]
         if need:
             print(f"            {len(need)} need engine/transmission on their BIN's metadata and stay out of the default pool")
