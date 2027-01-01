@@ -1,0 +1,233 @@
+{
+ "format": "tuning-files-segment-library",
+ "format_version": 1,
+ "generated": "2027-01-01T13:48:44+00:00",
+ "os_id": "12592433",
+ "families": [
+  "Car-LS"
+ ],
+ "image_size": 1048576,
+ "rating": "thin",
+ "offered": false,
+ "stock_reads": 1,
+ "donors": 0,
+ "coverage": {
+  "EngineCal": 0.0,
+  "TransCal": 0.0
+ },
+ "outside_segments": [
+  [
+   16384,
+   32767
+  ],
+  [
+   131024,
+   131071
+  ],
+  [
+   1048574,
+   1048575
+  ]
+ ],
+ "kinds": {
+  "OS": {
+   "choice": false,
+   "ranges": [
+    [
+     0,
+     16383
+    ],
+    [
+     131072,
+     1048573
+    ]
+   ],
+   "options": [
+    {
+     "id": "4c3b4e3ab25c953bf5bab3ac837a24e64d8e621423123852b93aaf84c22b3eeb",
+     "part_number": "12592433",
+     "part_number_hex": "00C02531",
+     "cvn": "BD88",
+     "gm_record": "unknown",
+     "length": 933886,
+     "reads": 1,
+     "file": "segments/4c3b4e3ab25c953bf5bab3ac837a24e64d8e621423123852b93aaf84c22b3eeb.bin",
+     "available": false
+    }
+   ]
+  },
+  "EngineCal": {
+   "choice": true,
+   "ranges": [
+    [
+     32768,
+     90847
+    ]
+   ],
+   "options": [
+    {
+     "id": "6dc2ed02f0b6c4cd8d219c10fd3f7bd025069da98fe52ddd03cab05567c434ef",
+     "part_number": "12592434",
+     "part_number_hex": "00C02532",
+     "cvn": "0800",
+     "gm_record": "match",
+     "length": 58080,
+     "reads": 1,
+     "file": "segments/6dc2ed02f0b6c4cd8d219c10fd3f7bd025069da98fe52ddd03cab05567c434ef.bin",
+     "available": false,
+     "label": "LS6 5.7L"
+    }
+   ]
+  },
+  "EngineDiag": {
+   "choice": false,
+   "ranges": [
+    [
+     90848,
+     104015
+    ]
+   ],
+   "options": [
+    {
+     "id": "27aabdf2e64587e8de30a9e89be4f46250e466e14b4cec70d53f465de3cec724",
+     "part_number": "12589471",
+     "part_number_hex": "00C0199F",
+     "cvn": "05F6",
+     "gm_record": "match",
+     "length": 13168,
+     "reads": 1,
+     "file": "segments/27aabdf2e64587e8de30a9e89be4f46250e466e14b4cec70d53f465de3cec724.bin",
+     "available": false,
+     "label": "LS6 5.7L"
+    }
+   ]
+  },
+  "TransCal": {
+   "choice": true,
+   "ranges": [
+    [
+     104016,
+     121055
+    ]
+   ],
+   "options": [
+    {
+     "id": "0fe2131d136b4ad6265f5956789d1f1ee70b83f28d18af0a272bb2ffc192843a",
+     "part_number": "12592435",
+     "part_number_hex": "00C02533",
+     "cvn": "E521",
+     "gm_record": "match",
+     "length": 17040,
+     "reads": 1,
+     "file": "segments/0fe2131d136b4ad6265f5956789d1f1ee70b83f28d18af0a272bb2ffc192843a.bin",
+     "available": false,
+     "label": "6-speed manual"
+    }
+   ]
+  },
+  "TransDiag": {
+   "choice": false,
+   "ranges": [
+    [
+     121056,
+     123359
+    ]
+   ],
+   "options": [
+    {
+     "id": "dd63b43d89d125d9d98588a9d6bba3525919b2ba8acacb7ddf6e655de04c10fc",
+     "part_number": "12587884",
+     "part_number_hex": "00C0136C",
+     "cvn": "59F2",
+     "gm_record": "match",
+     "length": 2304,
+     "reads": 1,
+     "file": "segments/dd63b43d89d125d9d98588a9d6bba3525919b2ba8acacb7ddf6e655de04c10fc.bin",
+     "available": false,
+     "label": "6-speed manual"
+    }
+   ]
+  },
+  "Fuel": {
+   "choice": false,
+   "ranges": [
+    [
+     123360,
+     128751
+    ]
+   ],
+   "options": [
+    {
+     "id": "13f14f4b3ea30f45da5ff06e8bffc4b5efe50ed4d8a1e1976ad2f4928c182cd5",
+     "part_number": "12590297",
+     "part_number_hex": "00C01CD9",
+     "cvn": "4498",
+     "gm_record": "match",
+     "length": 5392,
+     "reads": 1,
+     "file": "segments/13f14f4b3ea30f45da5ff06e8bffc4b5efe50ed4d8a1e1976ad2f4928c182cd5.bin",
+     "available": false
+    }
+   ]
+  },
+  "System": {
+   "choice": false,
+   "ranges": [
+    [
+     128752,
+     130783
+    ]
+   ],
+   "options": [
+    {
+     "id": "4901cdc3ecc2a2e9500e4cf27d8f3d36d86a739dd5dbc79496c6da7236e226c5",
+     "part_number": "12592980",
+     "part_number_hex": "00C02754",
+     "cvn": "C83F",
+     "gm_record": "match",
+     "length": 2032,
+     "reads": 1,
+     "file": "segments/4901cdc3ecc2a2e9500e4cf27d8f3d36d86a739dd5dbc79496c6da7236e226c5.bin",
+     "available": false
+    }
+   ]
+  },
+  "Speedometer": {
+   "choice": false,
+   "ranges": [
+    [
+     130784,
+     131023
+    ]
+   ],
+   "options": [
+    {
+     "id": "fd38c95e443972d3688e9b8591af13e1425e5bf4d92fb824f32662902660808f",
+     "part_number": "12590760",
+     "part_number_hex": "00C01EA8",
+     "cvn": "D350",
+     "gm_record": "match",
+     "length": 240,
+     "reads": 1,
+     "file": "segments/fd38c95e443972d3688e9b8591af13e1425e5bf4d92fb824f32662902660808f.bin",
+     "available": false
+    }
+   ]
+  }
+ },
+ "stock_compositions": [
+  {
+   "reads": 1,
+   "segments": {
+    "EngineCal": "6dc2ed02f0b6c4cd8d219c10fd3f7bd025069da98fe52ddd03cab05567c434ef",
+    "EngineDiag": "27aabdf2e64587e8de30a9e89be4f46250e466e14b4cec70d53f465de3cec724",
+    "Fuel": "13f14f4b3ea30f45da5ff06e8bffc4b5efe50ed4d8a1e1976ad2f4928c182cd5",
+    "OS": "4c3b4e3ab25c953bf5bab3ac837a24e64d8e621423123852b93aaf84c22b3eeb",
+    "Speedometer": "fd38c95e443972d3688e9b8591af13e1425e5bf4d92fb824f32662902660808f",
+    "System": "4901cdc3ecc2a2e9500e4cf27d8f3d36d86a739dd5dbc79496c6da7236e226c5",
+    "TransCal": "0fe2131d136b4ad6265f5956789d1f1ee70b83f28d18af0a272bb2ffc192843a",
+    "TransDiag": "dd63b43d89d125d9d98588a9d6bba3525919b2ba8acacb7ddf6e655de04c10fc"
+   }
+  }
+ ]
+}
