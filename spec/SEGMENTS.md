@@ -56,19 +56,24 @@ calibration itself states (section 9).
   "cvn": "7009",
   "gm_record": "match | modified | unknown",
   "gm_record_swapped": false,
-  "ranges": [[32768, 90831]],
   "length": 58064,
   "family": "P59",
-  "image_size": 1048576,
   "engine": "5.7L LS1 V8",
   "transmission": null,
   "modified": false,
   "needs_metadata": false,
   "seen_in": [
-    {"os_id": "12587603", "path": "GM/Car-LS/12587603/stock/...", "sha256": "<parent sha256>"}
+    {"os_id": "12587603", "path": "GM/Car-LS/12587603/stock/...", "sha256": "<parent sha256>",
+     "ranges": [[32768, 90831]], "image_size": 1048576}
   ]
 }
 ```
+
+- **Placement belongs to the sighting.** `ranges` and `image_size` are per `seen_in` item, not per segment: the same bytes can sit at
+  different addresses under different OS ids (7 of the first 211 segments do: the same Fuel or TransDiag block, shifted by 16 bytes,
+  under OS 12585950 and 12587603). Earlier drafts kept one `ranges` on the entry, taken from whichever BIN came first, which is wrong
+  for every other sighting. Within one OS id the placement is the same in every BIN (the segment table is part of the OS segment); the
+  build warns if it is not, which would mean a BIN with a changed segment table.
 
 - `part_number` is an 8-digit hex string; `part_number_decimal` is the number as GM and the XDFs write it. `cvn` is 4 hex digits, as stored.
 - `gm_record` uses the three verdicts `cvn.py` already produces. `gm_record_swapped` is true when GM's list has the two bytes the
@@ -79,8 +84,9 @@ calibration itself states (section 9).
 
 A catalogue segment is **offered for a target BIN** when all of these hold:
 
-1. same `kind`, and the same `ranges` and `length` as the target's segment of that kind;
-2. same `image_size` and `family`;
+1. same `kind`, and the same `ranges` and `length` as the target's segment of that kind, **taken from the sighting under the target's
+   OS id** (a segment seen under several OS ids has one placement per sighting, and they may differ);
+2. same `image_size` (from that sighting) and `family`;
 3. the target's OS id is in the segment's `seen_in` list (**same-OS, the safe default**).
 
 A segment that passes 1 and 2 but not 3 is shown in a separate "different OS" group with the warning PcmTuner already gives
@@ -148,8 +154,9 @@ exists) must produce exactly the vector's answer for that file. This is how the 
 1. **Eeprom_data**: include it later, or leave it out for good?
 2. **Part number to engine/transmission map**: not needed. The same part number always means the same bytes, so a segment already inherits
    its label from any BIN that carries those bytes, and labels the catalogue lacks are read from the calibration (section 9).
-3. **Segment files**: DEFERRED. Not decided whether per-segment files are emitted, or whether they would be public at all.
-   Until then segments are index entries only, pointing into the parent BIN.
+3. **Segment files**: the library (section 10) names a file per segment (`segments/<sha256>.bin`) and says whether it is `available`.
+   Whether the files are published, and where, is still the maintainer's decision; until then the manifests are published without them
+   (`available: false`) and segments stay index entries pointing into the parent BIN.
 4. **Non-P01/P59 families** (E38, E67, P10, Saab): this draft is P01/P59 only. The model carries over; the table reader does not.
 5. **Sidecar**: PcmTuner's `*.segment.json` should be this schema's entry (minus `seen_in`) so a user's own segment can be
    contributed unchanged. It currently uses `SourceOffset` (after the checksum word) and its own field names.
@@ -168,3 +175,50 @@ A P01/P59 calibration holds coded bytes for its own engine and transmission (the
 - The value 0 of the transmission byte is "4L60E" in the XDF and may also cover the 4L65E, which the byte does not separate.
 - A new OS gets no labels until a rule is added for it. A rule for a new OS is found by comparing its BINs that already have stated labels.
 - The golden vectors carry `coded_fields` (what the calibration states) so every tool can check its reading.
+
+## 10. The segment library (what an assembling tool reads)
+
+Status: draft, format version 1. It is a **published view of the segments above**, made by `library.py` from `catalog/index.json`. It
+adds nothing the catalogue does not already know; it is shaped for a tool that builds a BIN (PcmTuner's wizard) rather than for
+searching. The example is `spec/examples/library-os-12587603.json`.
+
+### Layout
+
+```
+library/
+  index.json            the OSes in the library, their rating and the manifest for each
+  os/<os id>.json       one manifest per OS
+  segments/<sha256>.bin the bytes of each stock segment (optional, see section 8 question 3)
+```
+
+`index.json`: `format`, `format_version`, `generated`, and `os`, a list of `{os_id, families, rating, offered, stock_reads, manifest}`.
+
+### Manifest for one OS
+
+| field | meaning |
+|---|---|
+| `format`, `format_version` | `"tuning-files-segment-library"` and `1`. A tool that sees a higher version must say so and not guess. |
+| `os_id`, `families`, `image_size` | as in section 4. `families` lists every `family` value the OS's segments carry (the catalogue's ECU folder names, so it can hold `Car-LS` and `P59` together). |
+| `rating`, `offered` | the seeding rating (`well seeded`, `partly seeded`, `thin`, `no segments (not a P01/P59)`), and whether the wizard should offer this OS: true for `well seeded` and `partly seeded` only. |
+| `stock_reads`, `donors`, `coverage` | how many stock BINs the list is drawn from, how many different authors gave them, and the Good-Turing coverage for EngineCal and TransCal. Shown so the person can judge how complete the list is. |
+| `kinds` | per segment kind: `choice` (true for EngineCal and TransCal: what a person picks), `ranges` (where the segment sits in this OS's image, inclusive, start is the checksum word: section 2), and `options`. |
+| `outside_segments` | the byte ranges of the image that no segment covers. They are not in the library; the assembling tool takes them from the customer's own read of their PCM (this is where the VIN and the car's unique data sit: section 1). |
+| `stock_compositions` | every way the stock reads of this OS were actually put together: `{reads, segments: {kind: segment id}}`. Segment ids only: no path, author or VIN. |
+
+An **option** is `{id, part_number, part_number_hex, cvn, gm_record, length, reads, file, available}` and, for an EngineCal or
+TransCal, a `label` (the engine or transmission). `id` is the segment's sha256 (section 4); `reads` is how many stock BINs of this OS
+contain exactly those bytes; `file` is `segments/<id>.bin`; `available` is whether that file is published.
+
+Only stock segments (`modified: false`) appear. A segment that is in no stock read of the OS does not appear under it.
+
+### What a tool may and may not assume
+
+- **OS and the two choices do not decide everything.** Within the OS's stock reads, EngineDiag, TransDiag, Fuel, System and Speedometer do
+  *not* each follow from the engine calibration (for OS 12587603: 14 engine calibrations, 11 to 14 variants of each of the others, and 15
+  to 18 (engine, kind) pairs actually seen). The tool must offer those kinds too. `stock_compositions` is the evidence for a default:
+  the companions that were seen with the chosen calibration. Any combination not in `stock_compositions` is a guess, and the tool says so.
+- A segment is only placed where `ranges` says (section 2, compatibility rule 1). The manifest is per OS, so that holds by construction.
+- The tool still runs its own validation (checksums, CVN against GM's record) on the assembled image before it is offered for writing.
+  The library's `gm_record` says the segment was right when it was archived, not that a combination works in a car.
+- `offered: false` is a recommendation; a tool may still show the OS with a warning.
+

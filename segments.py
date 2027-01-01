@@ -173,9 +173,7 @@ def derive(data, meta, rel, sha256):
             "part_number_decimal": str(pn),
             "cvn": c,
             "gm_record": v["result"],
-            "ranges": [list(r) for r in rs[kind]],
             "length": len(raw),
-            "image_size": len(data),
             "family": family,
             "checksum_ok": stored == computed,
             # bytes GM never released, or bytes from a tune that GM has no record of. A tune's segment that still matches GM's
@@ -194,7 +192,10 @@ def derive(data, meta, rel, sha256):
                 entry["transmission_from"] = meta["transmission_from"]
         if (kind in NEEDS_ENGINE and not meta.get("engine")) or (kind in NEEDS_TRANSMISSION and not meta.get("transmission")):
             entry["needs_metadata"] = True
-        entry["seen_in"] = [{"os_id": meta.get("os_id"), "path": rel, "sha256": sha256}]
+        # Where the bytes sat in THIS image. Placement belongs to the sighting, not the segment: the same bytes can sit at different
+        # addresses under different OS ids, and only a target with the same address (and image size) can take them.
+        entry["seen_in"] = [{"os_id": meta.get("os_id"), "path": rel, "sha256": sha256,
+                             "ranges": [list(r) for r in rs[kind]], "image_size": len(data)}]
         segs.append(entry)
     return {"segments": segs, "identity": identity_class(data),
             "checksums": "ok" if all(s["checksum_ok"] for s in segs) else "bad"}
