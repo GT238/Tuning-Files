@@ -42,6 +42,7 @@ python -m http.server 8000       # local preview: http://localhost:8000/catalog/
 ├── catalog/                # GENERATED -- do not edit by hand (gitignored)
 │   ├── index.html  app.js  style.css
 │   ├── index.json          # search index
+│   ├── segments.html       # the segment library as a page: each OS, its segments listed by kind (library.py)
 │   ├── library/            # the segment library PcmTuner builds a BIN from (library.py; spec/SEGMENTS.md section 10)
 │   └── sha256sums.txt      # checksums for every archived file
 └── deploy/                 # nginx config + deploy script for the Hetzner server

@@ -51,4 +51,7 @@ jobs:
               assert m["os_id"] == e["os_id"], "a manifest is filed under the wrong OS"
               assert all(o["available"] == (lib / o["file"]).exists() for k in m["kinds"].values() for o in k["options"]), "available does not match the files"
           print(len(idx["os"]), "segment library manifests,", len(list((lib / "segments").glob("*.bin"))), "segment files")
+          page = Path("_ci_catalog/segments.html").read_text(encoding="utf-8")
+          assert all(f'id="os-{e["os_id"]}"' in page for e in idx["os"]), "the segments page is missing an operating system"
+          print("segments page lists", page.count("<tr><td>"), "segments")
           PY
