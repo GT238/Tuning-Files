@@ -220,6 +220,90 @@ def verify_library(out):
     return problems
 
 
+KIND_NAMES = {"OS": "Operating system", "EngineCal": "Engine calibration", "EngineDiag": "Engine diagnostics", "TransCal": "Transmission calibration",
+              "TransDiag": "Transmission diagnostics", "Fuel": "Fuel", "System": "System", "Speedometer": "Speedometer"}
+RATING_TEXT = {"well seeded": "well seeded", "partly seeded": "partly seeded", "thin": "thin (too few stock reads to offer it in the wizard yet)"}
+
+PAGE_STYLE = """
+.os { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; margin: 14px 0; padding: 4px 14px 10px; }
+.os h2 { margin: 10px 0 2px; font-size: 1.15rem; }
+.os .meta { color: var(--muted); margin: 0 0 6px; font-size: .9rem; }
+.os h3 { margin: 14px 0 4px; font-size: .95rem; color: var(--accent); }
+.os table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .88rem; }
+.os th:nth-child(1) { width: 11%; } .os th:nth-child(2) { width: 8%; } .os th:nth-child(3) { width: 27%; }
+.os th:nth-child(4) { width: 12%; } .os th:nth-child(5) { width: 8%; } .os th:nth-child(6) { width: 14%; } .os th:nth-child(7) { width: 20%; }
+.os th, .os td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--line); }
+.os th { color: var(--muted); font-weight: 600; }
+.os td.num, .os th.num { text-align: right; }
+.toc a { margin-right: 14px; }
+"""
+
+
+def write_segments_page(library_dir, out_html):
+    """Writes a static page listing the published segment library: each operating system, and under it the segments by kind.
+
+    It reads the manifests in `library_dir` (so it always agrees with what the Tuner's wizard can fetch) and links each segment's file
+    when it is published. Returns the number of segments listed.
+    """
+    from html import escape as h
+    library_dir = Path(library_dir)
+    idx = json.loads((library_dir / "index.json").read_text(encoding="utf-8"))
+    manifests = [json.loads((library_dir / e["manifest"]).read_text(encoding="utf-8")) for e in idx["os"]]
+    manifests.sort(key=lambda m: (not m["offered"], -m["stock_reads"], m["os_id"]))
+    listed = 0
+    body = []
+    toc = " ".join(f'<a href="#os-{h(m["os_id"])}">{h(m["os_id"])}</a>' for m in manifests)
+    for m in manifests:
+        fam = ", ".join(m.get("families") or [])
+        state = "offered in PcmTuner's wizard" if m["offered"] else "not offered in the wizard yet"
+        body.append(f'<section class="os" id="os-{h(m["os_id"])}"><h2>Operating system {h(m["os_id"])}</h2>')
+        body.append(f'<p class="meta">{h(fam)} &middot; {m["image_size"] // 1024} KiB image &middot; {m["stock_reads"]} stock read(s) &middot; '
+                    f'seeding: {h(RATING_TEXT.get(m["rating"], m["rating"]))} &middot; {h(state)}</p>')
+        for kind in KINDS:
+            k = m["kinds"].get(kind)
+            if not k:
+                continue
+            opts = sorted(k["options"], key=lambda o: (o["part_number"], o.get("label", "")))
+            body.append(f'<h3>{h(KIND_NAMES.get(kind, kind))} <span class="sub">({len(opts)})</span></h3>')
+            body.append('<table><thead><tr><th>Part number</th><th>CVN</th><th>Fits</th><th class="num">Size</th><th class="num">Reads</th><th>GM record</th><th>File</th></tr></thead><tbody>')
+            for o in opts:
+                link = f'<a href="library/{h(o["file"])}">{h(o["id"][:10])}&hellip;</a>' if o["available"] else "not published"
+                body.append(f'<tr><td>{h(o["part_number"])}</td><td>{h(o.get("cvn") or "")}</td><td>{h(o.get("label") or "")}</td>'
+                            f'<td class="num">{o["length"]:,}</td><td class="num">{o["reads"]}</td><td>{h(o.get("gm_record") or "")}</td><td>{link}</td></tr>')
+                listed += 1
+            body.append("</tbody></table>")
+        body.append("</section>")
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment library - Tuning Files Archive</title>
+<link rel="stylesheet" href="style.css">
+<style>{PAGE_STYLE}</style>
+</head>
+<body>
+<header>
+  <h1>Segment library</h1>
+  <p class="tagline">The calibration and program segments taken from the archive's stock BINs, listed under their operating system by kind.
+    PcmTuner's wizard builds a BIN from these. <a href="index.html">&larr; Back to the archive</a></p>
+</header>
+<main>
+  <p>{listed} segments under {len(manifests)} operating systems. A segment is listed once per operating system it can be used with; the same bytes can
+     appear under more than one. <strong>Reads</strong> is how many stock reads in the archive contain that exact segment. <strong>GM record</strong> says
+     whether its bytes match GM's own record for that part number. A segment is not an endorsement that a combination runs well together:
+     check what you build before it goes near a PCM.</p>
+  <p class="toc">Jump to: {toc}</p>
+  {chr(10).join(body)}
+  <p id="generated">Generated {h(idx["generated"])} from the published library (<a href="library/index.json">library/index.json</a>).</p>
+</main>
+</body>
+</html>
+"""
+    Path(out_html).write_text(page, encoding="utf-8", newline="\n")
+    return listed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--with-bytes", action="store_true", help="write each listed stock segment's bytes as segments/<sha256>.bin")

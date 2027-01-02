@@ -330,6 +330,7 @@ def main():
     # The segment library: what PcmTuner's wizard reads to put a BIN together. Derived from the index just written, never edited.
     lib_made, lib_files = library.write_library(index, out_dir / "library", files_dir, None, not a.no_segment_files)
     lib_problems = library.verify_library(out_dir / "library")
+    seg_page_rows = library.write_segments_page(out_dir / "library", out_dir / "segments.html")
 
     with open(out_dir / "sha256sums.txt", "w", encoding="utf-8", newline="\n") as f:
         for e in entries:
@@ -349,6 +350,7 @@ def main():
     print("  makers:  " + (", ".join(f"{k}={v}" for k, v in sorted(makers.items())) or "-"))
     print(f"  Segment library: {len(lib_made)} OS manifest(s), {len(lib_files)} segment file(s) -> {out_dir}/library/"
           + (" (segment files not published)" if a.no_segment_files else ""))
+    print(f"  Segments page: {seg_page_rows} segment(s) listed -> {out_dir}/segments.html")
     for p in lib_problems:
         print(f"  SEGMENT LIBRARY PROBLEM: {p}")
     if dup_groups:
